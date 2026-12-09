@@ -10,9 +10,9 @@ The landslide community has produced a large, valuable body of peer-reviewed wor
 
 ## What I built
 
-The assistant indexes **202 peer-reviewed articles**, split into **more than 970 passages** that can be searched by meaning rather than by keyword. When someone asks a question, it finds the most relevant passages, writes an answer from them, and links every statement back to its source so it can be checked. It answers in **12 languages**.
+The assistant indexes **202 articles** from Volumes 1 to 4 of *Progress in Landslide Research and Technology*, ICL's open-access book series, split into **1,007 passages** (overviews, abstracts, conclusions, and category and issue summaries) that are searched by meaning and by keyword. When someone asks a question, it finds the most relevant passages, writes an answer from them, and links every statement back to its source so it can be checked. It answers in **12 languages**.
 
-Under the hood it is retrieval-augmented generation: vector embeddings for search, a language model for the answer, and a serverless deployment on Cloudflare Workers so that it stays fast and cheap to run.
+Under the hood it is retrieval-augmented generation: vector embeddings for search, a language model for the answer, and a serverless deployment on Cloudflare Workers so that it stays fast and cheap to run. Each question is translated for search, 20 candidate passages are reranked to the best 6, and the model checks whether that evidence is enough; if not, it reads the full open-access chapter before answering, citing every statement.
 
 ## What I learned building it
 
