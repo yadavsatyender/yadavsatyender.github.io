@@ -1,3 +1,5 @@
+**Update, December 2026:** I presented the assistant at the Forum on 24 November, and it is now open to everyone. [Try the ICL Research Assistant](https://unescodrr.github.io/iclarticles/) (open the chat from the series webpage), or see the [slides (PDF)](assets/talks/wlf7-2026-yadav-a676.pdf).
+
 Next week I travel to Faridabad for the 7th World Landslide Forum, hosted by Amrita Vishwa Vidyapeetham from 22 to 27 November. On 24 November, in Session 1.1, I present something I have been building since March: an AI research assistant for landslide science, made with UNESCO's Disaster Risk Reduction Unit and the International Consortium on Landslides (ICL).
 
 ## The problem it tries to solve
@@ -16,10 +18,8 @@ Under the hood it is retrieval-augmented generation: vector embeddings for searc
 - **Retrieval quality matters more than the model.** Most of my time went into how papers are split into passages and how passages are ranked.
 - **Language is a real barrier.** Answering in the user's language changed who could use the tool.
 
-<!-- EDIT: add one or two personal lines here, such as what surprised you, a question someone asked in testing, or what you want feedback on at the Forum. -->
-
 ## What comes next
 
-The assistant is in live testing ahead of public release on the ICL website. If you are at the Forum, come to Session 1.1 on 24 November. If not, I will post the slides and a short demo here afterwards.
+The assistant went live at the Forum, after passing all 120 questions of a test set in 12 languages. A [user guide](https://unescodrr.github.io/iclarticles/guide/) explains how to use it. Next come Volume 5 and future issues through an automated pipeline, deeper answers from full texts, and an extension to the journal *Landslides*, the Forum proceedings and IPL documents, together with a user evaluation in the ICL community.
 
 *Co-authors: Soichiro Yasukawa (UNESCO), Shinji Sassa (National Institute of Maritime, Port and Aviation Technology, and ICL) and Matjaž Mikoš (University of Ljubljana).*
