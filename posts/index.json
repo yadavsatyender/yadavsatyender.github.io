@@ -3,8 +3,24 @@
     "slug": "wlf7-ai-research-assistant",
     "title": "Taking an AI research assistant to the World Landslide Forum",
     "date": "2026-11-19",
-    "tags": ["AI for DRR", "Landslides", "Conferences"],
+    "tags": [
+      "AI for DRR",
+      "Landslides",
+      "Conferences"
+    ],
     "summary": "Why I built a source-citing assistant over the landslide literature for UNESCO and ICL. Launched at the World Landslide Forum on 23 November, presented on 24 November, and now open to everyone.",
     "file": "posts/2026-11-19-wlf7-ai-research-assistant.md"
+  },
+  {
+    "slug": "carnaval-de-theza",
+    "title": "A magical day at the Carnaval de Théza",
+    "date": "2025-03-25",
+    "tags": [
+      "Exchange",
+      "France"
+    ],
+    "summary": "During my DEFIAA exchange at Agricampus 66 in France, I joined the village carnival in Théza with students and staff from the campus: the parade, the burning of Mr. Carnival and a shared dinner with my hosts.",
+    "url": "https://moveagri.educagri.fr/AMagicalDayAtTheCarnavalDeThezaACele",
+    "source": "MoveAgri"
   }
 ]

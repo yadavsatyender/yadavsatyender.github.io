@@ -625,7 +625,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         <ol class="tl" aria-label="Experience, most recent first">
           <li><span class="when">Mar 2026 to present</span><h3>Volunteer, Disaster Risk Reduction Unit, UNESCO</h3><p>Natural Sciences Sector, Paris (remote). Built and launched the ICL Research Assistant for UNESCO and ICL, live since November 2026; supports literature synthesis and digital workflows across the unit.</p></li>
           <li><span class="when">Aug 2023 to Oct 2025</span><h3>Graduate researcher, GBPUAT Pantnagar</h3><p>Integrated geospatial framework for climate and land-use hazards in Uttarakhand and Rajasthan; multi-hazard risk index for 111 subdistricts.</p></li>
-          <li><span class="when">Mar to Apr 2025</span><h3>International research intern, DEFIAA programme</h3><p>Agricampus 66, Théza, France. One of 20 students selected for the Indo-French exchange funded by the French Ministry of Agriculture.</p></li>
+          <li><span class="when">Mar to Apr 2025</span><h3>International research intern, DEFIAA programme</h3><p>Agricampus 66, Théza, France. One of 20 students selected for the Indo-French exchange funded by the French Ministry of Agriculture. <a href="https://moveagri.educagri.fr/AMagicalDayAtTheCarnavalDeThezaACele">My blog post from Théza</a> (MoveAgri).</p></li>
           <li><span class="when">Aug 2024 to Jun 2025</span><h3>Teaching assistant, GBPUAT</h3><p>Lab tutorials in soil and water conservation engineering and watershed hydrology; mentored final-year projects.</p></li>
         </ol>
         <dl class="facts">
@@ -875,7 +875,7 @@ fetch('posts/index.json').then(function(r){return r.json();}).then(function(list
   list=list.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,3);
   el.innerHTML=list.map(function(p){
     var d=new Date(p.date+'T00:00:00');
-    return '<li><time datetime="'+esc(p.date)+'">'+d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</time><h3><a href="blog.html#'+esc(p.slug)+'">'+esc(p.title)+'</a></h3><p>'+esc(p.summary)+'</p></li>';
+    return '<li><time datetime="'+esc(p.date)+'">'+d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</time><h3><a href="'+(p.url?esc(p.url):'blog.html#'+esc(p.slug))+'">'+esc(p.title)+'</a></h3><p>'+esc(p.summary)+(p.url?' <span class="muted">Published on '+esc(p.source||'another site')+'.</span>':'')+'</p></li>';
   }).join('');
 }).catch(function(){});
 

@@ -36,6 +36,7 @@
 .plist h2 a:hover{color:var(--lake);text-decoration:underline}
 .plist p{margin:0 0 10px;max-width:var(--measure);color:var(--scree)}
 .plist .tags{display:flex;gap:6px;flex-wrap:wrap}
+.plist .where{font-family:var(--sans);font-size:.875rem;color:var(--scree);margin:-4px 0 8px}
 .draft{font-family:var(--sans);font-size:.75rem;color:var(--silt);border:1px solid currentColor;border-radius:3px;padding:1px 6px;margin-left:10px;vertical-align:4px;font-weight:500}
 
 article.post{max-width:720px;min-height:100vh;margin:0 auto;padding:clamp(16px,4vw,48px) 0 clamp(56px,8vw,96px)}
@@ -108,7 +109,7 @@ var listV=document.getElementById('list-view'), postV=document.getElementById('p
 function renderList(){
   var items=POSTS.filter(function(p){return !tag||p.tags.indexOf(tag)>=0;});
   document.getElementById('plist').innerHTML=items.map(function(p){
-    return '<li><time datetime="'+esc(p.date)+'">'+fmt(p.date)+'</time><div><h2><a href="#'+esc(p.slug)+'">'+esc(p.title)+'</a>'+(p.draft?'<span class="draft">Draft</span>':'')+'</h2><p>'+esc(p.summary)+'</p><div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div></div></li>';
+    return '<li><time datetime="'+esc(p.date)+'">'+fmt(p.date)+'</time><div><h2><a href="'+(p.url?esc(p.url):'#'+esc(p.slug))+'">'+esc(p.title)+'</a>'+(p.draft?'<span class="draft">Draft</span>':'')+'</h2>'+(p.url?'<p class="where">Published on '+esc(p.source||'another site')+'</p>':'')+'<p>'+esc(p.summary)+'</p><div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div></div></li>';
   }).join('')||'<li><span></span><p>No posts on this topic yet.</p></li>';
 }
 function renderTags(){
@@ -119,7 +120,7 @@ function renderTags(){
 }
 function showPost(slug){
   var p=POSTS.filter(function(x){return x.slug===slug;})[0];
-  if(!p){listV.hidden=false;postV.hidden=true;return;}
+  if(!p||p.url){listV.hidden=false;postV.hidden=true;return;}
   listV.hidden=true;postV.hidden=false;
   postV.innerHTML='<a class="back" href="#">All posts</a><p class="muted sans">Loading</p>';
   fetch(p.file).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(md){
