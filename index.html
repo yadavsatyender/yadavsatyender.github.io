@@ -66,6 +66,7 @@
 .sw.glof{background:var(--hz-ice);border-radius:2px;transform:rotate(30deg)}
 .globe-info{font-family:var(--sans);font-size:.875rem;color:var(--scree);min-height:2.6em;margin:10px 0 0;max-width:60ch}
 .globe-info b{color:var(--ink);font-weight:600}
+.assist-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-family:var(--sans)}
 .globe-info a{margin-left:.35em;white-space:nowrap}
 .tour-start{font-size:.9rem;padding:.42em .95em}
 :root{--hz-flood:#2B6CB0;--hz-landslide:#9A5E2E;--hz-ice:#7B5EA7;--hz-subsidence:#6E7876}
@@ -332,7 +333,8 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
       <h2 id="news-h">News</h2>
       <ol class="news-list">
         <li data-date="2026-12-10"><time datetime="2026-12-10">10 Dec 2026</time><p>Oral talk at AGU26 in San Francisco on glacial lake outburst flood susceptibility and downstream hazard in the Central Himalaya (abstract C41A-07). <a href="#talk-agu26">Talk details</a></p></li>
-        <li data-date="2026-11-24"><time datetime="2026-11-24">24 Nov 2026</time><p>Oral talk at the 7th World Landslide Forum in Faridabad, India, introducing an AI research assistant for landslide science (Session 1.1). <a href="blog.html#wlf7-ai-research-assistant">The story behind it</a></p></li>
+        <li><time datetime="2026-12-08">8 Dec 2026</time><p>Co-authored paper on soil fertility islands under two native shrubs in the Irano-Turanian drylands accepted in <i>Desert</i>.</p></li>
+        <li><time datetime="2026-11-24">24 Nov 2026</time><p>Oral talk at the 7th World Landslide Forum in Faridabad, India, launching the ICL Research Assistant (Session 1.1). <a href="https://unescodrr.github.io/iclarticles/">Try the assistant</a> <a href="assets/talks/wlf7-2026-yadav-a676.pdf">Slides (PDF)</a></p></li>
         <li><time datetime="2026-11-19">19 Nov 2026</time><p>New field note: why I built a source-citing research assistant for landslide science. <a href="blog.html#wlf7-ai-research-assistant">Read it</a></p></li>
         <li><time datetime="2026-10">Oct 2026</time><p>IELTS Academic, overall band 7.5.</p></li>
         <li><time datetime="2026-06-29">29 Jun 2026</time><p>Preprint on aggregation-scale sensitivity in landslide susceptibility mapping across the Kumaon Himalaya, posted on Preprints.org. <a href="https://www.preprints.org/manuscript/202606.2088">Read the preprint</a></p></li>
@@ -371,7 +373,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         </div>
         <dl>
           <dt>Methods</dt><dd>AHP and Fuzzy-AHP, Google Earth Engine, ROC-AUC with bootstrap validation</dd>
-          <dt>Outputs</dt><dd><ul><li>Garhwal landslide susceptibility, <i>Earth Systems and Environment</i> 2026</li><li>Kumaon map-unit sensitivity, submitted to <i>Modeling Earth Systems and Environment</i> (preprint 2026)</li><li>Flood susceptibility uncertainty, EGU 2026</li><li>GLOF susceptibility and downstream propagation, AGU26</li></ul></dd>
+          <dt>Outputs</dt><dd><ul><li>Garhwal landslide susceptibility, <i>Earth Systems and Environment</i> 2026</li><li>Kumaon AHP vs Fuzzy-AHP and map-unit sensitivity, preprint 2026</li><li>Flood susceptibility uncertainty, EGU 2026</li><li>GLOF susceptibility and downstream propagation, AGU26</li></ul></dd>
           <dt>Data</dt><dd>Sentinel-1 and 2, NASADEM, CHIRPS, GSI landslide inventory</dd>
         </dl>
       </div>
@@ -414,7 +416,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         </div>
         <dl>
           <dt>Methods</dt><dd>Retrieval-augmented generation, vector search, serverless deployment on Cloudflare</dd>
-          <dt>Outputs</dt><dd>Launch at the 7th World Landslide Forum, 2026; public release planned on the ICL website</dd>
+          <dt>Outputs</dt><dd>Launched at the 7th World Landslide Forum, November 2026, and open to everyone: <a href="https://unescodrr.github.io/iclarticles/">try the ICL Research Assistant</a></dd>
           <dt>Training</dt><dd>UNDRR masterclass on AI for multi-hazard early warning, 2026</dd>
         </dl>
       </div>
@@ -468,8 +470,8 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         <div>
           <h2 id="as-h" style="margin-bottom:20px">An AI research assistant for landslide science</h2>
           <p>Decades of landslide research sit in papers that practitioners rarely have time to search. With UNESCO's Disaster Risk Reduction Unit and the International Consortium on Landslides, I designed and built a retrieval-augmented assistant that answers questions from that literature and shows exactly where each answer comes from.</p>
-          <p>It is in live testing ahead of public release on the ICL website, and I present it at the 7th World Landslide Forum on 24 November 2026, with Soichiro Yasukawa, Shinji Sassa and Matjaž Mikoš.</p>
-          <p><a class="btn ghost" href="blog.html#wlf7-ai-research-assistant">Read how I built it</a></p>
+          <p>It was launched at the 7th World Landslide Forum on 24 November 2026, where I presented it with Soichiro Yasukawa, Shinji Sassa and Matjaž Mikoš. It is now open to everyone on the ICL series webpage: open it from the chat button.</p>
+          <p class="assist-acts"><a class="btn" href="https://unescodrr.github.io/iclarticles/">Try the ICL Research Assistant</a><a class="btn ghost" href="blog.html#wlf7-ai-research-assistant">Read how I built it</a><a href="assets/talks/wlf7-2026-yadav-a676.pdf">WLF7 slides (PDF)</a></p>
         </div>
         <div>
           <ol class="pipeline" aria-label="How the assistant works">
@@ -507,11 +509,18 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         <li class="pub" data-k="paper">
           <span class="yr">2026</span>
           <div>
-            <p class="t">Modifiable areal unit sensitivity in landslide susceptibility mapping: a zonal statistic and class divergence analysis using AHP–Fuzzy-AHP in the Kumaon Himalaya, India<span class="state wip">Submitted</span></p>
-            <p class="au"><b>Yadav, S.</b>, Kumar, P., Kisi, O., and Vishwakarma, D. K.</p>
-            <p class="venue">Modeling Earth Systems and Environment</p>
-            <p class="rel">Related preprint: <a href="https://www.preprints.org/manuscript/202606.2088"><cite>Landslide susceptibility zonation and aggregation-scale sensitivity across sub-districts of the Kumaon Himalaya</cite></a>. Yadav, Kumar, Vishwakarma, Al-Mutiry and Abdo, Preprints.org, 2026, not peer reviewed.</p>
-            <div class="acts"><a href="papers/kumaon-2026.html">Read the preprint summary</a><a href="https://doi.org/10.20944/preprints202606.2088.v1">Preprint DOI</a><button type="button" data-track="Copy BibTeX" data-track-detail="Kumaon 2026 (preprint)" data-bib="@article{yadav2026kumaon,&#10;  title={Landslide Susceptibility Zonation and Aggregation-Scale Sensitivity Across Sub-Districts of the Kumaon Himalaya: A Comparative Analysis Using AHP and Fuzzy-AHP Framework},&#10;  author={Yadav, Satyender and Kumar, Pankaj and Vishwakarma, Dinesh Kumar and Al-Mutiry, Motrih and Abdo, Hazem Ghassan},&#10;  journal={Preprints},&#10;  year={2026},&#10;  doi={10.20944/preprints202606.2088.v1}&#10;}">Copy preprint BibTeX</button></div>
+            <p class="t">Context-dependent soil fertility islands under two native shrubs, <i>Tamarix karelinii</i> and <i>Haloxylon ammodendron</i>, in Irano-Turanian drylands<span class="state pub-ok">In press</span></p>
+            <p class="au">Naseri, S., Matinizadeh, M., Kumar, P., Ray, L. I. P., Ravanbakhsh, H., Akhlaghpoor, S., Noori, E., <b>Yadav, S.</b>, Shayanmehr, F., and Kartoolinejad, D.</p>
+            <p class="venue">Desert. Accepted December 2026</p>
+          </div>
+        </li>
+        <li class="pub" data-k="paper">
+          <span class="yr">2026</span>
+          <div>
+            <p class="t"><a href="papers/kumaon-2026.html">Landslide susceptibility zonation and aggregation-scale sensitivity across sub-districts of the Kumaon Himalaya: a comparative analysis using AHP and Fuzzy-AHP framework</a><span class="state wip">Preprint</span></p>
+            <p class="au"><b>Yadav, S.</b>, Kumar, P., Vishwakarma, D. K., Al-Mutiry, M., and Abdo, H. G.</p>
+            <p class="venue">Preprints.org, not yet peer reviewed</p>
+            <div class="acts"><a href="papers/kumaon-2026.html">Read the summary</a><a href="https://doi.org/10.20944/preprints202606.2088.v1">DOI</a><button type="button" data-track="Copy BibTeX" data-track-detail="Kumaon 2026 (preprint)" data-bib="@article{yadav2026kumaon,&#10;  title={Landslide Susceptibility Zonation and Aggregation-Scale Sensitivity Across Sub-Districts of the Kumaon Himalaya: A Comparative Analysis Using AHP and Fuzzy-AHP Framework},&#10;  author={Yadav, Satyender and Kumar, Pankaj and Vishwakarma, Dinesh Kumar and Al-Mutiry, Motrih and Abdo, Hazem Ghassan},&#10;  journal={Preprints},&#10;  year={2026},&#10;  doi={10.20944/preprints202606.2088.v1}&#10;}">Copy BibTeX</button></div>
           </div>
         </li>
         <li class="pub" data-k="paper">
@@ -522,13 +531,21 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
             <p class="venue">Sustainable Development</p>
           </div>
         </li>
+        <li class="pub" data-k="paper">
+          <span class="yr">2026</span>
+          <div>
+            <p class="t">Bridging the yield gap in rainfed agriculture: a review of adaptation measures for sustainable production<span class="state wip">In review</span></p>
+            <p class="au">Ray, L. I. P., Kumar, P., <b>Yadav, S.</b>, Naseri, S., Panda, J., and Mondal, K.</p>
+            <p class="venue">Plant-Environment Interactions. Minor revision submitted</p>
+          </div>
+        </li>
         <li class="pub" data-k="talk">
           <span class="yr">2026</span>
           <div>
-            <p class="t">Bridging landslide science and practice with AI: a retrieval-augmented research assistant for progress in landslide research and technology<span class="state wip">Oral, 24 Nov</span></p>
+            <p class="t">Bridging landslide science and practice with AI: a retrieval-augmented research assistant for progress in landslide research and technology</p>
             <p class="au"><b>Yadav, S.</b>, Yasukawa, S., Sassa, S., and Mikoš, M.</p>
-            <p class="venue">7th World Landslide Forum, Amrita Vishwa Vidyapeetham, Faridabad, India. Session 1.1, paper A676</p>
-            <div class="acts"><a href="blog.html#wlf7-ai-research-assistant">Story behind the talk</a></div>
+            <p class="venue">7th World Landslide Forum, Amrita Vishwa Vidyapeetham, Faridabad, India, 24 November 2026. Session 1.1, paper A676. Oral</p>
+            <div class="acts"><a href="assets/talks/wlf7-2026-yadav-a676.pdf">Slides (PDF)</a><a href="https://unescodrr.github.io/iclarticles/">Try the ICL Research Assistant</a><a href="blog.html#wlf7-ai-research-assistant">Story behind the talk</a></div>
           </div>
         </li>
         <li class="pub" data-k="talk" id="talk-agu26">
@@ -584,7 +601,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
       </div>
       <div class="about">
         <ol class="tl" aria-label="Experience, most recent first">
-          <li><span class="when">Mar 2026 to present</span><h3>Volunteer, Disaster Risk Reduction Unit, UNESCO</h3><p>Natural Sciences Sector, Paris (remote). Built the AI research assistant for UNESCO and ICL; supports literature synthesis and digital workflows across the unit.</p></li>
+          <li><span class="when">Mar 2026 to present</span><h3>Volunteer, Disaster Risk Reduction Unit, UNESCO</h3><p>Natural Sciences Sector, Paris (remote). Built and launched the ICL Research Assistant for UNESCO and ICL, live since November 2026; supports literature synthesis and digital workflows across the unit.</p></li>
           <li><span class="when">Aug 2023 to Oct 2025</span><h3>Graduate researcher, GBPUAT Pantnagar</h3><p>Integrated geospatial framework for climate and land-use hazards in Uttarakhand and Rajasthan; multi-hazard risk index for 111 subdistricts.</p></li>
           <li><span class="when">Mar to Apr 2025</span><h3>International research intern, DEFIAA programme</h3><p>Agricampus 66, Théza, France. One of 20 students selected for the Indo-French exchange funded by the French Ministry of Agriculture.</p></li>
           <li><span class="when">Aug 2024 to Jun 2025</span><h3>Teaching assistant, GBPUAT</h3><p>Lab tutorials in soil and water conservation engineering and watershed hydrology; mentored final-year projects.</p></li>
@@ -605,6 +622,8 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
           <dd>SWAT hydrologic modelling, CWRDM Kozhikode, 2024</dd>
           <dt>Leadership</dt>
           <dd>Central Students' Union President, MPUAT, 2022 to 2023</dd>
+          <dt>Academic service</dt>
+          <dd>Application reviewer, IASC Fellowship Programme 2027 (APECS and IASC), 2026</dd>
           <dt>Memberships</dt>
           <dd>AGU, EGU, IAHS, APECS, IWRA</dd>
           <dt>Tools</dt>
@@ -654,7 +673,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
             <dt>What I bring</dt>
             <dd><ul>
               <li>A multi-hazard risk index for all 111 subdistricts of Uttarakhand, and AHP and Fuzzy-AHP landslide models validated against thousands of recorded landslides</li>
-              <li>One published paper, one under review and one submitted; talks at EGU 2026, the World Landslide Forum and AGU26</li>
+              <li>Two journal articles (one published, one in press), two in review and a preprint; talks at EGU 2026, the World Landslide Forum and AGU26</li>
               <li>Python, Google Earth Engine, QGIS, SWAT and openLISEM, with Sentinel-1 and 2, NASADEM, CHIRPS and GRACE data</li>
               <li>A source-citing AI research assistant I designed and built for UNESCO and the International Consortium on Landslides</li>
             </ul></dd>
@@ -891,9 +910,9 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
 
   function start(){
     if(!webgl()){fb.textContent='Your browser cannot show the 3D globe. The list below has the same information.';
-      fetch('assets/data/events.json?v=3').then(function(r){return r.json();}).then(listView);return;}
+      fetch('assets/data/events.json?v=4').then(function(r){return r.json();}).then(listView);return;}
     Promise.all([load('assets/globe.gl.min.js'),load('assets/topojson-client.min.js')]).then(function(){
-      return Promise.all([fetch('assets/data/countries-110m.json').then(function(r){return r.json();}),fetch('assets/data/events.json?v=3').then(function(r){return r.json();})]);
+      return Promise.all([fetch('assets/data/countries-110m.json').then(function(r){return r.json();}),fetch('assets/data/events.json?v=4').then(function(r){return r.json();})]);
     }).then(function(res){
       var topo=res[0]; data=res[1]; listView(data);
       var countries=topojson.feature(topo,topo.objects.countries).features.filter(function(c){return c.id!=='010';});
@@ -937,7 +956,7 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
       new ResizeObserver(function(){world.width(el.clientWidth).height(el.clientHeight);}).observe(el);
       document.addEventListener('themechange',function(){var dk=isDark();world.hexPolygonColor(function(){return css('--contour-major');}).atmosphereColor(css('--lake-fill')).arcColor(function(){return [hexToRgba(css('--lake'),.15),hexToRgba(css('--lake'),.75)];});m.color.set(dk?'#1B2C2B':'#E7EFEC');if(m.emissive){m.emissive.set(css('--snow'));m.emissiveIntensity=dk?.25:.55;}render();});
     }).catch(function(){fb.textContent='The globe could not load. The list below has the same information.';
-      fetch('assets/data/events.json?v=3').then(function(r){return r.json();}).then(listView).catch(function(){});});
+      fetch('assets/data/events.json?v=4').then(function(r){return r.json();}).then(listView).catch(function(){});});
   }
   function liveFetch(){
     return fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&category=floods,landslides,severeStorms&limit=80')
