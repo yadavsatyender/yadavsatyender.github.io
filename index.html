@@ -50,6 +50,8 @@
 .links{display:flex;flex-wrap:wrap;gap:10px 22px;font-family:var(--sans);font-size:.98rem;margin:0;padding:0;list-style:none;align-items:center}
 
 .globe-wrap{position:relative}
+/* Space for the timeline and tour button is kept while the globe loads, so nothing below jumps */
+.globe-wrap.pending .tour-start,.globe-wrap.pending .globe-time{visibility:hidden}
 #globe{position:relative;width:100%;aspect-ratio:1/1;max-height:min(78vh,680px);margin-inline:auto;cursor:grab;touch-action:pan-y}
 #globe:active{cursor:grabbing}
 #globe canvas{display:block}
@@ -102,8 +104,8 @@
 .tour-start[hidden],.tour[hidden],#tour-link[hidden]{display:none}
 .tour{margin:12px 0 0;padding:16px 18px;border:1px solid var(--rule);border-left:3px solid var(--lake);border-radius:6px;background:var(--paper);font-family:var(--sans);max-width:60ch}
 .tour-step{margin:0 0 4px;font-size:.8125rem;color:var(--scree)}
-.tour h3{margin:0 0 6px;font-size:1.1rem}
-.tour h3:focus{outline:none}
+.tour h2{margin:0 0 6px;font-size:1.1rem;font-weight:620;font-stretch:100%;letter-spacing:0;line-height:1.3}
+.tour h2:focus{outline:none}
 .tour p{margin:0;font-size:.95rem;line-height:1.5}
 #tour-text{font-family:var(--serif);font-size:1rem}
 .tour-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-top:12px}
@@ -299,7 +301,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         </ul>
       </div>
 
-      <div class="globe-wrap">
+      <div class="globe-wrap pending">
         <div class="globe-stage">
         <div id="globe" role="img" aria-label="Interactive globe of Satyender Yadav's study regions, collaborations and major mountain hazard disasters. A text list follows below."><div class="globe-fallback" id="globe-fallback">Loading the globe</div></div>
         <div class="globe-zoom" id="globe-zoom" role="group" aria-label="Globe view" hidden data-track-group="Globe view">
@@ -313,9 +315,9 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
             <button type="button" data-layer="glofs" aria-pressed="false"><span class="sw glof"></span>Recorded glacial lake outbursts (6,263)</button>
             <button type="button" data-layer="live" aria-pressed="false"><span class="sw live"></span>Live NASA events</button>
           </div>
-          <button type="button" class="btn ghost tour-start" id="tour-start" hidden data-track="Globe tour" data-track-detail="Start">Take the tour</button>
+          <button type="button" class="btn ghost tour-start" id="tour-start" data-track="Globe tour" data-track-detail="Start">Take the tour</button>
         </div>
-        <div class="globe-time" id="globe-time" hidden>
+        <div class="globe-time" id="globe-time">
           <ul class="hz-legend" aria-label="Disaster types">
             <li><span class="sw" style="background:var(--hz-flood)"></span>Flood</li><li><span class="sw" style="background:var(--hz-landslide)"></span>Landslide or debris flow</li><li><span class="sw" style="background:var(--hz-ice)"></span>Glacial lake or ice</li><li><span class="sw" style="background:var(--hz-subsidence)"></span>Subsidence</li>
           </ul>
@@ -328,7 +330,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         <p class="globe-info" id="globe-info" aria-live="polite">Drag to turn the globe. Hover or tap a point for details.</p>
         <div class="tour" id="globe-tour" hidden aria-live="polite">
           <p class="tour-step" id="tour-step"></p>
-          <h3 id="tour-name" tabindex="-1"></h3>
+          <h2 id="tour-name" tabindex="-1"></h2>
           <p id="tour-text"></p>
           <div class="tour-nav">
             <a id="tour-link" hidden></a>
@@ -932,8 +934,10 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
   }
   function hexToRgba(h,a){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');var n=parseInt(h,16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';}
 
+  function ready(ok){var w=document.querySelector('.globe-wrap');if(w)w.classList.remove('pending');
+    if(!ok){document.getElementById('tour-start').hidden=true;document.getElementById('globe-time').hidden=true;}}
   function start(){
-    if(!webgl()){fb.textContent='Your browser cannot show the 3D globe. The list below has the same information.';
+    if(!webgl()){ready(false);fb.textContent='Your browser cannot show the 3D globe. The list below has the same information.';
       fetch('assets/data/events.json?v=5').then(function(r){return r.json();}).then(listView);return;}
     Promise.all([load('assets/globe.gl.min.js'),load('assets/topojson-client.min.js')]).then(function(){
       return Promise.all([fetch('assets/data/countries-110m.json').then(function(r){return r.json();}),fetch('assets/data/events.json?v=5').then(function(r){return r.json();})]);
@@ -973,13 +977,14 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
       function sync(){if(onScreen&&!document.hidden)world.resumeAnimation();else world.pauseAnimation();}
       if('IntersectionObserver' in window)new IntersectionObserver(function(es){onScreen=es[es.length-1].isIntersecting;sync();}).observe(el);
       document.addEventListener('visibilitychange',sync);
-      if(data.tour&&data.tour.length)document.getElementById('tour-start').hidden=false;
+      document.getElementById('tour-start').hidden=!(data.tour&&data.tour.length);
       document.getElementById('globe-zoom').hidden=false;
       document.getElementById('globe-time').hidden=!layers.events;
+      ready(true);
       render();
       new ResizeObserver(function(){world.width(el.clientWidth).height(el.clientHeight);}).observe(el);
       document.addEventListener('themechange',function(){var dk=isDark();world.hexPolygonColor(function(){return css('--contour-major');}).atmosphereColor(css('--lake-fill')).arcColor(function(){return [hexToRgba(css('--lake'),.15),hexToRgba(css('--lake'),.75)];});m.color.set(dk?'#1B2C2B':'#E7EFEC');if(m.emissive){m.emissive.set(css('--snow'));m.emissiveIntensity=dk?.25:.55;}render();});
-    }).catch(function(){fb.textContent='The globe could not load. The list below has the same information.';
+    }).catch(function(){ready(false);fb.textContent='The globe could not load. The list below has the same information.';
       fetch('assets/data/events.json?v=5').then(function(r){return r.json();}).then(listView).catch(function(){});});
   }
   function liveFetch(){

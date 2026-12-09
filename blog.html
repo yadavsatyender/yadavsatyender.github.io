@@ -38,7 +38,7 @@
 .plist .tags{display:flex;gap:6px;flex-wrap:wrap}
 .draft{font-family:var(--sans);font-size:.75rem;color:var(--silt);border:1px solid currentColor;border-radius:3px;padding:1px 6px;margin-left:10px;vertical-align:4px;font-weight:500}
 
-article.post{max-width:720px;margin:0 auto;padding:clamp(16px,4vw,48px) 0 clamp(56px,8vw,96px)}
+article.post{max-width:720px;min-height:100vh;margin:0 auto;padding:clamp(16px,4vw,48px) 0 clamp(56px,8vw,96px)}
 .post-clip{margin:24px 0;max-width:300px}
 .post-clip video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:10px;background:#0b1212;border:1px solid var(--rule)}
 .post-clip figcaption{font-family:var(--sans);font-size:.85rem;line-height:1.45;color:var(--scree);margin-top:8px}
@@ -88,6 +88,7 @@ article.post h1{font-weight:720;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.2
       <ol class="plist" id="plist" data-track-section="Post list"><li><span></span><p>Loading posts</p></li></ol>
     </div>
     <article class="post" id="post-view" hidden aria-live="polite"></article>
+    <script>if(location.hash.length>1){document.getElementById('list-view').hidden=true;var pv=document.getElementById('post-view');pv.hidden=false;pv.innerHTML='<a class="back" href="#">All posts</a><p class="muted sans">Loading</p>';}</script>
   </main>
 
   <footer class="site">
