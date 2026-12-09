@@ -1,6 +1,6 @@
 **Update, December 2026:** Soichiro Yasukawa (UNESCO) launched the assistant at the Forum on 23 November, I presented it on 24 November, and it is now open to everyone. [Try the ICL Research Assistant](https://unescodrr.github.io/iclarticles/) (open the chat from the series webpage), or see the [slides (PDF)](assets/talks/wlf7-2026-yadav-a676.pdf).
 
-<figure class="post-clip"><video controls preload="none" playsinline poster="assets/video/wlf7-icl-launch-poster.jpg" width="720" height="1280"><source src="assets/video/wlf7-icl-launch.mp4" type="video/mp4"></video><figcaption>The launch at the Forum, 23 November 2026 (58 seconds, English and Hindi subtitles).</figcaption></figure>
+<figure class="post-clip"><video controls preload="none" playsinline poster="assets/video/wlf7-icl-launch-poster.jpg" width="720" height="1280"><source src="assets/video/wlf7-icl-launch.mp4" type="video/mp4"></video><figcaption>The launch at the Forum, 23 November 2026.</figcaption></figure>
 
 Next week I travel to Faridabad for the 7th World Landslide Forum, hosted by Amrita Vishwa Vidyapeetham from 22 to 27 November. On 24 November, in Session 1.1, I present something I have been building since March: an AI research assistant for landslide science, made with UNESCO's Disaster Risk Reduction Unit and the International Consortium on Landslides (ICL).
 
