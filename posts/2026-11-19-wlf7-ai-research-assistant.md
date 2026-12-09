@@ -1,4 +1,4 @@
-**Update, December 2026:** Soichiro Yasukawa (UNESCO) launched the assistant at the Forum on 23 November, I presented it on 24 November, and it is now open to everyone. [Try the ICL Research Assistant](https://unescodrr.github.io/iclarticles/) (open the chat from the series webpage), or see the [slides (PDF)](assets/talks/wlf7-2026-yadav-a676.pdf).
+**Update, December 2026:** Soichiro Yasukawa, Chief of UNESCO's Disaster Risk Reduction Unit, launched the assistant at the Forum on 23 November, I presented it on 24 November, and it is now open to everyone. [Try the ICL Research Assistant](https://unescodrr.github.io/iclarticles/) (open the chat from the series webpage), or see the [slides (PDF)](assets/talks/wlf7-2026-yadav-a676.pdf).
 
 <figure class="post-clip"><video controls preload="none" playsinline poster="assets/video/wlf7-icl-launch-poster.jpg" width="720" height="1280"><source src="assets/video/wlf7-icl-launch.mp4" type="video/mp4"></video><figcaption>The launch at the Forum, 23 November 2026.</figcaption></figure>
 

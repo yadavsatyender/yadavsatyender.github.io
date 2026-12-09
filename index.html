@@ -347,7 +347,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         <li data-date="2026-12-10"><time datetime="2026-12-10">10 Dec 2026</time><p>Oral talk at AGU26 in San Francisco on glacial lake outburst flood susceptibility and downstream hazard in the Central Himalaya (abstract C41A-07). <a href="#talk-agu26">Talk details</a></p></li>
         <li><time datetime="2026-12-08">8 Dec 2026</time><p>Co-authored paper on soil fertility islands under two native shrubs in the Irano-Turanian drylands accepted in <i>Desert</i>.</p></li>
         <li><time datetime="2026-11-24">24 Nov 2026</time><p>Oral talk at the 7th World Landslide Forum in Faridabad, India, presenting the ICL Research Assistant (Session 1.1). <a href="assets/talks/wlf7-2026-yadav-a676.pdf">Slides (PDF)</a></p></li>
-        <li><time datetime="2026-11-23">23 Nov 2026</time><p>The ICL Research Assistant was launched at the Forum by Soichiro Yasukawa (UNESCO) and is now open to everyone. <a href="#launch-video">Watch the 58-second clip</a> <a href="https://unescodrr.github.io/iclarticles/">Try the assistant</a></p></li>
+        <li><time datetime="2026-11-23">23 Nov 2026</time><p>The ICL Research Assistant was launched at the Forum by Soichiro Yasukawa, Chief of UNESCO's Disaster Risk Reduction Unit, and is now freely available to everyone. <a href="#launch-video">Watch the 58-second clip</a> <a href="https://unescodrr.github.io/iclarticles/">Try the assistant</a></p></li>
         <li><time datetime="2026-11-19">19 Nov 2026</time><p>New field note: why I built a source-citing research assistant for landslide science. <a href="blog.html#wlf7-ai-research-assistant">Read it</a></p></li>
         <li><time datetime="2026-10">Oct 2026</time><p>IELTS Academic, overall band 7.5.</p></li>
         <li><time datetime="2026-06-29">29 Jun 2026</time><p>Preprint on aggregation-scale sensitivity in landslide susceptibility mapping across the Kumaon Himalaya, posted on Preprints.org. <a href="https://www.preprints.org/manuscript/202606.2088">Read the preprint</a></p></li>
@@ -483,7 +483,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         <div>
           <h2 id="as-h" style="margin-bottom:20px">An AI research assistant for landslide science</h2>
           <p>Decades of landslide research sit in papers that practitioners rarely have time to search. With UNESCO's Disaster Risk Reduction Unit and the International Consortium on Landslides, I designed and built a retrieval-augmented assistant that answers questions from that literature and shows exactly where each answer comes from.</p>
-          <p>Soichiro Yasukawa of UNESCO launched it at the 7th World Landslide Forum on 23 November 2026, and the next day I presented our paper on it in Session 1.1, written with him, Shinji Sassa and Matjaž Mikoš. It is now open to everyone on the ICL series webpage: open it from the chat button.</p>
+          <p>On 23 November 2026, Soichiro Yasukawa, Chief of UNESCO's Disaster Risk Reduction Unit, launched the assistant at the 7th World Landslide Forum. The following day I presented our paper describing it in Session 1.1, co-authored with Mr Yasukawa, Prof. Shinji Sassa and Prof. Matjaž Mikoš. The assistant is now freely available on the webpage of ICL's open-access book series: open it with the chat button on that page.</p>
           <p class="assist-acts"><a class="btn" href="https://unescodrr.github.io/iclarticles/">Try the ICL Research Assistant</a><a class="btn ghost" href="blog.html#wlf7-ai-research-assistant">Read how I built it</a><a href="assets/talks/wlf7-2026-yadav-a676.pdf">WLF7 slides (PDF)</a></p>
         </div>
         <div class="assist-media">
@@ -492,7 +492,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
               <source src="assets/video/wlf7-icl-launch.mp4" type="video/mp4">
               <a href="assets/video/wlf7-icl-launch.mp4">Download the 58-second launch clip (MP4)</a>
             </video>
-            <figcaption id="launch-cap">The launch at the 7th World Landslide Forum: Soichiro Yasukawa (UNESCO) introduces the ICL Research Assistant, 23 November 2026.<span class="yt" hidden></span></figcaption>
+            <figcaption id="launch-cap">The launch at the 7th World Landslide Forum: Soichiro Yasukawa, Chief of UNESCO's Disaster Risk Reduction Unit, introduces the ICL Research Assistant, 23 November 2026.<span class="yt" hidden></span></figcaption>
           </figure>
           <div>
           <ol class="pipeline" aria-label="How the assistant works">
@@ -938,9 +938,9 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
     if(!ok){document.getElementById('tour-start').hidden=true;document.getElementById('globe-time').hidden=true;}}
   function start(){
     if(!webgl()){ready(false);fb.textContent='Your browser cannot show the 3D globe. The list below has the same information.';
-      fetch('assets/data/events.json?v=5').then(function(r){return r.json();}).then(listView);return;}
+      fetch('assets/data/events.json?v=6').then(function(r){return r.json();}).then(listView);return;}
     Promise.all([load('assets/globe.gl.min.js'),load('assets/topojson-client.min.js')]).then(function(){
-      return Promise.all([fetch('assets/data/countries-110m.json').then(function(r){return r.json();}),fetch('assets/data/events.json?v=5').then(function(r){return r.json();})]);
+      return Promise.all([fetch('assets/data/countries-110m.json').then(function(r){return r.json();}),fetch('assets/data/events.json?v=6').then(function(r){return r.json();})]);
     }).then(function(res){
       var topo=res[0]; data=res[1]; listView(data);
       var countries=topojson.feature(topo,topo.objects.countries).features.filter(function(c){return c.id!=='010';});
@@ -985,7 +985,7 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
       new ResizeObserver(function(){world.width(el.clientWidth).height(el.clientHeight);}).observe(el);
       document.addEventListener('themechange',function(){var dk=isDark();world.hexPolygonColor(function(){return css('--contour-major');}).atmosphereColor(css('--lake-fill')).arcColor(function(){return [hexToRgba(css('--lake'),.15),hexToRgba(css('--lake'),.75)];});m.color.set(dk?'#1B2C2B':'#E7EFEC');if(m.emissive){m.emissive.set(css('--snow'));m.emissiveIntensity=dk?.25:.55;}render();});
     }).catch(function(){ready(false);fb.textContent='The globe could not load. The list below has the same information.';
-      fetch('assets/data/events.json?v=5').then(function(r){return r.json();}).then(listView).catch(function(){});});
+      fetch('assets/data/events.json?v=6').then(function(r){return r.json();}).then(listView).catch(function(){});});
   }
   function liveFetch(){
     return fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&category=floods,landslides,severeStorms&limit=80')
