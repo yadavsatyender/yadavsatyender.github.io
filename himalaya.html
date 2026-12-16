@@ -86,11 +86,46 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
 .tl li.on .yr{color:var(--lake)}
 .tl h3{margin:0 0 12px}
 
+.lakes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bars{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.92rem}
+.bars caption{text-align:left;font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:4px}
+.bars caption span{display:block;font-weight:400;font-size:.88rem;color:var(--scree);margin-top:2px}
+.bars th{text-align:left;font-weight:500;padding:7px 12px 7px 0;white-space:nowrap;width:1%}
+.bars td{padding:7px 0}
+.bars .bar{display:flex;align-items:center;gap:8px}
+.bars .bar i{display:block;height:14px;background:var(--silt);border-radius:0 4px 4px 0;min-width:2px}
+.bars .bar b{font-weight:600;font-variant-numeric:tabular-nums}
+.bars tfoot th,.bars tfoot td{border-top:1px solid var(--rule);color:var(--scree);font-weight:500}
+.facts{margin:0;font-family:var(--sans)}
+.facts div{padding:12px 0;border-top:1px solid var(--rule)}
+.facts div:first-child{border-top:0;padding-top:0}
+.facts dt{font-size:1.9rem;font-weight:720;font-stretch:112%;line-height:1.1;font-variant-numeric:tabular-nums}
+.facts dd{margin:4px 0 0;font-family:var(--serif);font-size:.98rem;line-height:1.45}
+.facts .src{display:block;font-family:var(--sans);font-size:.82rem;color:var(--scree);margin-top:4px}
+.facts .src a{color:var(--scree)}
+.dl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 clamp(24px,4vw,48px)}
+.dl li{padding:14px 0;border-top:1px solid var(--rule)}
+.dl a{font-family:var(--sans);font-weight:600;display:inline-block;padding:2px 0}
+.dl .pv{font-family:var(--sans);font-size:.85rem;color:var(--scree);display:block}
+.dl p{margin:4px 0 0;font-size:.95rem;line-height:1.45}
+.contacts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.call{font-family:var(--sans);margin:0}
+.call div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rule)}
+.call div:first-child{border-top:0;padding-top:0}
+.call dt{font-size:1.7rem;font-weight:720;font-stretch:112%;font-variant-numeric:tabular-nums}
+.call dd{margin:0}
+.call dd span{display:block;font-size:.85rem;color:var(--scree)}
+.agencies{list-style:none;margin:0;padding:0;font-family:var(--sans)}
+.agencies li{padding:10px 0;border-top:1px solid var(--rule)}
+.agencies li:first-child{border-top:0;padding-top:0}
+.agencies a{font-weight:600;display:inline-block;padding:2px 0}
+.agencies span{display:block;font-size:.88rem;color:var(--scree)}
+
 @media (max-width:1100px) and (min-width:961px){
   .sites .hide-m,.muted .hide-m{display:none}
 }
 @media (max-width:960px){
-  .hero,.watch,.past{grid-template-columns:1fr}
+  .hero,.watch,.past,.lakes,.contacts{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   #map .gl{display:none}
@@ -175,6 +210,69 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
           <h3>Eight disasters</h3>
           <ol class="tl" id="tl"></ol>
         </div>
+      </div>
+    </section>
+    <!-- GLACIAL LAKES -->
+    <section id="lakes" data-track-section="Himalaya glacial lakes" aria-labelledby="lakes-h">
+      <div class="sec-head">
+        <h2 id="lakes-h">Glacial lakes</h2>
+        <p>What national agencies report about glacial lakes that could burst. Each figure is quoted from an official source with its date; this page does not rank or name lakes itself.</p>
+      </div>
+      <div class="lakes">
+        <div>
+          <table class="bars">
+            <caption>Glacial lakes in India that grew in October 2026<span>Lakes whose water area increased, which the Central Water Commission says need close monitoring</span></caption>
+            <tbody id="cwc"></tbody>
+            <tfoot><tr><th scope="row">India</th><td>200 of the 681 glacial lakes monitored in India</td></tr></tfoot>
+          </table>
+          <p class="note">Source: Central Water Commission, <a href="https://cwc.gov.in/sites/default/files/Monitoring_Report_Oct_2026.pdf">Monthly Monitoring Report of Glacial Lakes and Water Bodies, October 2026</a>. CWC checks 2,843 lakes and water bodies that drain to India, in India, Nepal, Bhutan and China, every month from June to October using satellite images. A growing lake is not necessarily about to burst.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>195</dt><dd>high-risk glacial lakes on the National Disaster Management Authority's consolidated list, which changes as lakes grow.<span class="src">Ministry of Earth Sciences, <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2080595">PIB, 4 December 2024</a></span></dd></div>
+          <div><dt>₹150 crore</dt><dd>for the National GLOF Risk Mitigation Project: Arunachal Pradesh ₹45 crore, Sikkim ₹40 crore, Himachal Pradesh ₹35 crore and Uttarakhand ₹30 crore, for hazard assessment, early warning, mitigation and training.<span class="src">Ministry of Home Affairs, <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2099535">PIB, 4 February 2025</a></span></dd></div>
+          <div><dt>1,266</dt><dd>glacial lakes in Uttarakhand (7.6 km²) and 958 in Himachal Pradesh (9.6 km²), in inventories by the Wadia Institute of Himalayan Geology.<span class="src">Ministry of Home Affairs, <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2150261">PIB, 30 July 2025</a></span></dd></div>
+          <div><dt>7,500+</dt><dd>glacial lakes mapped by satellite by the National Remote Sensing Centre since 2011, of about 28,000 in the Indian Himalayan Region.<span class="src">Ministry of Earth Sciences, <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2080595">PIB, 4 December 2024</a></span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section id="data" data-track-section="Himalaya data" aria-labelledby="data-h">
+      <div class="sec-head">
+        <h2 id="data-h">Data for the Himalaya</h2>
+        <p>Open datasets for hazard work in the region, from the <a href="hub.html#catalogue">Hazard Hub catalogue</a>, where each one has its citation and, where available, ready-to-run code.</p>
+      </div>
+      <ul class="dl" id="dsl"><li><p class="state-msg">Loading the datasets</p></li></ul>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts" data-track-section="Himalaya contacts" aria-labelledby="contacts-h">
+      <div class="sec-head">
+        <h2 id="contacts-h">Who to contact <span class="hi" lang="hi" style="display:block;font-size:.5em;font-weight:500;color:var(--scree);margin-top:6px">किससे संपर्क करें</span></h2>
+        <p>Official warnings and help come from these agencies, not from this page. 112 works across India; 1070 and 1077 are the Uttarakhand numbers.</p>
+      </div>
+      <div class="contacts">
+        <div>
+        <dl class="call">
+          <div><dt>112</dt><dd>Emergency: police, fire, ambulance and disaster response<span lang="hi">आपातकालीन सेवा</span></dd></div>
+          <div><dt>1070</dt><dd>State emergency operations centre<span>Uttarakhand State Disaster Management Authority</span></dd></div>
+          <div><dt>1077</dt><dd>District emergency operations centre<span>Your district in Uttarakhand</span></dd></div>
+        </dl>
+        <p class="note">Numbers as listed by the <a href="https://usdma.uk.gov.in/">Uttarakhand State Disaster Management Authority</a>, checked 16 December 2026.</p>
+        </div>
+        <ul class="agencies">
+          <li><a href="https://mausam.imd.gov.in/">India Meteorological Department</a><span>Weather warnings; <a href="https://mausam.imd.gov.in/dehradun/">Meteorological Centre Dehradun</a> for Uttarakhand</span></li>
+          <li><a href="https://sachet.ndma.gov.in/">SACHET</a><span>National alert system of the National Disaster Management Authority</span></li>
+          <li><a href="https://ffs.india-water.gov.in/">Central Water Commission flood forecasts</a><span>River level forecasts at gauging stations</span></li>
+          <li><a href="https://ndma.gov.in/">National Disaster Management Authority</a><span>National guidelines and the GLOF programme</span></li>
+          <li><a href="https://usdma.uk.gov.in/">Uttarakhand State Disaster Management Authority</a><span>Runs the state emergency operations centre</span></li>
+          <li><a href="https://hpsdma.hp.gov.in/">Himachal Pradesh State Disaster Management Authority</a></li>
+          <li><a href="https://jksdma.jk.gov.in/">Jammu and Kashmir State Disaster Management Authority</a></li>
+          <li><a href="https://ssdma.nic.in/">Sikkim State Disaster Management Authority</a></li>
+          <li><a href="https://ladakh.gov.in/">Ladakh administration</a><span>Union territory portal</span></li>
+          <li><a href="https://arunachalpradesh.gov.in/">Government of Arunachal Pradesh</a><span>State portal</span></li>
+          <li><a href="https://www.icimod.org/">ICIMOD</a><span>Regional science centre for the Hindu Kush Himalaya, Kathmandu</span></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -292,6 +390,22 @@ RiverOutlook(document.getElementById('hw'),{hindi:true});
     bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show([].indexOf.call(bar.children,b));});
     show(0);
   }).catch(function(){shown.textContent='The flood record could not be loaded.';});
+})();
+/* ---------- Glacial lakes: CWC October 2026, state figures (report section 5.3) ---------- */
+(function(){
+  var C=[['Arunachal Pradesh',67],['Ladakh',51],['Sikkim',40],['Jammu and Kashmir',27],['Himachal Pradesh',9],['Uttarakhand',6]], max=67;
+  document.getElementById('cwc').innerHTML=C.map(function(c){return '<tr><th scope="row">'+c[0]+'</th><td><span class="bar"><i style="width:'+(c[1]/max*78).toFixed(1)+'%"></i><b>'+c[1]+'</b></span></td></tr>';}).join('');
+})();
+
+/* ---------- Data for the Himalaya: selected entries from the Hub catalogue ---------- */
+(function(){
+  var PICK=['GLOF database of High Mountain Asia','Glacial lakes of the Hindu Kush Himalaya','Glacier change in the Hindu Kush Himalaya, 1990–2020','Glacial lake monitoring reports','Landslide Atlas of India','Bhukosh landslide inventory','IMD gridded rainfall','SACHET national disaster alerts','Bhuvan','ICIMOD Regional Database System','Global GLOF database','Randolph Glacier Inventory 7.0'];
+  var ul=document.getElementById('dsl');
+  fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(function(d){
+    var by={}; d.forEach(function(x){by[x.name]=x;});
+    ul.innerHTML=PICK.filter(function(n){return by[n];}).map(function(n){var x=by[n];
+      return '<li><a href="'+esc(x.url)+'">'+esc(x.name)+'</a><span class="pv">'+esc(x.provider)+' · '+esc(x.coverage)+' · '+esc(x.period)+'</span><p>'+esc(x.desc)+'</p></li>';}).join('');
+  }).catch(function(){ul.innerHTML='<li><p class="state-msg">The list could not be loaded. See the <a href="hub.html#catalogue">Hazard Hub catalogue</a>.</p></li>';});
 })();
 })();
 </script>
