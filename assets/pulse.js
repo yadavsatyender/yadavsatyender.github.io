@@ -97,15 +97,25 @@ function fromUsgs(j){
   });
 }
 
-Promise.all([get(GD,20000),get(EO,15000),get(US,15000)]).then(function(r){
-  srcOK={gdacs:!!r[0],eonet:!!r[1],usgs:!!r[2]};
-  var gd=fromGdacs(r[0]);
+/* Each feed is drawn as soon as it arrives. GDACS often answers slowly, so it is asked two ways at once
+   (directly, and through the site's relay, which may hold a recent copy); the first good answer wins. */
+var RAW={g:null,e:null,u:null}, pending={g:1,e:1,u:1}, loaded=false;
+function rebuild(){
+  var gd=fromGdacs(RAW.g);
   var tc=gd.filter(function(e){return e.kind==='storm';}).map(function(e){return e.title.toLowerCase();});
-  EV=gd.concat(fromEonet(r[1],tc),fromUsgs(r[2]));
-  if(!EV.length)throw 0;
-  track('Live feed','Events loaded');
-  chips();summary();draw();list();
-}).catch(function(){
+  EV=gd.concat(fromEonet(RAW.e,tc),fromUsgs(RAW.u));
+  if(sel&&!byId(sel.id))closeDetail(true);
+  if(EV.length){if(!loaded){loaded=true;track('Live feed','Events loaded');}chips();summary();draw();list();}
+  else if(!pending.g&&!pending.e&&!pending.u)showFallback();
+  else summary();
+}
+function settle(k,j){RAW[k]=j;pending[k]=0;srcOK[k==='g'?'gdacs':k==='e'?'eonet':'usgs']=!!j;rebuild();}
+function first(ps){return new Promise(function(res){var left=ps.length;ps.forEach(function(p){p.then(function(j){if(j&&j.features)res(j);else if(--left===0)res(null);});});});}
+first([get(GD,45000),get('https://himalaya-alerts.yadavsatyender.workers.dev/gdacs',45000)]).then(function(j){settle('g',j);});
+get(EO,20000).then(function(j){settle('e',j);});
+get(US,20000).then(function(j){settle('u',j);});
+function showFallback(){
+  if(fallback)return;
   track('Live feed','Events unavailable');
   fallback=true; typesEl.hidden=true; sigEl.parentNode.hidden=true;
   msg.innerHTML='<p class="state-msg">Live events appear when this page runs on the public website. Shown instead: selected past disasters from my research reading.</p>';
@@ -114,7 +124,7 @@ Promise.all([get(GD,20000),get(EO,15000),get(US,15000)]).then(function(r){
     EV=dd.events.map(function(e,i){return {id:'p'+i,kind:'past',title:e.name,lat:e.lat,lng:e.lng,year:e.year,what:e.kind,date:String(e.year),sig:false};});
     draw();list();
   }).catch(function(){});
-});
+}
 fetch('assets/data/land-path.txt').then(function(r){return r.text();}).then(function(t){document.getElementById('landpath').setAttribute('d',t);}).catch(function(){});
 
 /* ---------- Summary ---------- */
@@ -140,8 +150,13 @@ function summary(){
       parts.push('In the last 7 days USGS recorded '+n(qs.length,'earthquake','earthquakes')+' of magnitude 4.5 or more; the largest was <b>M'+big.mag.toFixed(1)+'</b>, '+esc(big.place||'')+'.');
     } else parts.push('USGS recorded no earthquakes of magnitude 4.5 or more in the last 7 days.');
   }
-  var down=[];if(!srcOK.gdacs)down.push('GDACS');if(!srcOK.eonet)down.push('NASA EONET');if(!srcOK.usgs)down.push('USGS');
-  if(down.length)parts.push(joinList(down)+' did not respond just now, so '+(down.length>1?'their':'its')+' events are missing.');
+  var wait=[],down=[];
+  [['g','gdacs','GDACS floods, droughts and cyclones'],['e','eonet','NASA EONET events'],['u','usgs','USGS earthquakes']].forEach(function(x){
+    if(pending[x[0]])wait.push(x[2]);else if(!srcOK[x[1]])down.push(x[2].split(' ')[0]+(x[0]==='e'?' EONET':''));
+  });
+  if(wait.length)parts.push('Still loading: '+joinList(wait)+'.');
+  if(down.length)parts.push(joinList(down)+' did not respond just now, so '+(down.length>1?'their':'its')+' events are missing. Reload the page to try again.');
+  if(!EV.length){sumEl.innerHTML=parts.join(' ')||'Loading current events…';return;}
   var hm=EV.filter(function(e){return e.lat>=26&&e.lat<=38&&e.lng>=70&&e.lng<=100;}).length;
   parts.push(hm?'Himalayan region: '+n(hm,'event','events')+' on the map now. For official alerts, see the <a href="himalaya.html">Indian Himalaya page</a>.'
                :'Nothing on the map in the Himalayan region right now. For official alerts, see the <a href="himalaya.html">Indian Himalaya page</a>.');
@@ -328,6 +343,7 @@ function list(){
   var zoomed=view.w<999, vs=visible().filter(function(e){return !zoomed||inView(e);}).sort(function(a,b){
     if(a.sig!==b.sig)return a.sig?-1:1; return String(b.date||'').localeCompare(String(a.date||''));
   });
+  if(!EV.length&&!fallback){lh.textContent='Loading events…';listEl.innerHTML='';more.hidden=true;return;}
   lh.textContent=(fallback?'Past disasters':'Most significant first')+' · '+vs.length+(zoomed?' in this view':' events');
   var cap=showAll||full?vs.length:8;
   listEl.classList.toggle('all',showAll);
