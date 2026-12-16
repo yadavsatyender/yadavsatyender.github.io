@@ -56,6 +56,13 @@
 .ds .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ds .acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-family:var(--sans);font-size:.9rem;white-space:nowrap}
 .ds .acts button{font:inherit;background:none;border:0;padding:0;color:var(--lake);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.ds .cite{margin-top:12px;font-family:var(--sans);font-size:.875rem}
+.ds .cite summary{cursor:pointer;color:var(--lake);width:max-content;max-width:100%}
+.ds .cite ol{list-style:none;margin:10px 0 8px;padding:0 0 0 14px;border-left:2px solid var(--rule)}
+.ds .cite li{font-family:var(--serif);font-size:.93rem;line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}
+.ds .cite .cb{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0}
+.ds .cite .cb button{font:inherit;background:none;border:0;padding:4px 0;color:var(--lake);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.ds .cite .chk{color:var(--scree);font-size:.8rem;margin:4px 0 0}
 .empty{font-family:var(--sans);padding:28px 0;color:var(--scree)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--snow);font-family:var(--sans);font-size:.95rem;padding:10px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
@@ -239,6 +246,36 @@ function snippet(d){
   var v='var data = ee.'+d.ee+'("'+d.gee+'");';
   return '// '+d.name+' ('+d.provider+'), found on Hazard Hub\n'+v+'\nprint('+(d.ee==='Image'?'data':'data.limit(5)')+');';
 }
+/* Citations: shown as text, copied as BibTeX or RIS */
+function au(a){var p=a.split(', ');return p.length<2?a:p[0]+', '+p[1].split(/[\s-]+/).map(function(n){return n.charAt(0)+'.';}).join(' ');}
+function names(c){if(!c.authors)return c.org;var a=c.authors.map(au);return a.length>3?a[0]+' et al.':a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];}
+function refHtml(c){
+  var doi='https://doi.org/'+c.doi, t=c.type==='dataset';
+  return esc(names(c))+' ('+c.year+'). '+esc(c.title)+(t?' [Dataset]. '+esc(c.publisher):'. <i>'+esc(c.journal)+'</i>, '+esc(c.volume)+(c.issue?'('+esc(c.issue)+')':'')+', '+esc(c.pages))+'. <a href="'+esc(doi)+'">'+esc(doi)+'</a>';
+}
+function bkey(c){var w=(c.authors?c.authors[0].split(',')[0]:c.org.split(' ')[0]);var t=c.title.split(/[^A-Za-z0-9]+/).filter(function(x){return x.length>3;})[0]||'';return (w+c.year+t).normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toLowerCase();}
+function bib(c){
+  var f=[['author',c.authors?c.authors.join(' and '):'{'+c.org+'}'],['title','{'+c.title+'}'],['year',c.year]];
+  if(c.type==='dataset')f.push(['publisher',c.publisher],['note','Dataset']);
+  else{f.push(['journal',c.journal],['volume',c.volume]);if(c.issue)f.push(['number',c.issue]);f.push(['pages',String(c.pages).replace('\u2013','--')]);}
+  f.push(['doi',c.doi]);
+  return '@'+(c.type==='dataset'?'misc':'article')+'{'+bkey(c)+',\n'+f.map(function(x){return '  '+x[0]+' = {'+x[1]+'}';}).join(',\n')+'\n}';
+}
+function ris(c){
+  var l=['TY  - '+(c.type==='dataset'?'DATA':'JOUR')];
+  (c.authors||[c.org]).forEach(function(a){l.push('AU  - '+a);});
+  l.push('PY  - '+c.year,'TI  - '+c.title);
+  if(c.type==='dataset')l.push('PB  - '+c.publisher);
+  else{l.push('JO  - '+c.journal,'VL  - '+c.volume);if(c.issue)l.push('IS  - '+c.issue);var pg=String(c.pages).split('\u2013');l.push('SP  - '+pg[0]);if(pg[1])l.push('EP  - '+pg[1]);}
+  l.push('DO  - '+c.doi,'UR  - https://doi.org/'+c.doi,'ER  - ');
+  return l.join('\n');
+}
+function citeBlock(d,i){
+  if(!d.cite)return '';
+  return '<details class="cite"><summary>How to cite'+(d.cite.length>1?' ('+d.cite.length+' references)':'')+'</summary><ol>'+d.cite.map(function(c){return '<li>'+refHtml(c)+'</li>';}).join('')+'</ol>'
+    +'<p class="cb"><button type="button" data-cite="bib" data-i="'+i+'" data-track="Copy BibTeX" data-track-detail="'+esc(d.name)+'">Copy BibTeX</button><button type="button" data-cite="ris" data-i="'+i+'" data-track="Copy RIS" data-track-detail="'+esc(d.name)+'">Copy RIS (Zotero, EndNote)</button></p>'
+    +(d.citecheck?'<p class="chk">'+esc(d.citecheck)+'.</p>':'')+'</details>';
+}
 function render(){
   var toks=f.q.toLowerCase().split(/\s+/).filter(Boolean);
   var list=DS.filter(function(d){
@@ -257,7 +294,7 @@ function render(){
     items.forEach(function(d){
       var i=DS.indexOf(d);
       out+='<article class="ds"><div><p class="nm"><a href="'+esc(d.url)+'">'+esc(d.name)+'</a></p><p class="pv">'+esc(d.provider)+'</p><p class="de">'+esc(d.desc)+'</p>'
-        +'<div class="tags">'+d.hazards.map(function(h){return '<span class="tag '+h+'">'+HZ[h]+'</span>';}).join('')+d.access.map(function(a){return '<span class="tag">'+AC[a]+'</span>';}).join('')+'</div></div>'
+        +'<div class="tags">'+d.hazards.map(function(h){return '<span class="tag '+h+'">'+HZ[h]+'</span>';}).join('')+d.access.map(function(a){return '<span class="tag">'+AC[a]+'</span>';}).join('')+'</div>'+citeBlock(d,i)+'</div>'
         +'<dl class="meta"><dt>Coverage</dt><dd>'+esc(d.coverage)+'</dd><dt>Resolution</dt><dd>'+esc(d.resolution)+'</dd><dt>Period</dt><dd>'+esc(d.period)+'</dd><dt>Licence</dt><dd>'+(d.licence?esc(d.licence):'See the provider\'s terms')+'</dd>'+(d.gee?'<dt>Earth Engine</dt><dd><code style="font-size:.82rem;word-break:break-all">'+esc(d.gee)+'</code></dd>':'')+'</dl>'
         +'<div class="acts"><a href="'+esc(d.url)+'">Open dataset</a>'+(d.gee?'<button type="button" data-snip="'+i+'" data-track="Copy Earth Engine code" data-track-detail="'+esc(d.name)+'">Copy Earth Engine code</button>':'')+(d.paper&&d.paper!==d.url?'<a href="'+esc(d.paper)+'">Paper</a>':'')+'</div></article>';
     });
@@ -266,6 +303,13 @@ function render(){
   document.getElementById('results').innerHTML=out||'<p class="empty">No datasets match. Try a broader word, or clear a filter.</p>';
 }
 document.getElementById('results').addEventListener('click',function(e){
+  var cb=e.target.closest('[data-cite]');
+  if(cb){
+    var dc=DS[+cb.dataset.i], isBib=cb.dataset.cite==='bib', txt=dc.cite.map(isBib?bib:ris).join(isBib?'\n\n':'\n'), what=isBib?'BibTeX':'RIS';
+    try{navigator.clipboard.writeText(txt).then(function(){toast(what+' for '+dc.name+' copied.');},function(){toast('Copy was blocked. Select the reference text instead.');});}
+    catch(err){toast('Copy was blocked. Select the reference text instead.');}
+    return;
+  }
   var b=e.target.closest('[data-snip]'); if(!b)return;
   var d=DS[+b.dataset.snip];
   try{navigator.clipboard.writeText(snippet(d)).then(function(){toast('Earth Engine code for '+d.name+' copied.');},function(){toast('Copy was blocked. The collection ID is shown next to the dataset.');});}
