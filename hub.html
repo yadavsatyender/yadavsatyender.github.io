@@ -24,6 +24,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||h>=19||h<7?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="assets/site.css?v=3">
 <link rel="stylesheet" href="assets/outlook.css?v=1">
+<link rel="stylesheet" href="assets/pulse.css?v=1">
 <style>
 .hub-hero{padding:clamp(24px,5vw,64px) 0 clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hub-hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
@@ -75,16 +76,9 @@
 .toast.on{opacity:1}
 
 /* Live watch */
-.watch{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
+.watch{max-width:900px}
 .wcard h3{margin-bottom:4px}
 .wcard .sub{font-family:var(--sans);font-size:.9rem;color:var(--scree);margin:0 0 16px}
-#pulse{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
-#pulse .land{fill:var(--contour);stroke:none}
-.pulse-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--sans);font-size:.85rem;color:var(--scree);margin:10px 0}
-.pulse-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
-.evlist{list-style:none;margin:6px 0 0;padding:0;font-family:var(--sans);font-size:.9rem}
-.evlist li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--rule)}
-.evlist span:last-child{color:var(--scree);white-space:nowrap}
 
 /* Roadmap */
 .road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:r}
@@ -101,7 +95,7 @@
   .sites .hide-m,.muted .hide-m{display:none}
 }
 @media (max-width:960px){
-  .hub-hero,.watch{grid-template-columns:1fr}
+  .hub-hero{grid-template-columns:1fr}
   .road{grid-template-columns:1fr 1fr;row-gap:24px}
   .ds{grid-template-columns:minmax(0,1fr);gap:10px}
   .ds .acts{flex-direction:row;flex-wrap:wrap;gap:8px 18px}
@@ -147,7 +141,7 @@
     <section id="live" data-track-section="Live watch" aria-labelledby="live-h" style="border-top:0;padding-top:clamp(8px,2vw,24px)">
       <div class="sec-head">
         <h2 id="live-h">Live watch</h2>
-        <p>Two views that update every time the page opens: the rainfall and river outlook for my study region in the Uttarakhand Himalaya, and open flood, landslide, storm and earthquake events worldwide. For official alerts across the Himalayan states and the record of past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
+        <p>Two views that update every time the page opens: the rainfall and river outlook for my study region in the Uttarakhand Himalaya, and current floods, droughts, storms, landslides and earthquakes worldwide. For official alerts across the Himalayan states and the record of past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
       </div>
       <div class="watch">
         <div class="wcard">
@@ -155,19 +149,45 @@
           <p class="sub">Rainfall for the next 7 days, and river flow from GloFAS compared with what is normal for the time of year. Indicative only, not a warning.</p>
           <div id="hw"></div>
         </div>
-        <div class="wcard">
-          <h3>Global hazard pulse</h3>
-          <p class="sub">Open events from NASA EONET (last 30 days) and earthquakes of magnitude 4.5 and above from USGS (last 7 days).</p>
-          <div id="pulse-msg"></div>
-          <svg id="pulse" viewBox="0 0 1000 500" role="img" aria-label="World map of current hazard events"><path class="land" id="landpath" d=""/><g id="pulse-pts"></g></svg>
-          <div class="pulse-legend" aria-hidden="true">
-            <span><i style="background:var(--lake)"></i>Floods</span>
-            <span><i style="background:var(--silt-fill)"></i>Landslides</span>
-            <span><i style="background:#6B7FA8"></i>Severe storms</span>
-            <span><i style="background:#C2463A"></i>Earthquakes</span>
+      </div>
+      <div class="pulse" id="pulse-card" data-track-section="Hazard pulse">
+        <div class="pz-top">
+          <div>
+            <h3 id="pz-h">Global hazard pulse</h3>
+            <p class="sub">Floods, droughts and tropical cyclones flagged by GDACS in the last 30 days, open events from NASA EONET, and earthquakes of magnitude 4.5 and above from USGS in the last 7 days.</p>
           </div>
-          <ul class="evlist" id="evlist"></ul>
+          <button type="button" class="pz-exp" id="pz-exp" aria-expanded="false" aria-controls="pulse-card"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Expand map</span></button>
         </div>
+        <p class="pz-sum" id="pz-sum" aria-live="polite">Loading current events…</p>
+        <div class="pz-ctrl">
+          <div class="chips pz-types" id="pz-types" role="group" aria-label="Hazard types shown on the map and in the list"></div>
+          <label class="pz-sig"><input type="checkbox" id="pz-sig"> Significant only</label>
+        </div>
+        <div id="pulse-msg"></div>
+        <div class="pz-body">
+          <div class="pz-mapcol">
+            <div class="pz-mapbox" id="pz-mapbox">
+              <svg id="pulse" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map of current hazard events. The list beside the map holds the same events."><path class="land" id="landpath" d=""/><g id="pulse-pts"></g></svg>
+              <div class="pz-tip" id="pz-tip" hidden></div>
+              <div class="pz-zoom" role="group" aria-label="Zoom the map"><button type="button" id="pz-zin" aria-label="Zoom in">+</button><button type="button" id="pz-zout" aria-label="Zoom out">−</button></div>
+            </div>
+            <div class="chips pz-reg" id="pz-reg" role="group" aria-label="Show a region">
+              <button type="button" data-r="world" aria-pressed="true">World</button>
+              <button type="button" data-r="sasia" aria-pressed="false">South Asia</button>
+              <button type="button" data-r="eap" aria-pressed="false">East Asia and Pacific</button>
+              <button type="button" data-r="am" aria-pressed="false">Americas</button>
+              <button type="button" data-r="eaf" aria-pressed="false">Europe and Africa</button>
+            </div>
+            <p class="pz-key">Click or tap a symbol for details. Larger rings mark stronger earthquakes. A dark outline marks a significant event: a GDACS Orange or Red alert, a USGS PAGER alert of yellow or above, or magnitude 6 or more. Use Expand map to zoom with the mouse wheel, drag or pinch.</p>
+          </div>
+          <div class="pz-side">
+            <div class="pz-detail" id="pz-detail" role="region" aria-label="Event details" hidden></div>
+            <h4 class="pz-lh" id="pz-lh">Events</h4>
+            <ul class="pz-list" id="evlist"></ul>
+            <button type="button" class="pz-more" id="pz-more" hidden>Show all</button>
+          </div>
+        </div>
+        <p class="pz-src">Sources: GDACS (European Commission Joint Research Centre and UN OCHA), NASA EONET, USGS. Indicative only, not an official warning. In India, official alerts come from <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a>.</p>
       </div>
     </section>
 
@@ -225,12 +245,13 @@
 
   <footer class="site">
     <span>© 2026 Satyender Yadav. Catalogue CC BY 4.0. Dataset licences belong to their providers. <a href="privacy.html">Privacy</a></span>
-    <span>Live data: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, GloFAS (Copernicus EMS), NASA EONET, USGS</span>
+    <span>Live data: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, GloFAS (Copernicus EMS), GDACS, NASA EONET, USGS</span>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/outlook.js?v=1"></script>
+<script src="assets/pulse.js?v=1" defer></script>
 <script>
 (function(){
 'use strict';
@@ -358,40 +379,6 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
 /* ---------- Uttarakhand watch (Open-Meteo + GloFAS) ---------- */
 RiverOutlook(document.getElementById('hw'));
 
-/* ---------- Global pulse ---------- */
-(function(){
-  var P=function(lat,lng){return [(lng+180)/360*1000,(90-lat)/180*500];};
-  var g=document.getElementById('pulse-pts'), list=document.getElementById('evlist'), msg=document.getElementById('pulse-msg');
-  var COL={floods:'var(--lake)',landslides:'var(--silt-fill)',severeStorms:'#6B7FA8',eq:'#C2463A'};
-  fetch('assets/data/land-path.txt').then(function(r){return r.text();}).then(function(d){document.getElementById('landpath').setAttribute('d',d);}).catch(function(){});
-  function dot(x,y,c,r,title){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" style="fill:'+c+';stroke:var(--paper)" fill-opacity=".85" stroke-width="1"><title>'+esc(title)+'</title></circle>';}
-  var E=fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&category=floods,landslides,severeStorms&limit=120').then(function(r){if(!r.ok)throw 0;return r.json();});
-  var Q=fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});
-  Promise.all([E,Q]).then(function(res){
-    var evs=[];
-    (res[0].events||[]).forEach(function(e){
-      var geo=e.geometry&&e.geometry[e.geometry.length-1]; if(!geo)return;
-      var c=geo.type==='Point'?geo.coordinates:(geo.coordinates&&geo.coordinates[0]&&geo.coordinates[0][0]); if(!c)return;
-      var cat=e.categories&&e.categories[0]&&e.categories[0].id;
-      evs.push({t:e.title,cat:cat,lat:c[1],lng:c[0],date:geo.date,label:e.categories[0].title});
-    });
-    var qs=res[1]&&res[1].features?res[1].features.map(function(q){return {t:q.properties.place||'Earthquake',cat:'eq',lat:q.geometry.coordinates[1],lng:q.geometry.coordinates[0],date:new Date(q.properties.time).toISOString(),label:'M'+q.properties.mag.toFixed(1)+' earthquake',mag:q.properties.mag};}):[];
-    var s='';
-    qs.forEach(function(q){var p=P(q.lat,q.lng);s+=dot(p[0],p[1],COL.eq,Math.max(2.5,(q.mag-4)*2.4),q.label+', '+q.t);});
-    evs.forEach(function(e){var p=P(e.lat,e.lng);s+=dot(p[0],p[1],COL[e.cat]||'var(--scree)',5,e.label+': '+e.t);});
-    g.innerHTML=s;
-    if(window.siteTrack)siteTrack('action','Live feed','Events loaded');
-    var recent=evs.concat(qs.filter(function(q){return q.mag>=6;})).sort(function(a,b){return (b.date||'').localeCompare(a.date||'');}).slice(0,8);
-    list.innerHTML=recent.map(function(e){return '<li><span>'+esc(e.cat==='eq'?e.label+', '+e.t:e.t)+'</span><span>'+(e.date?new Date(e.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'')+'</span></li>';}).join('');
-  }).catch(function(){
-    if(window.siteTrack)siteTrack('action','Live feed','Events unavailable');
-    msg.innerHTML='<p class="state-msg">Live events appear when this page runs on the public website. Below: selected past disasters from my research reading.</p>';
-    fetch('assets/data/events.json').then(function(r){return r.json();}).then(function(d){
-      g.innerHTML=d.events.map(function(e){var p=P(e.lat,e.lng);return dot(p[0],p[1],'var(--silt-fill)',5,e.name+', '+e.year);}).join('');
-      list.innerHTML=d.events.slice().sort(function(a,b){return b.year-a.year;}).slice(0,8).map(function(e){return '<li><span>'+esc(e.name)+', '+esc(e.kind.toLowerCase())+'</span><span>'+e.year+'</span></li>';}).join('');
-    });
-  });
-})();
 })();
 </script>
 <script src="assets/theme.js?v=3" defer></script>
