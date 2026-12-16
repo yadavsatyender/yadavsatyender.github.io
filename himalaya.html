@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Himalaya | Hazard Hub</title>
+<meta name="description" content="Official alerts in force across the Indian Himalaya, the Uttarakhand rainfall and river outlook, and the record of past glacial lake outburst floods, with sources for every figure.">
+<meta property="og:title" content="Indian Himalaya: alerts, rivers and past floods">
+<meta property="og:description" content="Official alerts across the Himalayan states, river flow against the normal range, and more than a thousand recorded glacial lake outburst floods on one map.">
+<meta name="theme-color" content="#F2F5F4">
+<link rel="canonical" href="https://yadavsatyender.github.io/himalaya.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yadavsatyender.github.io/himalaya.html">
+<meta property="og:site_name" content="Satyender Yadav">
+<meta property="og:image" content="https://yadavsatyender.github.io/assets/img/og-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hazard Hub, Indian Himalaya page">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230F6F6B'/%3E%3Cpath d='M5 20c5-6 9 2 13-4s6-3 9-2' stroke='%23F2F5F4' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||h>=19||h<7?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/outlook.css?v=1">
+<style>
+.crumb{font-family:var(--sans);font-size:.9rem;color:var(--scree);margin:clamp(20px,4vw,40px) 0 0}
+.crumb a{color:var(--scree)}
+.hero{padding:clamp(12px,2vw,20px) 0 clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
+.hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:46ch}
+.hero .by{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:16px 0 0}
+.counts{display:flex;gap:clamp(20px,3vw,40px);font-family:var(--sans);flex-wrap:wrap}
+.counts b{display:block;font-size:2.4rem;font-weight:720;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
+.counts span{font-size:.9rem;color:var(--scree)}
+[lang=hi]{font-family:var(--sans)}
+h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree);margin-top:2px}
+
+.watch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+.wcard h3{margin-bottom:4px}
+.wcard .sub{font-family:var(--sans);font-size:.9rem;color:var(--scree);margin:0 0 16px}
+.alerts{list-style:none;margin:0;padding:0;font-family:var(--sans)}
+.alerts .st{font-size:.82rem;color:var(--scree);padding:14px 0 4px;border-bottom:1px solid var(--rule)}
+.alerts .st:first-child{padding-top:0}
+.alert{padding:10px 0 12px;border-bottom:1px solid var(--rule)}
+.alert .ev{font-weight:600}
+.alert .sev{font-size:.8rem;color:var(--scree);margin-left:6px}
+.alert .sev.up{color:var(--silt);font-weight:600}
+.alert .hd{font-family:var(--serif);margin:4px 0 0;line-height:1.45}
+.alert .hd[lang=hi]{font-family:var(--sans);font-size:.92rem;color:var(--scree)}
+.alert .until{font-size:.82rem;color:var(--scree);margin:4px 0 0}
+.calm{font-family:var(--sans);font-size:.88rem;color:var(--scree);margin:12px 0 0}
+.note{font-family:var(--sans);font-size:.82rem;color:var(--scree);margin:12px 0 0;line-height:1.5}
+
+.past{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.periods{margin:0 0 14px}
+.periods button b{font-weight:500;color:var(--scree);margin-left:4px;font-variant-numeric:tabular-nums}
+.periods button[aria-pressed="true"] b{color:inherit}
+#map{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+#map .grat{stroke:var(--rule);stroke-width:1}
+#map .gl{font-family:var(--sans);font-size:11px;fill:var(--scree)}
+#map .riv{fill:none;stroke:var(--lake-fill);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+#map .rl{font-family:var(--serif);font-style:italic;font-size:13px;fill:var(--lake)}
+#map .pl{font-family:var(--sans);font-size:12px;fill:var(--ink)}
+#map .pd{fill:var(--ink)}
+#map .glof{fill:var(--silt-fill);fill-opacity:.7;stroke:var(--paper);stroke-width:.6}
+#map .dz{fill:none;stroke:var(--ink);stroke-width:2}
+#map .dz.on{stroke:var(--lake);stroke-width:3}
+#map .dl{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.mapkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--sans);font-size:.85rem;color:var(--scree);margin:10px 0 0}
+.mapkey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.mapkey .k-glof{background:var(--silt-fill)}
+.mapkey .k-dis{border:2px solid var(--ink);width:10px;height:10px}
+.mapkey .k-riv{border-radius:0;height:0;border-top:2px solid var(--lake-fill);width:16px;vertical-align:3px}
+#shown{font-family:var(--sans);font-size:.9rem;color:var(--scree);margin:0 0 8px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 12px;padding:12px 0;border-top:1px solid var(--rule)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl .yr{font-family:var(--sans);font-weight:650;font-stretch:112%;font-variant-numeric:tabular-nums}
+.tl b{font-family:var(--sans);font-weight:600;display:block}
+.tl .k{font-family:var(--sans);font-size:.85rem;color:var(--scree)}
+.tl p{margin:4px 0 0;font-size:.95rem;line-height:1.45}
+.tl .src{font-family:var(--sans);font-size:.82rem;margin-top:4px}
+.tl .src a{display:inline-block;padding:3px 0}
+.tl li.on .yr{color:var(--lake)}
+.tl h3{margin:0 0 12px}
+
+@media (max-width:1100px) and (min-width:961px){
+  .sites .hide-m,.muted .hide-m{display:none}
+}
+@media (max-width:960px){
+  .hero,.watch,.past{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #map .gl{display:none}
+  #map .pl,#map .rl,#map .dl{font-size:22px}
+  #map .glof{r:5}
+  #map .dz{r:8;stroke-width:3}
+  .alert .hd{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="index.html">Satyender Yadav</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="hub.html" aria-current="page">Hazard Hub</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li class="theme-item"><button type="button" class="theme-toggle" aria-label="Switch colour mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-tip" aria-hidden="true">Switch colour mode</span></button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="crumb"><a href="hub.html">Hazard Hub</a> / Indian Himalaya</p>
+    <div class="hero">
+      <div>
+        <h1>Indian Himalaya</h1>
+        <p class="lede">Official alerts in force from Ladakh to Arunachal Pradesh, the rainfall and river outlook for Uttarakhand, and the record of past glacial lake outburst floods.</p>
+        <p class="by">Part of the Hazard Hub, curated by Satyender Yadav. Indicative only, not a warning. <span lang="hi" class="hi-line">केवल जानकारी के लिए, यह चेतावनी नहीं है।</span></p>
+      </div>
+      <div class="counts" aria-label="This page at a glance">
+        <div><b id="n-alerts">–</b><span>official alerts in force</span></div>
+        <div><b>6</b><span>rivers watched</span></div>
+        <div><b id="n-glofs">–</b><span>past lake outburst floods mapped</span></div>
+      </div>
+    </div>
+
+    <!-- NOW -->
+    <section id="now" data-track-section="Himalaya now" aria-labelledby="now-h" style="border-top:0;padding-top:clamp(8px,2vw,24px)">
+      <div class="sec-head">
+        <h2 id="now-h">Now</h2>
+        <p>What official agencies are warning about across the six Himalayan states and union territories, and how rain and river flow compare with normal in Uttarakhand. Both update every time the page opens.</p>
+      </div>
+      <div class="watch">
+        <div class="wcard">
+          <h3>Official alerts <span class="hi" lang="hi">आधिकारिक चेतावनियाँ</span></h3>
+          <p class="sub">Alerts in force from India's national alert system, SACHET, for Uttarakhand, Himachal Pradesh, Jammu and Kashmir, Ladakh, Sikkim and Arunachal Pradesh.</p>
+          <div id="alerts" aria-live="polite"><p class="state-msg">Loading official alerts</p></div>
+        </div>
+        <div class="wcard">
+          <h3>Uttarakhand rainfall and river outlook <span class="hi" lang="hi">उत्तराखंड: वर्षा और नदी का पूर्वानुमान</span></h3>
+          <p class="sub">Rainfall for the next 7 days, and river flow from GloFAS compared with what is normal for the time of year.</p>
+          <div id="hw"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAST -->
+    <section id="past" data-track-section="Himalaya past" aria-labelledby="past-h">
+      <div class="sec-head">
+        <h2 id="past-h">Past</h2>
+        <p>Glacial lake outburst floods recorded in the Himalaya and neighbouring ranges, and eight disasters that shaped hazard work in the region. Recent decades hold more records partly because satellites now watch more lakes.</p>
+      </div>
+      <div class="past">
+        <div>
+          <div class="chips periods" role="group" aria-label="Show floods from" data-track-group="GLOF period" id="periods"></div>
+          <p id="shown" aria-live="polite"></p>
+          <svg id="map" viewBox="0 0 763.2 360" role="img" aria-labelledby="map-t">
+            <title id="map-t">Map of recorded glacial lake outburst floods between 26 and 38 degrees north and 70 and 100 degrees east, with main rivers and eight major disasters</title>
+            <g id="m-grat"></g><g id="m-riv"></g><g id="m-glof"></g><g id="m-place"></g><g id="m-dis"></g>
+          </svg>
+          <div class="mapkey" aria-hidden="true"><span><i class="k-glof"></i>Recorded lake outburst flood</span><span><i class="k-dis"></i>Disaster in the list</span><span><i class="k-riv"></i>Main river</span></div>
+          <p class="note">Floods: Glacial Lake Outburst Flood Database v4.2 (Lützow and others, CC BY 4.0), location and year only. Rivers: Natural Earth. International boundaries are not drawn.</p>
+        </div>
+        <div>
+          <h3>Eight disasters</h3>
+          <ol class="tl" id="tl"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span>© 2026 Satyender Yadav. Page text CC BY 4.0. Data belong to their providers. <a href="privacy.html">Privacy</a></span>
+    <span>Live data: SACHET (NDMA), <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, GloFAS (Copernicus EMS)</span>
+  </footer>
+</div>
+
+<script src="assets/outlook.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var nf=new Intl.NumberFormat('en-GB');
+
+/* ---------- Now: river outlook (shared with the Hub), with Hindi status lines ---------- */
+RiverOutlook(document.getElementById('hw'),{hindi:true});
+
+/* ---------- Now: official alerts via the relay (SACHET does not allow browsers on other sites) ---------- */
+(function(){
+  var el=document.getElementById('alerts'), n=document.getElementById('n-alerts');
+  var STATES=['Uttarakhand','Himachal Pradesh','Jammu and Kashmir','Ladakh','Sikkim','Arunachal Pradesh'];
+  var IST={timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false};
+  function when(t){return new Date(t).toLocaleString('en-GB',IST).replace(',','');}
+  var LINK='<a href="https://sachet.ndma.gov.in/">sachet.ndma.gov.in</a>';
+  fetch('https://himalaya-alerts.yadavsatyender.workers.dev/himalaya').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    var now=Date.now(), list=d.alerts.filter(function(a){return Date.parse(a.expires)>now;});
+    n.textContent=list.length;
+    var by={}; list.forEach(function(a){(by[a.state]=by[a.state]||[]).push(a);});
+    var quiet=STATES.filter(function(s){return !by[s]&&d.failed.indexOf(s)<0;});
+    var h=list.length?'<ul class="alerts">':'<p class="calm">No alerts are in force in the six states and union territories right now.</p>';
+    STATES.forEach(function(s){
+      if(!by[s])return;
+      h+='<li class="st">'+esc(s)+'</li>';
+      by[s].forEach(function(a){
+        var up=/severe|extreme|moderate/i.test(a.severity);
+        h+='<li class="alert"><span class="ev">'+esc(a.event)+'</span><span class="sev'+(up?' up':'')+'">'+esc(a.severity)+'</span>'
+          +'<p class="hd">'+esc(a.headline)+'</p>'
+          +(a.headline_hi?'<p class="hd" lang="hi">'+esc(a.headline_hi)+'</p>':'')
+          +'<p class="until">Until '+when(a.expires)+' IST · from '+esc(a.sender.replace(/-/g,' '))+'</p></li>';
+      });
+    });
+    if(list.length)h+='</ul>';
+    if(list.length&&quiet.length)h+='<p class="calm">No alerts in force: '+esc(quiet.join(', '))+'.</p>';
+    if(d.failed.length)h+='<p class="calm">Could not be read just now: '+esc(d.failed.join(', '))+'. See '+LINK+'.</p>';
+    h+='<p class="note">From SACHET, the alert system of the National Disaster Management Authority, read at '+when(d.fetched)+' IST. In an emergency, follow your district administration and dial 112.</p>';
+    el.innerHTML=h;
+    if(window.siteTrack)siteTrack('action','Live feed','Himalaya alerts loaded');
+  }).catch(function(){
+    n.textContent='–';
+    el.innerHTML='<p class="state-msg">Official alerts could not be loaded just now. See them at '+LINK+', the alert system of the National Disaster Management Authority.</p>';
+    if(window.siteTrack)siteTrack('action','Live feed','Himalaya alerts unavailable');
+  });
+})();
+
+/* ---------- Past: GLOF map and disaster list ---------- */
+(function(){
+  // Keep in step with tools/build_himalaya_rivers.py
+  var W=70,E=100,S=26,N=38,K=30,CX=K*Math.cos(32*Math.PI/180);
+  function P(lat,lng){return [(lng-W)*CX,(N-lat)*K];}
+  var svg=function(id){return document.getElementById(id);};
+  var g='';
+  [75,80,85,90,95].forEach(function(x){var a=P(N,x)[0];g+='<line class="grat" x1="'+a.toFixed(1)+'" y1="0" x2="'+a.toFixed(1)+'" y2="360"/><text class="gl" x="'+(a+4).toFixed(1)+'" y="354">'+x+'° E</text>';});
+  [28,30,32,34,36].forEach(function(y){var b=P(y,W)[1];g+='<line class="grat" x1="0" y1="'+b+'" x2="763.2" y2="'+b+'"/><text class="gl" x="4" y="'+(b-4)+'">'+y+'° N</text>';});
+  svg('m-grat').innerHTML=g;
+  // [name, lat, lng, label to the left?, label below?]
+  var PLACES=[['Leh',34.16,77.58],['Gilgit',35.92,74.31,1],['Dehradun',30.32,78.03,1],['Kathmandu',27.71,85.32,1,1],['Gangtok',27.33,88.61],['Lhasa',29.65,91.17]];
+  svg('m-place').innerHTML=PLACES.map(function(p){var q=P(p[1],p[2]);return '<circle class="pd" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="2.2"/><text class="pl" x="'+(q[0]+(p[3]?-5:5)).toFixed(1)+'" y="'+(q[1]+(p[4]?15:4)).toFixed(1)+'"'+(p[3]?' text-anchor="end"':'')+'>'+p[0]+'</text>';}).join('');
+  var RL=[['Indus',33.0,70.9],['Sutlej',31.25,77.0],['Ganga',26.75,79.2],['Yarlung Tsangpo',29.05,86.0],['Brahmaputra',26.55,92.2]];
+  fetch('assets/data/himalaya-rivers.json?v=1').then(function(r){return r.json();}).then(function(d){
+    svg('m-riv').innerHTML=d.rivers.map(function(r){return '<path class="riv" d="'+r.d+'"/>';}).join('')
+      +RL.map(function(l){var q=P(l[1],l[2]);return '<text class="rl" x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'">'+l[0]+'</text>';}).join('');
+  }).catch(function(){});
+
+  // Disasters: notes from assets/data/events.json; sources checked in Crossref
+  var DIS=[
+    {n:'Attabad landslide',y:2010,lat:36.32,lng:74.82,k:'Landslide dam, Pakistan',t:'A landslide dammed the Hunza River and formed Attabad Lake.',s:'Chen et al. 2016, Landslides',doi:'10.1007/s10346-016-0721-7'},
+    {n:'Kedarnath disaster',y:2013,lat:30.73,lng:79.07,k:'Flood and debris flow, Uttarakhand',t:'Extreme rainfall and the breach of Chorabari Lake.',s:'Allen et al. 2015, Landslides',doi:'10.1007/s10346-015-0584-3'},
+    {n:'Chamoli disaster',y:2021,lat:30.37,lng:79.73,k:'Rock and ice avalanche, Uttarakhand',t:'An avalanche from Ronti Peak turned into a debris flow that destroyed two hydropower projects.',s:'Shugar et al. 2021, Science',doi:'10.1126/science.abh4455'},
+    {n:'Melamchi flood',y:2021,lat:27.83,lng:85.57,k:'Cascading flood, Nepal',t:'Flood and debris flow along the Melamchi River.',s:'Maharjan et al. 2021, ICIMOD',doi:'10.53055/icimod.981'},
+    {n:'Joshimath subsidence',y:2023,lat:30.56,lng:79.56,k:'Land subsidence, Uttarakhand',t:'Cracking ground forced evacuations across the town.',s:'Sarkar et al. 2024, Journal of the Geological Society of India',doi:'10.17491/jgsi/2024/173863'},
+    {n:'South Lhonak flood',y:2023,lat:27.91,lng:88.19,k:'Glacial lake outburst flood, Sikkim',t:'The outburst flood down the Teesta breached the Chungthang dam.',s:'Sattar et al. 2025, Science',doi:'10.1126/science.ads2659'},
+    {n:'Thame flood',y:2024,lat:27.83,lng:86.65,k:'Glacial lake outburst flood, Nepal',t:'The outburst flood destroyed much of Thame village.',s:'Maharjan et al. 2025, ICIMOD',doi:'10.53055/icimod.1101'},
+    {n:'Dharali flash flood',y:2025,lat:31.04,lng:78.79,k:'Flash flood and debris flow, Uttarakhand',t:'A debris flow on the Kheer Ganga, Uttarkashi.',s:'Nainwal et al. 2026, Landslides',doi:'10.1007/s10346-026-02747-4'}
+  ];
+  svg('m-dis').innerHTML=DIS.map(function(d,i){var q=P(d.lat,d.lng);return '<g data-i="'+i+'"><circle class="dz" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5"><title>'+esc(d.n+', '+d.y)+'</title></circle></g>';}).join('');
+  var tl=document.getElementById('tl');
+  tl.innerHTML=DIS.map(function(d,i){return '<li data-i="'+i+'"><span class="yr">'+d.y+'</span><div><b>'+esc(d.n)+'</b><span class="k">'+esc(d.k)+'</span><p>'+esc(d.t)+'</p><div class="src">Study: <a href="https://doi.org/'+d.doi+'">'+esc(d.s)+'</a></div></div></li>';}).join('');
+  var label=svg('m-dis');
+  function mark(i,on){
+    var c=label.querySelector('[data-i="'+i+'"] circle'), li=tl.querySelector('[data-i="'+i+'"]');
+    c.classList.toggle('on',on); li.classList.toggle('on',on);
+    var old=label.querySelector('.dl'); if(old)old.remove();
+    if(on){var d=DIS[i],q=P(d.lat,d.lng),right=q[0]<600;
+      label.insertAdjacentHTML('beforeend','<text class="dl" x="'+(q[0]+(right?10:-10)).toFixed(1)+'" y="'+(q[1]-9).toFixed(1)+'" text-anchor="'+(right?'start':'end')+'">'+esc(d.n+', '+d.y)+'</text>');
+      c.parentNode.parentNode.appendChild(c.parentNode);}
+  }
+  ['mouseover','focusin'].forEach(function(ev){tl.addEventListener(ev,function(e){var li=e.target.closest('li[data-i]');if(li)mark(+li.dataset.i,true);});});
+  ['mouseout','focusout'].forEach(function(ev){tl.addEventListener(ev,function(e){var li=e.target.closest('li[data-i]');if(li)mark(+li.dataset.i,false);});});
+
+  var PER=[['All years',-1e4,1e4],['Before 1990',-1e4,1989],['1990s',1990,1999],['2000s',2000,2009],['2010s',2010,2019],['2020s',2020,2029]];
+  var pts=[], dots=svg('m-glof'), shown=document.getElementById('shown'), bar=document.getElementById('periods');
+  function show(k){
+    var p=PER[k], inP=pts.filter(function(e){return e[2]>=p[1]&&e[2]<=p[2];});
+    dots.innerHTML=inP.map(function(e){var q=P(e[0],e[1]);return '<circle class="glof" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3"/>';}).join('');
+    shown.textContent=k===0?'Showing all '+nf.format(inP.length)+' recorded floods, '+pts.reduce(function(m,e){return Math.min(m,e[2]);},3000)+' to '+pts.reduce(function(m,e){return Math.max(m,e[2]);},0)+'.':'Showing '+nf.format(inP.length)+' recorded floods from '+(k===1?'before 1990':'the '+p[0])+'.';
+    [].forEach.call(bar.children,function(b,i){b.setAttribute('aria-pressed',i===k?'true':'false');});
+  }
+  fetch('assets/data/glofs.json').then(function(r){return r.json();}).then(function(d){
+    pts=d.events.filter(function(e){return e[2]&&e[0]>=S&&e[0]<=N&&e[1]>=W&&e[1]<=E;});
+    document.getElementById('n-glofs').textContent=nf.format(pts.length);
+    bar.innerHTML=PER.map(function(p){var c=pts.filter(function(e){return e[2]>=p[1]&&e[2]<=p[2];}).length;return '<button type="button" aria-pressed="false">'+p[0]+'<b>'+nf.format(c)+'</b></button>';}).join('');
+    bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show([].indexOf.call(bar.children,b));});
+    show(0);
+  }).catch(function(){shown.textContent='The flood record could not be loaded.';});
+})();
+})();
+</script>
+<script src="assets/theme.js?v=3" defer></script>
+<script src="assets/analytics.js" defer></script>
+</body>
+</html>
