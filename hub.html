@@ -78,7 +78,8 @@
 .toast.on{opacity:1}
 
 /* Live watch */
-.watch{max-width:900px}
+.watch{max-width:900px;margin-top:clamp(36px,5vw,56px);padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--rule)}
+#live .pulse:not(.pz-full){margin-top:0;padding-top:0;border-top:0} /* the pulse leads Live watch; the outlook follows */
 .wcard h3{margin-bottom:4px}
 .wcard .sub{font-family:var(--sans);font-size:.9rem;color:var(--scree);margin:0 0 16px}
 
@@ -143,14 +144,7 @@
     <section id="live" data-track-section="Live watch" aria-labelledby="live-h" style="border-top:0;padding-top:clamp(8px,2vw,24px)">
       <div class="sec-head">
         <h2 id="live-h">Live watch</h2>
-        <p>Two views that update every time the page opens: the rainfall and river outlook for my study region in the Uttarakhand Himalaya, and current floods, droughts, storms, landslides and earthquakes worldwide. For official alerts across the Himalayan states and the record of past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
-      </div>
-      <div class="watch">
-        <div class="wcard">
-          <h3>Uttarakhand rainfall and river outlook</h3>
-          <p class="sub">Rainfall for the next 7 days, and river flow from GloFAS compared with what is normal for the time of year. Indicative only, not a warning.</p>
-          <div id="hw"></div>
-        </div>
+        <p>Two views that update every time the page opens: current floods, droughts, storms, landslides and earthquakes worldwide, and the rainfall and river outlook for my study region in the Uttarakhand Himalaya. For official alerts across the Himalayan states and the record of past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
       </div>
       <div class="pulse" id="pulse-card" data-track-section="Hazard pulse">
         <div class="pz-top">
@@ -190,6 +184,13 @@
           </div>
         </div>
         <p class="pz-src">Sources: GDACS (European Commission Joint Research Centre and UN OCHA), NASA EONET, USGS. Indicative only, not an official warning. In India, official alerts come from <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a>.</p>
+      </div>
+      <div class="watch">
+        <div class="wcard">
+          <h3>Uttarakhand rainfall and river outlook</h3>
+          <p class="sub">Rainfall for the next 7 days, and river flow from GloFAS compared with what is normal for the time of year. Indicative only, not a warning.</p>
+          <div id="hw"></div>
+        </div>
       </div>
     </section>
 
