@@ -877,8 +877,8 @@ fetch('posts/index.json').then(function(r){return r.json();}).then(function(list
   var el=document.getElementById('latest-posts');
   list=list.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,3);
   el.innerHTML=list.map(function(p){
-    var d=new Date(p.date+'T00:00:00');
-    return '<li><time datetime="'+esc(p.date)+'">'+d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</time><h3><a href="'+(p.url?esc(p.url):'blog/'+esc(p.slug)+'.html')+'">'+esc(p.title)+'</a></h3><p>'+esc(p.summary)+(p.url?' <span class="muted">Published on '+esc(p.source||'another site')+'.</span>':'')+'</p></li>';
+    var mo=/^\d{4}-\d{2}$/.test(p.date),d=new Date(p.date+(mo?'-01':'')+'T00:00:00');
+    return '<li><time datetime="'+esc(p.date)+'">'+d.toLocaleDateString('en-GB',mo?{month:'short',year:'numeric'}:{day:'numeric',month:'short',year:'numeric'})+'</time><h3><a href="'+(p.url?esc(p.url):'blog/'+esc(p.slug)+'.html')+'">'+esc(p.title)+'</a></h3><p>'+esc(p.summary)+(p.url?' <span class="muted">Published on '+esc(p.source||'another site')+'.</span>':'')+'</p></li>';
   }).join('');
 }).catch(function(){});
 
