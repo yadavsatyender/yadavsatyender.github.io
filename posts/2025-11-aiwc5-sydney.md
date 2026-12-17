@@ -1,12 +1,12 @@
 In November 2025 I flew to Sydney for the AIWC@5 Partners Forum and International Symposium of the Australia India Water Centre (AIWC), held from 17 to 19 November at the Whitlam Institute, Western Sydney University. It was my first international conference and my first visit to Australia. The Centre, co-led by Western Sydney University and IIT Guwahati, was marking five years of Australia–India work on water security, sustainable agriculture and climate resilience, and about 80 delegates came from both countries.
 
-<figure><img src="posts/img/aiwc-1-talk.webp" width="1600" height="1200" decoding="async" alt="Satyender Yadav at a podium beside a Western Sydney University School of Science banner, gesturing towards a slide titled 'Derived AHP Weights for HMHSI and IDV' while delegates listen."><figcaption>Presenting at the Whitlam Institute, 17 November 2025.</figcaption></figure>
+<figure><img src="posts/img/aiwc-1-talk.webp" width="1600" height="1200" decoding="async" alt="Satyender Yadav at a podium beside a Western Sydney University School of Science banner, gesturing towards a slide of tables while delegates listen."><figcaption>Presenting at the Whitlam Institute, 17 November 2025.</figcaption></figure>
 
 ## The talk
 
 On 17 November I gave an oral talk, from work with my supervisor, Dr Pankaj Kumar: *Integrating rapid-onset hydro-meteorological hazards and drought risks: a sub-district scale composite mapping framework for the Indian Himalayas*.
 
-Floods and landslides strike within hours; drought builds over months. The same sub-districts in the Himalaya often face both, yet they are usually mapped apart. The framework brings them onto one map at the scale where district plans are made. It combines a hydro-meteorological hazard susceptibility index with an integrated drought vulnerability index, each built from weighted layers using the analytic hierarchy process (AHP). In the hazard index, monsoon rainfall carried the most weight, followed by slope and distance to rivers.
+Floods and landslides strike within hours; drought builds over months. The same sub-districts in the Himalaya often face both, yet they are usually mapped apart. The framework brings them onto one map at the scale where district plans are made. It pairs a hazard susceptibility index for floods and landslides with a drought vulnerability index that draws on both physical and social indicators, from rainfall, terrain, land cover and surface water to population. Read side by side, the two show where sudden and slow-onset hazards overlap, and where preparing for one should also account for the other.
 
 <figure><img src="posts/img/aiwc-2-talk-close.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Satyender Yadav speaking at the podium, with a large black-and-white portrait of Gough Whitlam on the wall behind him."><figcaption>Speaking under the portrait of Gough Whitlam, after whom the Institute is named.</figcaption></figure>
 
