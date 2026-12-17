@@ -214,8 +214,17 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
 .facts dd+dd{margin-top:8px}
 
 /* Writing + hub teasers */
-.posts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.posts li{border-top:2px solid var(--ink);padding-top:14px}
+.posts-wrap{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:clamp(10px,1.6vw,20px);align-items:center}
+.posts{--pg:clamp(20px,3vw,40px);--per:3;list-style:none;margin:0;padding:0 0 6px;display:flex;gap:var(--pg);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.posts::-webkit-scrollbar{display:none}
+.posts:focus-visible{outline:2px solid var(--lake);outline-offset:6px}
+.posts li{flex:0 0 calc((100% - (var(--per) - 1) * var(--pg)) / var(--per));scroll-snap-align:start;border-top:2px solid var(--ink);padding-top:14px}
+.pnav{width:40px;height:40px;border-radius:50%;border:1px solid var(--contour-major);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.pnav:hover{border-color:var(--ink);color:var(--lake)}
+.pnav:disabled{opacity:.3;cursor:default;border-color:var(--rule);color:var(--ink)}
+.pnav svg{width:18px;height:18px}
+.posts-count{font-family:var(--sans);font-size:.85rem;color:var(--scree);margin:14px 0 0;text-align:center}
+@media (prefers-reduced-motion:reduce){.posts{scroll-behavior:auto}}
 .posts time{font-family:var(--sans);font-size:.85rem;color:var(--scree)}
 .posts h3{margin:6px 0 8px}
 .posts h3 a{color:var(--ink);text-decoration:none}
@@ -247,7 +256,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
 @media (max-width:960px){
   .hero,.explain,.assist,.about,.hubteaser{grid-template-columns:1fr}
   .panel{grid-template-columns:1fr}
-  .posts{grid-template-columns:1fr 1fr}
+  .posts{--per:2}
   .contact,.phd{grid-template-columns:1fr;gap:14px}
   .phd dl{grid-template-columns:1fr;gap:4px}
   .phd dd{margin-bottom:12px}
@@ -258,7 +267,9 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
   .news-list li{grid-template-columns:1fr;gap:0;padding:8px 0}
   .pipeline{grid-template-columns:1fr}
   .pipeline li+li{padding-left:0;border-left:0}
-  .posts{grid-template-columns:1fr}
+  .posts{--per:1}
+  .posts-wrap{grid-template-columns:36px minmax(0,1fr) 36px;gap:8px}
+  .pnav{width:36px;height:36px}
   .pub{grid-template-columns:1fr;gap:4px}
   .contact dl{grid-template-columns:1fr;gap:2px}
   .contact dd{margin-bottom:10px}
@@ -670,10 +681,15 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
     <!-- BLOG TEASER -->
     <section id="writing" data-track-section="Field notes" aria-labelledby="w-h">
       <div class="sec-head">
-        <h2 id="w-h">Field notes</h2>
-        <p>Stories from research and practice: what worked, what failed, and what I learned. <a href="blog.html">All posts</a></p>
+        <h2 id="w-h">News and stories</h2>
+        <p>Talks, conferences and launches, and the stories behind them: what worked, what failed, and what I learned. <a href="blog.html">All posts</a></p>
       </div>
-      <ul class="posts" id="latest-posts"><li><h3><a href="blog.html">Read the blog</a></h3></li></ul>
+      <div class="posts-wrap">
+        <button type="button" class="pnav" id="posts-prev" aria-controls="latest-posts" aria-label="Previous stories" data-track="Stories carousel" data-track-detail="previous" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <ul class="posts" id="latest-posts" tabindex="0" aria-label="Latest news and stories, scroll sideways for more"><li><h3><a href="blog.html">Read all posts</a></h3></li></ul>
+        <button type="button" class="pnav" id="posts-next" aria-controls="latest-posts" aria-label="Next stories" data-track="Stories carousel" data-track-detail="next" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <p class="posts-count" id="posts-count" aria-live="polite"></p>
     </section>
 
     <!-- HUB TEASER -->
@@ -885,11 +901,22 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 /* ---------- Latest blog posts ---------- */
 fetch('posts/index.json').then(function(r){return r.json();}).then(function(list){
   var el=document.getElementById('latest-posts');
-  list=list.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,3);
+  list=list.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
   el.innerHTML=list.map(function(p){
     var mo=/^\d{4}-\d{2}$/.test(p.date),d=new Date(p.date+(mo?'-01':'')+'T00:00:00');
     return '<li><time datetime="'+esc(p.date)+'">'+d.toLocaleDateString('en-GB',mo?{month:'short',year:'numeric'}:{day:'numeric',month:'short',year:'numeric'})+'</time><h3><a href="'+(p.url?esc(p.url):'blog/'+esc(p.slug)+'.html')+'">'+esc(p.title)+'</a></h3><p>'+esc(p.summary)+(p.url?' <span class="muted">Published on '+esc(p.source||'another site')+'.</span>':'')+'</p></li>';
   }).join('');
+  /* arrows move one card at a time; buttons switch off at either end */
+  var prev=document.getElementById('posts-prev'),next=document.getElementById('posts-next'),cnt=document.getElementById('posts-count');
+  function step(){var li=el.querySelector('li');if(!li)return el.clientWidth;return li.getBoundingClientRect().width+parseFloat(getComputedStyle(el).columnGap||0);}
+  function sync(){var max=el.scrollWidth-el.clientWidth-2,st=step(),per=Math.max(1,Math.round((el.clientWidth+parseFloat(getComputedStyle(el).columnGap||0))/st)),first=Math.round(el.scrollLeft/st)+1,last=Math.min(list.length,first+per-1);
+    prev.disabled=el.scrollLeft<=2;next.disabled=el.scrollLeft>=max;
+    cnt.textContent=list.length>per?(first===last?first:first+'–'+last)+' of '+list.length:'';}
+  prev.addEventListener('click',function(){el.scrollBy({left:-step()});});
+  next.addEventListener('click',function(){el.scrollBy({left:step()});});
+  el.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();next.click();}else if(e.key==='ArrowLeft'){e.preventDefault();prev.click();}});
+  var t;el.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(sync,60);},{passive:true});
+  window.addEventListener('resize',sync);sync();
 }).catch(function(){});
 
 /* ---------- Hub stats ---------- */

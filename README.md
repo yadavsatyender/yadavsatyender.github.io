@@ -1,6 +1,6 @@
 # yadavsatyender.github.io
 
-Personal research website of Satyender Yadav, with Hazcade (called Hazard Hub until December 2026), its open-data catalogue for multi-hazard risk, and the Field notes blog. Plain HTML, CSS and JavaScript: no build step, so it runs on GitHub Pages as it is.
+Personal research website of Satyender Yadav, with Hazcade (called Hazard Hub until December 2026), its open-data catalogue for multi-hazard risk, and the News and stories blog. Plain HTML, CSS and JavaScript: no build step, so it runs on GitHub Pages as it is.
 
 ## Pages
 
@@ -8,7 +8,7 @@ Personal research website of Satyender Yadav, with Hazcade (called Hazard Hub un
 |---|---|
 | `index.html` | Home: globe, research (risk equation), map-unit explainer, AI assistant, publications, about, contact |
 | `hub.html` | Hazcade: live Uttarakhand rainfall and river outlook, global hazard pulse, dataset catalogue |
-| `blog.html` | Field notes: list of posts |
+| `blog.html` | News and stories: list of posts (called Field notes until December 2026) |
 | `blog/` | One page per post, built from `posts/*.md` by `tools/make_posts.mjs` (in the private workspace) |
 | `cv.pdf` | **Add this.** Use a public version of your CV without phone number and referee contacts |
 
