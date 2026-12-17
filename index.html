@@ -197,8 +197,14 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
 .pubgroup{font-family:var(--sans);font-size:1.05rem;font-weight:620;margin:40px 0 16px;padding-top:0}
 
 /* About */
-.about-photo{margin:22px 0 0;max-width:480px}
+.about-h{margin:0 0 clamp(24px,3vw,40px)}
+.about-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:start;margin-bottom:clamp(40px,5vw,64px);padding-bottom:clamp(32px,4vw,48px);border-bottom:1px solid var(--rule)}
+.about-photo{margin:0;position:sticky;top:40px}
 .about-photo img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--rule)}
+.about-text{max-width:var(--measure)}
+.about-text p{margin:0 0 1em}
+.about-text p:last-child{margin-bottom:0}
+.about-text .lede{font-size:clamp(1.15rem,1.6vw,1.32rem);line-height:1.5;color:var(--ink)}
 .about-photo figcaption{font-family:var(--sans);font-size:.85rem;line-height:1.45;color:var(--scree);margin-top:8px}
 .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
@@ -254,7 +260,8 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
 .contact dd{margin:0}
 
 @media (max-width:960px){
-  .hero,.explain,.assist,.about,.hubteaser{grid-template-columns:1fr}
+  .hero,.explain,.assist,.about,.about-intro,.hubteaser{grid-template-columns:1fr}
+  .about-photo{max-width:560px;position:static}
   .panel{grid-template-columns:1fr}
   .posts{--per:2}
   .contact,.phd{grid-template-columns:1fr;gap:14px}
@@ -635,15 +642,19 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
 
     <!-- ABOUT -->
     <section id="about" data-track-section="About" aria-labelledby="about-h">
-      <div class="sec-head">
-        <div>
-          <h2 id="about-h">About</h2>
-          <figure class="about-photo">
-            <img src="assets/img/about-wlf7-960.webp" srcset="assets/img/about-wlf7-480.webp 480w, assets/img/about-wlf7-960.webp 960w" sizes="(max-width: 860px) 100vw, 360px" width="960" height="720" loading="lazy" decoding="async" alt="Satyender Yadav speaking in front of his closing slide at the 7th World Landslide Forum, with a QR code to try the ICL Research Assistant on screen.">
-            <figcaption>Presenting the ICL Research Assistant at the 7th World Landslide Forum, November 2026. <a href="blog/wlf7-meeting-the-team.html">Photos and notes</a></figcaption>
-          </figure>
+      <h2 id="about-h" class="about-h">About</h2>
+      <div class="about-intro">
+        <figure class="about-photo">
+          <img src="assets/img/about-wlf7-960.webp" srcset="assets/img/about-wlf7-480.webp 480w, assets/img/about-wlf7-960.webp 960w" sizes="(max-width: 960px) 100vw, 500px" width="960" height="720" loading="lazy" decoding="async" alt="Satyender Yadav speaking in front of his closing slide at the 7th World Landslide Forum, with a QR code to try the ICL Research Assistant on screen.">
+          <figcaption>Presenting the ICL Research Assistant at the 7th World Landslide Forum, November 2026. <a href="blog/wlf7-meeting-the-team.html">Photos and notes</a></figcaption>
+        </figure>
+        <div class="about-text">
+          <p class="lede">I am an engineer by training and a hazard researcher by choice. I came to disaster risk through watersheds: the same slopes and rivers that feed farms also fail and flood, and the people who live beside them are often the first to be hurt.</p>
+          <p>I studied agricultural engineering in Udaipur, where I served as president of the university's Central Students' Union, speaking for about 4,000 students. That year taught me to listen first and to get things done together. An exchange in France in 2025 and my first international conference, in Sydney, showed me how much good work happens when people from different places share what they know.</p>
+          <p>My research maps where landslides, floods and glacial lake outburst floods are most likely in the Indian Himalaya, and who and what stands in their path. I work mostly where data are scarce, with satellite records and open datasets, and I check my results against what actually happened.</p>
+          <p>Since March 2026 I have volunteered with UNESCO's Disaster Risk Reduction Unit, where I built the ICL Research Assistant, a tool that answers questions from the landslide literature and cites its sources. It taught me that evidence helps only when the people who need it can find it. The same idea is behind <a href="hub.html">Hazcade</a>, the open data platform on this site.</p>
+          <p>Above all, I want my research to serve the communities who live with these hazards: to start from the questions they face, use the best data and methods available, and end in something they can act on. That is the direction I want to keep working in, wherever the next step takes me.</p>
         </div>
-        <p>I trained as an agricultural and soil and water conservation engineer, and came to hazards through watersheds: the same slopes and rivers that feed farms also fail and flood. I now work at the point where geospatial science meets disaster risk policy.</p>
       </div>
       <div class="about">
         <ol class="tl" aria-label="Experience, most recent first">
