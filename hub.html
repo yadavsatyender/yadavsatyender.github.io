@@ -203,9 +203,9 @@
         <div class="row"><span class="lab" id="lab-hz">Topic</span>
           <div class="chips" role="group" aria-labelledby="lab-hz" data-filter="hazard" data-track-group="Hub hazard filter">
             <button type="button" data-v="" aria-pressed="true">All</button>
-            <button type="button" data-v="flood" aria-pressed="false">Floods</button>
-            <button type="button" data-v="landslide" aria-pressed="false">Landslides</button>
-            <button type="button" data-v="glof" aria-pressed="false">Glacial lake outbursts</button>
+            <button type="button" data-v="flood" aria-pressed="false">Flood</button>
+            <button type="button" data-v="landslide" aria-pressed="false">Landslide</button>
+            <button type="button" data-v="glof" aria-pressed="false">Glacial lake outburst flood</button>
             <button type="button" data-v="drought" aria-pressed="false">Drought</button>
             <button type="button" data-v="multi" aria-pressed="false">Multi-hazard</button>
             <button type="button" data-v="exposure" aria-pressed="false">Exposure and vulnerability</button>
@@ -260,7 +260,7 @@ function css(n){return getComputedStyle(document.documentElement).getPropertyVal
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var toastEl=document.getElementById('toast'),tt;
 function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},2600);}
-var HZ={flood:'Floods',landslide:'Landslides',glof:'Glacial lake outbursts',drought:'Drought',multi:'Multi-hazard',exposure:'Exposure and vulnerability'};
+var HZ={flood:'Flood',landslide:'Landslide',glof:'Glacial lake outburst flood',drought:'Drought',multi:'Multi-hazard',exposure:'Exposure and vulnerability'};
 var AC={gee:'Earth Engine',api:'API',download:'Download'};
 
 /* ---------- Catalogue ---------- */
