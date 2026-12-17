@@ -13,8 +13,34 @@
 .key .k-band{background:var(--lake-fill);opacity:.5}
 .key .k-med{height:0;border-top:1px dashed var(--scree);vertical-align:3px}
 .key .k-flow{height:0;border-top:2px solid var(--silt);vertical-align:3px}
+.key .k-ens{background:var(--silt);opacity:.22}
+.key .k-fl{height:0;border-top:1px dashed var(--silt);vertical-align:3px}
+.sites .rt{display:block;font-weight:600}
+.sites td.flow{min-width:12em}
+.sites td.flow .lvl,.sites td.rain .lvl{white-space:normal}
+.note{font-size:.82rem;margin-top:6px}
 .state-msg{font-family:var(--sans);font-size:.92rem;color:var(--scree);background:var(--paper);border:1px dashed var(--contour-major);border-radius:6px;padding:14px 16px;margin:0 0 14px}
 .sites .lvl[lang=hi]{font-family:var(--sans);margin-top:0}
+/* Layout follows the width the outlook has (#hw), not the screen: it sits in a narrower column on himalaya.html */
+#hw{container-type:inline-size}
+@container (max-width:720px){
+  .sites .hide-m,.muted .hide-m{display:none}
+}
 @media (max-width:560px){
-  .sites .hide-s,.key.hide-s,.muted .hide-s{display:none}
+  .sites .hide-s,.muted .hide-s{display:none}
+}
+@container (max-width:560px){
+  .sites .hide-s,.muted .hide-s{display:none}
+  /* one card per place: name and river flow, then the river chart across the full width, then rain */
+  .sites thead{display:none}
+  .sites,.sites tbody{display:block}
+  .sites tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .sites td{border:0;padding:0}
+  .sites td.place{grid-column:1;grid-row:1}
+  .sites td.flow{grid-column:2;grid-row:1;min-width:0;max-width:14em}
+  .sites td.chart{grid-column:1/-1;grid-row:2}
+  .sites td.chart .rl{width:100%;height:auto;max-height:96px}
+  .sites td.rain{grid-column:1/-1;grid-row:3;text-align:left;white-space:normal;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+  .sites td.rain::before{content:attr(data-label);color:var(--scree);font-size:.82rem}
+  .sites td.rain .rt,.sites td.rain .lvl{display:inline;margin:0}
 }
