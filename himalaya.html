@@ -399,7 +399,7 @@ RiverOutlook(document.getElementById('hw'),{hindi:true});
 
 /* ---------- Data for the Himalaya: selected entries from the Hub catalogue ---------- */
 (function(){
-  var PICK=['GLOF database of High Mountain Asia','Glacial lakes of the Hindu Kush Himalaya','Glacial lakes of High Mountain Asia, yearly (Hi-MAG)','Glacier change in the Hindu Kush Himalaya, 1990–2020','Glacial lake monitoring reports','NDMA guidelines on glacial lake outburst floods','Landslide Atlas of India','Gorkha earthquake landslides, Nepal 2015','ALOS World 3D 30 m (AW3D30)','Bhukosh landslide inventory','IMD gridded rainfall','High Asia Refined analysis (HAR v2)','IMDAA regional reanalysis','SACHET national disaster alerts','Bhuvan','ICIMOD Regional Database System','Global GLOF database','Randolph Glacier Inventory 7.0','ICESat-2 land ice height (ATL06)'];
+  var PICK=['GLOF database of High Mountain Asia','Glacial lakes of the Hindu Kush Himalaya','Glacial lakes of High Mountain Asia, yearly (Hi-MAG)','Glacier change in the Hindu Kush Himalaya, 1990–2020','Glacial lake monitoring reports','NDMA guidelines on glacial lake outburst floods','Landslide Atlas of India','Gorkha earthquake landslides, Nepal 2015','ALOS World 3D 30 m (AW3D30)','Bhukosh landslide inventory','IMD gridded rainfall','High Asia Refined analysis (HAR v2)','IMDAA regional reanalysis','SACHET national disaster alerts','Bhuvan','ICIMOD Regional Database System','Global GLOF database','Randolph Glacier Inventory 7.0','ICESat-2 land ice height (ATL06)','GLIMS glacier outlines'];
   var ul=document.getElementById('dsl');
   fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(function(d){
     var by={}; d.forEach(function(x){by[x.name]=x;});
