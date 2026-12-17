@@ -197,6 +197,9 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
 .pubgroup{font-family:var(--sans);font-size:1.05rem;font-weight:620;margin:40px 0 16px;padding-top:0}
 
 /* About */
+.about-photo{margin:22px 0 0;max-width:480px}
+.about-photo img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--rule)}
+.about-photo figcaption{font-family:var(--sans);font-size:.85rem;line-height:1.45;color:var(--scree);margin-top:8px}
 .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
 .tl li{position:relative;padding:0 0 26px 24px}
@@ -622,7 +625,13 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
     <!-- ABOUT -->
     <section id="about" data-track-section="About" aria-labelledby="about-h">
       <div class="sec-head">
-        <h2 id="about-h">About</h2>
+        <div>
+          <h2 id="about-h">About</h2>
+          <figure class="about-photo">
+            <img src="assets/img/about-wlf7-960.webp" srcset="assets/img/about-wlf7-480.webp 480w, assets/img/about-wlf7-960.webp 960w" sizes="(max-width: 860px) 100vw, 360px" width="960" height="720" loading="lazy" decoding="async" alt="Satyender Yadav speaking in front of his closing slide at the 7th World Landslide Forum, with a QR code to try the ICL Research Assistant on screen.">
+            <figcaption>Presenting the ICL Research Assistant at the 7th World Landslide Forum, November 2026. <a href="blog/wlf7-meeting-the-team.html">Photos and notes</a></figcaption>
+          </figure>
+        </div>
         <p>I trained as an agricultural and soil and water conservation engineer, and came to hazards through watersheds: the same slopes and rivers that feed farms also fail and flood. I now work at the point where geospatial science meets disaster risk policy.</p>
       </div>
       <div class="about">
