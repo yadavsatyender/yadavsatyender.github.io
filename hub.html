@@ -408,6 +408,16 @@ document.querySelectorAll('[data-filter]').forEach(function(g){
   if(v&&setFilter(g,v))linkParts.push(PARAM[g.dataset.filter]+'='+v);
 });
 var fromLink=linkParts.length>0;
+/* The live feeds above the catalogue load slowly and grow the page, which would push a linked list out of
+   view. Keep the catalogue at the top while they load, until the visitor scrolls or clicks (at most 20 s). */
+function holdCatalogue(){
+  var cat=document.getElementById('catalogue');if(!cat)return;
+  var stop=false,go=function(){if(!stop)cat.scrollIntoView({block:'start'});};
+  go();if(!window.ResizeObserver)return;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){stop=true;},{once:true,passive:true});});
+  var ro=new ResizeObserver(go);ro.observe(document.querySelector('main')||document.body);
+  setTimeout(function(){stop=true;ro.disconnect();},20000);
+}
 /* the statistics script loads after this one, so count the arrival once the page has loaded */
 if(fromLink)document.addEventListener('DOMContentLoaded',function(){if(window.siteTrack)siteTrack('action','Hub topic link',linkParts.join('&'));});
 if(fromLink)syncUrl();
@@ -417,7 +427,7 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
   document.getElementById('c-gee').textContent=d.filter(function(x){return x.gee;}).length;
   document.getElementById('c-api').textContent=d.filter(function(x){return x.access.indexOf('api')>=0;}).length;
   render();
-  if(fromLink){var cat=document.getElementById('catalogue');if(cat)cat.scrollIntoView({block:'start'});}
+  if(fromLink)holdCatalogue();
 }).catch(function(){document.getElementById('results').innerHTML='<p class="empty">The catalogue could not load. Refresh the page to try again.</p>';});
 
 /* ---------- Uttarakhand watch (Open-Meteo + GloFAS) ---------- */
