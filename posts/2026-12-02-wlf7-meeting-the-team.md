@@ -32,4 +32,8 @@ My thanks to Soichiro Yasukawa, Matjaž Mikoš and Shinji Sassa for their suppor
 
 [Try the ICL Research Assistant](https://unescodrr.github.io/iclarticles/) (open the chat from the series webpage), or see the [slides (PDF)](assets/talks/wlf7-2026-yadav-a676.pdf).
 
-On LinkedIn: [my post on the launch](https://www.linkedin.com/feed/update/urn:li:ugcPost:7531232032606277632/), and [Soichiro Yasukawa's post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7531309788379430912/) on making landslide science usable by everyone.
+## On LinkedIn
+
+I shared the launch on LinkedIn, and Soichiro Yasukawa wrote about the Forum once he was back from Faridabad.
+
+<div class="li-embeds"><figure class="li-card" data-li="urn:li:ugcPost:7531232032606277632" data-h="626"><p class="li-who">Satyender Yadav on LinkedIn</p><p class="li-what">The launch of the ICL Research Assistant at the 7th World Landslide Forum.</p><p class="li-acts"><button type="button" class="btn li-load" data-track="LinkedIn post" data-track-detail="launch">Show the post here</button><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7531232032606277632/">Open on LinkedIn</a></p></figure><figure class="li-card" data-li="urn:li:ugcPost:7531309341438771200" data-h="626"><p class="li-who">Soichiro Yasukawa on LinkedIn</p><p class="li-what">Notes and photos from the Forum in Faridabad.</p><p class="li-acts"><button type="button" class="btn li-load" data-track="LinkedIn post" data-track-detail="yasukawa">Show the post here</button><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7531309341438771200/">Open on LinkedIn</a></p></figure><p class="li-note">A post is loaded from LinkedIn only when you press its button, and LinkedIn may then set its own cookies. <a href="privacy.html#linkedin">More in the privacy note</a>.</p></div>

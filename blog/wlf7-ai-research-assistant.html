@@ -77,6 +77,15 @@ article.post h1{font-weight:720;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.2
 .post-clip{margin:24px 0;max-width:300px}
 .post-clip video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:10px;background:#0b1212;border:1px solid var(--rule)}
 .post-clip figcaption{font-family:var(--sans);font-size:.85rem;line-height:1.45;color:var(--scree);margin-top:8px}
+.li-embeds{display:grid;gap:14px;margin:1.4em 0 1.2em;font-family:var(--sans)}
+.prose .li-card{margin:0;max-width:504px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);padding:16px 18px}
+.li-card p{margin:0}
+.li-who{font-weight:600;font-size:1rem}
+.li-what{color:var(--scree);font-size:.95rem;margin-top:2px!important}
+.li-acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px!important;font-size:.95rem}
+.li-card.on{padding:0;border:0;background:none}
+.li-card iframe{display:block;width:100%;border:0;border-radius:8px;background:#fff}
+.li-note{font-size:.85rem;line-height:1.45;color:var(--scree);margin:0!important;max-width:504px}
 .share{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:44px;padding-top:22px;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.95rem}
 </style>
 </head>
@@ -131,5 +140,10 @@ article.post h1{font-weight:720;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.2
 </div>
 <script src="../assets/theme.js?v=3" defer></script>
 <script src="../assets/analytics.js" defer></script>
+<script>/* LinkedIn posts load only when the visitor asks (privacy.html#linkedin) */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.li-load');if(!b)return;var c=b.closest('.li-card'),u=c&&c.getAttribute('data-li');if(!/^urn:li:ugcPost:[0-9]+$/.test(u||''))return;
+var f=document.createElement('iframe');f.src='https://www.linkedin.com/embed/feed/update/'+u+'?collapsed=1';f.height=c.getAttribute('data-h')||'626';f.title=c.querySelector('.li-who').textContent;f.setAttribute('allowfullscreen','');
+c.classList.add('on');c.textContent='';c.appendChild(f);});
+</script>
 </body>
 </html>
