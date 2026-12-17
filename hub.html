@@ -32,7 +32,7 @@
 .nw{white-space:nowrap}
 .hub-hero .by{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:16px 0 0}
 .counts{display:flex;gap:clamp(20px,3vw,40px);font-family:var(--sans);flex-wrap:wrap}
-.hub-hero .counts{align-self:start;margin-top:clamp(10px,1.6vw,22px)} /* level with the name */
+@media (min-width:961px){.hub-hero{align-items:first baseline}.hub-hero .counts{justify-self:end}} /* numbers on the name's baseline, right edge on the content edge */
 .counts b{display:block;font-size:2.4rem;font-weight:720;font-stretch:112%;line-height:1}
 .counts span{font-size:.9rem;color:var(--scree)}
 
