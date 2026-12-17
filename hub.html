@@ -28,11 +28,11 @@
 <style>
 .hub-hero{padding:clamp(24px,5vw,64px) 0 clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hub-hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
-.hub-hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:52ch;text-wrap:balance}
+.hub-hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:44ch}
 .nw{white-space:nowrap}
-.hub-hero .about{font-size:1.02rem;line-height:1.6;margin:14px 0 0;max-width:62ch}
 .hub-hero .by{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:16px 0 0}
 .counts{display:flex;gap:clamp(20px,3vw,40px);font-family:var(--sans);flex-wrap:wrap}
+.hub-hero .counts{align-self:start;margin-top:clamp(10px,1.6vw,22px)} /* level with the name */
 .counts b{display:block;font-size:2.4rem;font-weight:720;font-stretch:112%;line-height:1}
 .counts span{font-size:.9rem;color:var(--scree)}
 
@@ -132,9 +132,8 @@
     <div class="hub-hero">
       <div>
         <h1>Hazcade</h1>
-        <p class="lede">Open data for hydroclimatic extremes and <span class="nw">multi-hazard</span> risk</p>
-        <p class="about">A curated catalogue of data on hazards, exposure and vulnerability, each dataset with its source, citation and licence checked; most are openly licensed. It also offers a live watch of hazards worldwide, relays official alerts from Ladakh to Arunachal Pradesh, and gives a river outlook for Uttarakhand. Its focus is floods and droughts, and the landslides and glacial lake outburst floods linked to them.</p>
-        <p class="by">Curated by Satyender Yadav. Free to use, and open to contributions. Called Hazard Hub until December 2026.</p>
+        <p class="lede">Open data for hydroclimatic extremes and <span class="nw">multi-hazard</span> risk, in one place: what exists, where to get it, how to cite it, and a live view of what is happening now.</p>
+        <p class="by">Curated by Satyender Yadav. Free to use, and open to contributions.</p>
       </div>
       <div class="counts" aria-label="Hazcade at a glance">
         <div><b id="c-all">101</b><span>datasets</span></div>
