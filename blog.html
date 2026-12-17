@@ -39,25 +39,6 @@
 .plist .where{font-family:var(--sans);font-size:.875rem;color:var(--scree);margin:-4px 0 8px}
 .draft{font-family:var(--sans);font-size:.75rem;color:var(--silt);border:1px solid currentColor;border-radius:3px;padding:1px 6px;margin-left:10px;vertical-align:4px;font-weight:500}
 
-article.post{max-width:720px;min-height:100vh;margin:0 auto;padding:clamp(16px,4vw,48px) 0 clamp(56px,8vw,96px)}
-.post-clip{margin:24px 0;max-width:300px}
-.post-clip video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:10px;background:#0b1212;border:1px solid var(--rule)}
-.post-clip figcaption{font-family:var(--sans);font-size:.85rem;line-height:1.45;color:var(--scree);margin-top:8px}
-.back{font-family:var(--sans);font-size:.95rem}
-article.post h1{font-weight:720;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05;letter-spacing:-.02em;margin:.6em 0 .4em}
-.pmeta{font-family:var(--sans);font-size:.95rem;color:var(--scree);display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:36px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
-.prose{font-size:1.15rem;line-height:1.72}
-.prose p{margin:0 0 1.2em}
-.prose h2{font-size:1.45rem;margin:1.8em 0 .6em;font-stretch:106%}
-.prose h3{margin:1.5em 0 .5em}
-.prose ul,.prose ol{padding-left:1.3em;margin:0 0 1.2em}
-.prose li{margin-bottom:.45em}
-.prose blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:3px solid var(--lake);font-style:italic;color:var(--scree)}
-.prose img{border-radius:6px;display:block;margin:1.4em 0}
-.prose code{font-size:.9em;background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:1px 5px}
-.prose pre{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow:auto;font-size:.9rem}
-.prose em:last-child{color:var(--scree)}
-.share{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:44px;padding-top:22px;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.95rem}
 @media (max-width:720px){.plist li{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
@@ -88,8 +69,8 @@ article.post h1{font-weight:720;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.2
       <div class="chips tagbar" id="tagbar" role="group" aria-label="Filter by topic" data-track-group="Blog topic"></div>
       <ol class="plist" id="plist" data-track-section="Post list"><li><span></span><p>Loading posts</p></li></ol>
     </div>
-    <article class="post" id="post-view" hidden aria-live="polite"></article>
-    <script>if(location.hash.length>1){document.getElementById('list-view').hidden=true;var pv=document.getElementById('post-view');pv.hidden=false;pv.innerHTML='<a class="back" href="#">All posts</a><p class="muted sans">Loading</p>';}</script>
+    <script>/* old addresses blog.html#slug now live at blog/slug.html */
+    (function(){var h=location.hash.slice(1);if(/^[a-z0-9-]+$/.test(h))location.replace('blog/'+h+'.html');})();</script>
   </main>
 
   <footer class="site">
@@ -97,19 +78,17 @@ article.post h1{font-weight:720;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.2
     <span>New posts are shared on <a href="https://www.linkedin.com/in/satyenderyadav17">LinkedIn</a></span>
   </footer>
 </div>
-<script src="assets/marked.umd.js"></script>
 <script>
 (function(){
 'use strict';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function fmt(d){return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
 var POSTS=[], tag='';
-var listV=document.getElementById('list-view'), postV=document.getElementById('post-view');
 
 function renderList(){
   var items=POSTS.filter(function(p){return !tag||p.tags.indexOf(tag)>=0;});
   document.getElementById('plist').innerHTML=items.map(function(p){
-    return '<li><time datetime="'+esc(p.date)+'">'+fmt(p.date)+'</time><div><h2><a href="'+(p.url?esc(p.url):'#'+esc(p.slug))+'">'+esc(p.title)+'</a>'+(p.draft?'<span class="draft">Draft</span>':'')+'</h2>'+(p.url?'<p class="where">Published on '+esc(p.source||'another site')+'</p>':'')+'<p>'+esc(p.summary)+'</p><div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div></div></li>';
+    return '<li><time datetime="'+esc(p.date)+'">'+fmt(p.date)+'</time><div><h2><a href="'+(p.url?esc(p.url):'blog/'+esc(p.slug)+'.html')+'">'+esc(p.title)+'</a>'+(p.draft?'<span class="draft">Draft</span>':'')+'</h2>'+(p.url?'<p class="where">Published on '+esc(p.source||'another site')+'</p>':'')+'<p>'+esc(p.summary)+'</p><div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div></div></li>';
   }).join('')||'<li><span></span><p>No posts on this topic yet.</p></li>';
 }
 function renderTags(){
@@ -118,28 +97,10 @@ function renderTags(){
   bar.innerHTML='<button type="button" data-t="" aria-pressed="true">All topics</button>'+all.map(function(t){return '<button type="button" data-t="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>';}).join('');
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tag=b.dataset.t;[].forEach.call(bar.children,function(x){x.setAttribute('aria-pressed',x===b);});renderList();});
 }
-function showPost(slug){
-  var p=POSTS.filter(function(x){return x.slug===slug;})[0];
-  if(!p||p.url){listV.hidden=false;postV.hidden=true;return;}
-  listV.hidden=true;postV.hidden=false;
-  postV.innerHTML='<a class="back" href="#">All posts</a><p class="muted sans">Loading</p>';
-  fetch(p.file).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(md){
-    var words=md.split(/\s+/).length, mins=Math.max(1,Math.round(words/220));
-    var html=window.marked?marked.parse(md):'<pre>'+esc(md)+'</pre>';
-    document.title=p.title+' | Satyender Yadav';
-    postV.innerHTML='<a class="back" href="#">All posts</a><h1>'+esc(p.title)+(p.draft?'<span class="draft">Draft</span>':'')+'</h1>'
-      +'<div class="pmeta"><time datetime="'+esc(p.date)+'">'+fmt(p.date)+'</time><span>'+mins+' min read</span><span>'+p.tags.map(esc).join(', ')+'</span></div>'
-      +'<div class="prose" data-track-read="'+esc(p.slug)+'" data-track-section="Post text">'+html+'</div>'
-      +'<div class="share"><span class="muted">Share this story</span><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(location.href)+'">LinkedIn</a><a href="https://bsky.app/intent/compose?text='+encodeURIComponent(p.title+' '+location.href)+'">Bluesky</a><a href="index.html#contact">Reply by email</a></div>';
-    window.scrollTo(0,0);
-  }).catch(function(){postV.innerHTML='<a class="back" href="#">All posts</a><p>This post could not load. Refresh to try again.</p>';});
-}
-function route(){var h=location.hash.replace('#','');if(h)showPost(h);else{document.title='Field notes | Satyender Yadav';listV.hidden=false;postV.hidden=true;}}
 fetch('posts/index.json').then(function(r){return r.json();}).then(function(list){
   POSTS=list.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
-  renderTags();renderList();route();
+  renderTags();renderList();
 }).catch(function(){document.getElementById('plist').innerHTML='<li><span></span><p>Posts could not load. Refresh to try again.</p></li>';});
-window.addEventListener('hashchange',route);
 })();
 </script>
 <script src="assets/theme.js?v=3" defer></script>

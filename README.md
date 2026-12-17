@@ -8,7 +8,8 @@ Personal research website of Satyender Yadav, with Hazcade (called Hazard Hub un
 |---|---|
 | `index.html` | Home: globe, research (risk equation), map-unit explainer, AI assistant, publications, about, contact |
 | `hub.html` | Hazcade: live Uttarakhand rainfall and river outlook, global hazard pulse, dataset catalogue |
-| `blog.html` | Field notes: list of posts and the post reader (`blog.html#post-slug`) |
+| `blog.html` | Field notes: list of posts |
+| `blog/` | One page per post, built from `posts/*.md` by `tools/make_posts.mjs` (in the private workspace) |
 | `cv.pdf` | **Add this.** Use a public version of your CV without phone number and referee contacts |
 
 ## Put it online (GitHub Pages, free)
