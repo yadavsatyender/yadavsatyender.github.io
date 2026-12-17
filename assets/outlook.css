@@ -5,6 +5,7 @@
 .sites td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sites .place b{display:block;font-weight:600}
 .sites .place i{font-family:var(--serif);color:var(--lake);font-size:.95rem}
+.sites .place .caveat{display:block;font-size:.78rem;color:var(--scree);line-height:1.35;margin-top:4px;max-width:22em}
 .spark{display:block}
 .sites .lvl{display:block;font-size:.8rem;color:var(--scree);white-space:nowrap;line-height:1.3;margin-top:2px}
 .sites .lvl.hi{color:var(--silt);font-weight:600}
@@ -21,6 +22,24 @@
 .note{font-size:.82rem;margin-top:6px}
 .state-msg{font-family:var(--sans);font-size:.92rem;color:var(--scree);background:var(--paper);border:1px dashed var(--contour-major);border-radius:6px;padding:14px 16px;margin:0 0 14px}
 .sites .lvl[lang=hi]{font-family:var(--sans);margin-top:0}
+/* Basin map */
+.omap{margin:0 0 18px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:8px 24px;align-items:end}
+.omap-svg{display:block;width:100%;height:auto}
+.omap-svg path{stroke:var(--paper);stroke-width:.8;stroke-linejoin:round}
+.omap-svg .g-fl,.omap-key .g-fl{fill:var(--silt-fill);background:var(--silt-fill)}
+.omap-svg .g-w,.omap-key .g-w{fill:var(--silt-soft);background:var(--silt-soft)}
+.omap-svg .g-n,.omap-key .g-n{fill:var(--lake-soft);background:var(--lake-soft)}
+.omap-svg .g-x,.omap-key .g-x{fill:var(--rule);background:var(--rule)}
+.omap-svg .g-w{stroke:var(--silt-fill)}
+.omap-key .g-w{box-shadow:inset 0 0 0 1px var(--silt-fill)}
+.omap-svg circle{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}
+.omap-svg text{font-family:var(--sans);font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--snow);stroke-width:3px;stroke-linejoin:round}
+.omap-scale path{stroke:var(--ink);stroke-width:1.5;fill:none}
+.omap figcaption{font-size:.8rem;color:var(--scree);display:flex;flex-direction:column;gap:8px}
+.omap-key{display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.omap-key i{display:inline-block;width:14px;height:10px;margin-right:8px;vertical-align:-1px;border-radius:2px}
+.credit summary{cursor:pointer}
+.credit p{margin:4px 0 0}
 /* Layout follows the width the outlook has (#hw), not the screen: it sits in a narrower column on himalaya.html */
 #hw{container-type:inline-size}
 @container (max-width:720px){
@@ -30,6 +49,7 @@
   .sites .hide-s,.muted .hide-s{display:none}
 }
 @container (max-width:560px){
+  .omap{grid-template-columns:minmax(0,480px)}
   .sites .hide-s,.muted .hide-s{display:none}
   /* one card per place: name and river flow, then the river chart across the full width, then rain */
   .sites thead{display:none}
