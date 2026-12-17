@@ -27,12 +27,16 @@
 <link rel="stylesheet" href="assets/pulse.css?v=1">
 <style>
 .hub-hero{padding:clamp(24px,5vw,64px) 0 clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
-.hub-hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
+.hub-hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0}
 .hub-hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:44ch}
 .nw{white-space:nowrap}
 .hub-hero .by{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:16px 0 0}
 .counts{display:flex;gap:clamp(20px,3vw,40px);font-family:var(--sans);flex-wrap:wrap}
-@media (min-width:961px){.hub-hero{align-items:first baseline}.hub-hero .counts{justify-self:end}} /* numbers on the name's baseline, right edge on the content edge */
+@media (min-width:961px){ /* name across the top; figures beside the intro, set off by a hairline */
+  .hub-hero{grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:24px;column-gap:clamp(40px,5vw,80px)}
+  .hub-hero h1{grid-column:1/-1}
+  .hub-hero .counts{border-left:1px solid var(--rule);padding-left:clamp(28px,3.5vw,52px)}
+}
 .counts b{display:block;font-size:2.4rem;font-weight:720;font-stretch:112%;line-height:1}
 .counts span{font-size:.9rem;color:var(--scree)}
 
@@ -100,7 +104,8 @@
   .sites .hide-m,.muted .hide-m{display:none}
 }
 @media (max-width:960px){
-  .hub-hero{grid-template-columns:1fr}
+  .hub-hero{grid-template-columns:1fr;row-gap:16px}
+  .hub-hero .counts{margin-top:8px}
   .road{grid-template-columns:1fr 1fr;row-gap:24px}
   .ds{grid-template-columns:minmax(0,1fr);gap:10px}
   .ds .acts{flex-direction:row;flex-wrap:wrap;gap:8px 18px}
@@ -130,8 +135,8 @@
 
   <main id="main">
     <div class="hub-hero">
+      <h1>Hazcade</h1>
       <div>
-        <h1>Hazcade</h1>
         <p class="lede">Open data for hydroclimatic extremes and <span class="nw">multi-hazard</span> risk, in one place: what exists, where to get it, how to cite it, and a live view of what is happening now.</p>
         <p class="by">Curated by Satyender Yadav. Free to use, and open to contributions.</p>
       </div>
