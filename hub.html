@@ -31,11 +31,18 @@
 .hub-hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:44ch}
 .nw{white-space:nowrap}
 .hub-hero .by{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:16px 0 0}
-.hub-hero .name-note{margin-top:6px}
+.why{margin-top:12px;font-family:var(--sans);font-size:.9rem}
+.why summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;color:var(--scree);border:1px solid var(--rule);border-radius:999px;padding:.28em .8em}
+.why summary::-webkit-details-marker{display:none}
+.why summary::after{content:"+";font-weight:600;line-height:1}
+.why[open] summary::after{content:"\2212"}
+.why summary:hover{color:var(--ink);border-color:var(--contour-major)}
+.why p{margin:10px 0 0;max-width:52ch;color:var(--scree);line-height:1.5}
+.why p b{color:var(--ink);font-weight:620}
 .counts{display:flex;gap:clamp(20px,3vw,40px);font-family:var(--sans);flex-wrap:wrap}
 @media (min-width:961px){ /* name across the top; figures beside the intro, set off by a hairline */
   .hub-hero{grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:24px;column-gap:clamp(40px,5vw,80px)}
-  .hub-hero h1{grid-column:1/-1}
+  .hub-hero .hub-name{grid-column:1/-1}
   .hub-hero .counts{border-left:1px solid var(--rule);padding-left:clamp(28px,3.5vw,52px)}
 }
 .counts b{display:block;font-size:2.4rem;font-weight:720;font-stretch:112%;line-height:1}
@@ -136,11 +143,16 @@
 
   <main id="main">
     <div class="hub-hero">
-      <h1>Hazcade</h1>
+      <div class="hub-name">
+        <h1>Hazcade</h1>
+        <details class="why">
+          <summary data-track="Why Hazcade">Why Hazcade?</summary>
+          <p><b>Haz</b>ard + <b>cascade</b>. Hazards often interact, and one can trigger the next, as when heavy rain sets off a landslide that dams a river.</p>
+        </details>
+      </div>
       <div>
         <p class="lede">Open data for hydroclimatic extremes and <span class="nw">multi-hazard</span> risk, in one place: what exists, where to get it, how to cite it, and a live view of what is happening now.</p>
         <p class="by">Curated by Satyender Yadav. Free to use, and open to contributions.</p>
-        <p class="by name-note">The name joins <i>hazard</i> and <i>cascade</i>: hazards often interact, and one can trigger the next, as when heavy rain sets off a landslide that dams a river.</p>
       </div>
       <div class="counts" aria-label="Hazcade at a glance">
         <div><b id="c-all">101</b><span>datasets</span></div>
