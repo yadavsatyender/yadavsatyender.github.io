@@ -43,6 +43,8 @@
 .filters .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .filters .lab{font-family:var(--sans);font-size:.875rem;color:var(--scree);min-width:84px}
 .resultline{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:0 0 6px}
+.copyview{font-family:var(--sans);font-size:.9rem;color:var(--lake);background:none;border:0;padding:6px 0;margin:0 0 6px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.copyview[hidden]{display:none}
 
 .group{margin-top:34px}
 .group h3{font-size:1.05rem;color:var(--scree);font-weight:600;margin:0 0 4px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
@@ -221,6 +223,7 @@
         </div>
       </div>
       <p class="resultline" id="resultline" aria-live="polite"></p>
+      <button type="button" class="copyview" id="copyview" data-track="Copy link to catalogue view" hidden>Copy link to this list</button>
       <div id="results"></div>
     </section>
 
@@ -365,16 +368,56 @@ document.getElementById('q').addEventListener('input',function(e){
   if(!f.q.trim())return;
   sTimer=setTimeout(function(){var n=lastCount;if(window.siteTrack)siteTrack('search','Hazard Hub',n===0?'0':n<=5?'1-5':n<=20?'6-20':'21+',n);},1500);
 });
+/* Filters. Statistics record each button's fixed key (data-v), not its wording, so names can change
+   without splitting the dashboard. The choice is kept in the address (hub.html?topic=glof&access=gee)
+   so a filtered list can be shared and linked; search text is never put in the address. */
+var PARAM={hazard:'topic',access:'access'};
+function viewUrl(){
+  var u=new URLSearchParams();
+  if(f.hazard)u.set('topic',f.hazard);
+  if(f.access)u.set('access',f.access);
+  var qs=u.toString();
+  return location.pathname+(qs?'?'+qs+'#catalogue':'');
+}
+function setFilter(g,v){
+  var bs=[].slice.call(g.querySelectorAll('button')),hit=bs.filter(function(b){return b.dataset.v===v;})[0];
+  if(!hit)return false;
+  bs.forEach(function(x){x.setAttribute('aria-pressed',x===hit);});
+  f[g.dataset.filter]=v;return true;
+}
+var copyBtn=document.getElementById('copyview');
+function syncUrl(){
+  try{history.replaceState(history.state,'',viewUrl());}catch(e){}
+  copyBtn.hidden=!(f.hazard||f.access);
+}
 document.querySelectorAll('[data-filter]').forEach(function(g){
-  var bs=[].slice.call(g.querySelectorAll('button'));
-  bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b);});f[g.dataset.filter]=b.dataset.v;render();});});
+  [].slice.call(g.querySelectorAll('button')).forEach(function(b){
+    b.setAttribute('data-track-detail',b.dataset.v||'all');
+    b.addEventListener('click',function(){setFilter(g,b.dataset.v);render();syncUrl();});
+  });
 });
+copyBtn.addEventListener('click',function(){
+  var url=location.origin+viewUrl();
+  try{navigator.clipboard.writeText(url).then(function(){toast('Link to this list copied.');},function(){toast('Copy was blocked. Copy the address from the address bar instead.');});}
+  catch(err){toast('Copy was blocked. Copy the address from the address bar instead.');}
+});
+/* Arriving from a topic link: apply it, and count the arrival by key only. */
+var linkParts=[],inUrl=new URLSearchParams(location.search);
+document.querySelectorAll('[data-filter]').forEach(function(g){
+  var v=inUrl.get(PARAM[g.dataset.filter]);
+  if(v&&setFilter(g,v))linkParts.push(PARAM[g.dataset.filter]+'='+v);
+});
+var fromLink=linkParts.length>0;
+/* the statistics script loads after this one, so count the arrival once the page has loaded */
+if(fromLink)document.addEventListener('DOMContentLoaded',function(){if(window.siteTrack)siteTrack('action','Hub topic link',linkParts.join('&'));});
+if(fromLink)syncUrl();
 fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(function(d){
   DS=d;
   document.getElementById('c-all').textContent=d.length;
   document.getElementById('c-gee').textContent=d.filter(function(x){return x.gee;}).length;
   document.getElementById('c-api').textContent=d.filter(function(x){return x.access.indexOf('api')>=0;}).length;
   render();
+  if(fromLink){var cat=document.getElementById('catalogue');if(cat)cat.scrollIntoView({block:'start'});}
 }).catch(function(){document.getElementById('results').innerHTML='<p class="empty">The catalogue could not load. Refresh the page to try again.</p>';});
 
 /* ---------- Uttarakhand watch (Open-Meteo + GloFAS) ---------- */
