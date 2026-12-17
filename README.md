@@ -1,13 +1,13 @@
 # yadavsatyender.github.io
 
-Personal research website of Satyender Yadav, with the Hazard Hub open-data catalogue and the Field notes blog. Plain HTML, CSS and JavaScript: no build step, so it runs on GitHub Pages as it is.
+Personal research website of Satyender Yadav, with Hazcade (called Hazard Hub until December 2026), its open-data catalogue for multi-hazard risk, and the Field notes blog. Plain HTML, CSS and JavaScript: no build step, so it runs on GitHub Pages as it is.
 
 ## Pages
 
 | File | What it is |
 |---|---|
 | `index.html` | Home: globe, research (risk equation), map-unit explainer, AI assistant, publications, about, contact |
-| `hub.html` | Hazard Hub: live Uttarakhand rainfall and river outlook, global hazard pulse, dataset catalogue |
+| `hub.html` | Hazcade: live Uttarakhand rainfall and river outlook, global hazard pulse, dataset catalogue |
 | `blog.html` | Field notes: list of posts and the post reader (`blog.html#post-slug`) |
 | `cv.pdf` | **Add this.** Use a public version of your CV without phone number and referee contacts |
 
@@ -41,7 +41,7 @@ The live feeds (Open-Meteo, GloFAS, NASA EONET, USGS) only work on the real webs
 
 Or ask Claude Code: *"Add this story as this week's blog post"* and paste the text.
 
-## Add a dataset to Hazard Hub
+## Add a dataset to Hazcade
 
 Add an object to `assets/data/datasets.json` with `name, provider, group, hazards, access, coverage, resolution, period, desc, url`, plus `gee` and `ee` if it is in Google Earth Engine. `group` must be one of the seven groups already used.
 

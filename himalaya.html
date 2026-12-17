@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indian Himalaya | Hazard Hub</title>
+<title>Indian Himalaya | Hazcade</title>
 <meta name="description" content="Official alerts in force across the Indian Himalaya, the Uttarakhand rainfall and river outlook, and the record of past glacial lake outburst floods, with sources for every figure.">
 <meta property="og:title" content="Indian Himalaya: alerts, rivers and past floods">
 <meta property="og:description" content="Official alerts across the Himalayan states, river flow against the normal range, and more than a thousand recorded glacial lake outburst floods on one map.">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://yadavsatyender.github.io/assets/img/og-hub.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hazard Hub, Indian Himalaya page">
+<meta property="og:image:alt" content="Hazcade, Indian Himalaya page">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230F6F6B'/%3E%3Cpath d='M5 20c5-6 9 2 13-4s6-3 9-2' stroke='%23F2F5F4' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,7 +145,7 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
       <ul>
         <li><a href="index.html#research">Research</a></li>
         <li><a href="index.html#publications">Publications</a></li>
-        <li><a href="hub.html" aria-current="page">Hazard Hub</a></li>
+        <li><a href="hub.html" aria-current="page">Hazcade</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#contact">Contact</a></li>
@@ -155,12 +155,12 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
   </header>
 
   <main id="main">
-    <p class="crumb"><a href="hub.html">Hazard Hub</a> / Indian Himalaya</p>
+    <p class="crumb"><a href="hub.html">Hazcade</a> / Indian Himalaya</p>
     <div class="hero">
       <div>
         <h1>Indian Himalaya</h1>
         <p class="lede">Official alerts in force from Ladakh to Arunachal Pradesh, the rainfall and river outlook for Uttarakhand, and the record of past glacial lake outburst floods.</p>
-        <p class="by">Part of the Hazard Hub, curated by Satyender Yadav. Indicative only, not a warning. <span lang="hi" class="hi-line">केवल जानकारी के लिए, यह चेतावनी नहीं है।</span></p>
+        <p class="by">Part of Hazcade, curated by Satyender Yadav. Indicative only, not a warning. <span lang="hi" class="hi-line">केवल जानकारी के लिए, यह चेतावनी नहीं है।</span></p>
       </div>
       <div class="counts" aria-label="This page at a glance">
         <div><b id="n-alerts">–</b><span>official alerts in force</span></div>
@@ -240,7 +240,7 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
     <section id="data" data-track-section="Himalaya data" aria-labelledby="data-h">
       <div class="sec-head">
         <h2 id="data-h">Data for the Himalaya</h2>
-        <p>Open datasets for hazard work in the region, from the <a href="hub.html#catalogue">Hazard Hub catalogue</a>, where each one has its citation and, where available, ready-to-run code.</p>
+        <p>Open datasets for hazard work in the region, from the <a href="hub.html#catalogue">Hazcade catalogue</a>, where each one has its citation and, where available, ready-to-run code.</p>
       </div>
       <ul class="dl" id="dsl"><li><p class="state-msg">Loading the datasets</p></li></ul>
     </section>
@@ -405,7 +405,7 @@ RiverOutlook(document.getElementById('hw'),{hindi:true});
     var by={}; d.forEach(function(x){by[x.name]=x;});
     ul.innerHTML=PICK.filter(function(n){return by[n];}).map(function(n){var x=by[n];
       return '<li><a href="'+esc(x.url)+'">'+esc(x.name)+'</a><span class="pv">'+esc(x.provider)+' · '+esc(x.coverage)+' · '+esc(x.period)+'</span><p>'+esc(x.desc)+'</p></li>';}).join('');
-  }).catch(function(){ul.innerHTML='<li><p class="state-msg">The list could not be loaded. See the <a href="hub.html#catalogue">Hazard Hub catalogue</a>.</p></li>';});
+  }).catch(function(){ul.innerHTML='<li><p class="state-msg">The list could not be loaded. See the <a href="hub.html#catalogue">Hazcade catalogue</a>.</p></li>';});
 })();
 })();
 </script>
