@@ -31,3 +31,5 @@ The Forum brings together the people who study landslides, the engineers who bui
 My thanks to Soichiro Yasukawa, Matjaž Mikoš and Shinji Sassa for their support, and to ICL and Amrita Vishwa Vidyapeetham for hosting the Forum.
 
 [Try the ICL Research Assistant](https://unescodrr.github.io/iclarticles/) (open the chat from the series webpage), or see the [slides (PDF)](assets/talks/wlf7-2026-yadav-a676.pdf).
+
+On LinkedIn: [my post on the launch](https://www.linkedin.com/feed/update/urn:li:ugcPost:7531232032606277632/), and [Soichiro Yasukawa's post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7531309788379430912/) on making landslide science usable by everyone.
