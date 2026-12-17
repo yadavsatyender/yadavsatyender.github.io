@@ -2,13 +2,25 @@
   {
     "slug": "agu26-glof-talk",
     "title": "Which glacial lakes could flood Uttarakhand? My AGU26 talk",
-    "date": "2026-12-17",
+    "date": "2026-12-16",
     "tags": [
       "Glacial lake outburst floods",
       "Conferences"
     ],
     "summary": "A recorded talk at AGU26 on which glacial lakes in Uttarakhand are most susceptible to outburst and how far their floods could travel: the findings, the limits of a first-pass lake inventory, and the next steps.",
-    "file": "posts/2026-12-17-agu26-glof-talk.md"
+    "file": "posts/2026-12-16-agu26-glof-talk.md"
+  },
+  {
+    "slug": "wlf7-meeting-the-team",
+    "title": "After months of remote work, meeting the team at the World Landslide Forum",
+    "date": "2026-12-02",
+    "tags": [
+      "AI for DRR",
+      "Landslides",
+      "Conferences"
+    ],
+    "summary": "Photos and notes from the 7th World Landslide Forum in Faridabad: meeting Soichiro Yasukawa, Chief of UNESCO's Disaster Risk Reduction Unit, and my co-authors in person, the launch of the ICL Research Assistant and the talk that told its story.",
+    "file": "posts/2026-12-02-wlf7-meeting-the-team.md"
   },
   {
     "slug": "wlf7-ai-research-assistant",
