@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use the Hazcade catalogue, please cite it as below. This DOI covers all versions and always resolves to the latest."
+type: dataset
+title: "Hazcade: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk"
+license: CC-BY-4.0
+url: "https://yadavsatyender.github.io/hub.html"
+repository-code: "https://github.com/yadavsatyender/yadavsatyender.github.io"
+authors:
+  - family-names: Yadav
+    given-names: Satyender
+    orcid: "https://orcid.org/0009-0008-9498-3699"
+keywords:
+  - natural hazards
+  - multi-hazard risk
+  - disaster risk reduction
+  - open data
+  - floods
+  - landslides
+  - glacial lake outburst floods
+  - drought
+doi: "10.5281/zenodo.25413017"

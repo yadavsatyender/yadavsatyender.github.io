@@ -1,0 +1,18 @@
+Licence and reuse terms for this repository
+
+This repository holds the website of Satyender Yadav (https://yadavsatyender.github.io),
+including Hazcade. Different parts are under different terms:
+
+1. The Hazcade catalogue, assets/data/datasets.json, is released under the Creative
+   Commons Attribution 4.0 International licence (CC BY 4.0):
+   https://creativecommons.org/licenses/by/4.0/
+   Please cite it as: Yadav, S. Hazcade: a curated catalogue of open data for
+   hydroclimatic extremes and multi-hazard risk. Zenodo.
+   https://doi.org/10.5281/zenodo.25413017
+
+2. Third-party data and libraries in this repository keep their own licences, as
+   listed in README.md.
+
+3. All other content in this repository, including text, photos and design, is
+   Copyright (c) 2026 Satyender Yadav. All rights reserved. Please ask before
+   reusing it.
