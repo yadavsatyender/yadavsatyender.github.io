@@ -49,3 +49,9 @@ Outside the sessions there was Sydney. Standing in front of the Opera House with
 I will always cherish my time in Australia. I am grateful to the Australia India Water Centre and Western Sydney University for the chance to present, and to everyone who made a first-time visitor feel welcome.
 
 More about the forum is on the [AIWC@5 page](https://aiwc.org.au/aiwc5/). For open drought data, see the [drought datasets in Hazcade](hub.html?topic=drought#catalogue).
+
+## On LinkedIn
+
+I wrote about the forum on LinkedIn at the time.
+
+<div class="li-embeds"><figure class="li-card" data-li="urn:li:ugcPost:7398577715349594112" data-h="626"><p class="li-who">Satyender Yadav on LinkedIn</p><p class="li-what">Day 1 of the AIWC@5 Partners Forum at the Whitlam Institute.</p><p class="li-acts"><button type="button" class="btn li-load" data-track="LinkedIn post" data-track-detail="aiwc-day1">Show the post here</button><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7398577715349594112/">Open on LinkedIn</a></p></figure><figure class="li-card" data-li="urn:li:ugcPost:7400045875592572928" data-h="626"><p class="li-who">Satyender Yadav on LinkedIn</p><p class="li-what">Presenting my research at the International Symposium.</p><p class="li-acts"><button type="button" class="btn li-load" data-track="LinkedIn post" data-track-detail="aiwc-talk">Show the post here</button><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7400045875592572928/">Open on LinkedIn</a></p></figure><p class="li-note">A post is loaded from LinkedIn only when you press its button, and LinkedIn may then set its own cookies. <a href="privacy.html#linkedin">More in the privacy note</a>.</p></div>
