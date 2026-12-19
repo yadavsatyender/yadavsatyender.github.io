@@ -28,6 +28,7 @@ var SITES=[
   {n:'Dharchula',r:'Kali',lat:29.875,lng:80.525}
 ];
 var PAST=7, AHEAD=10;
+var RELAY='https://himalaya-alerts.yadavsatyender.workers.dev';
 var MODELS=[['ecmwf_ifs025','ECMWF'],['gfs_seamless','GFS'],['icon_seamless','ICON']];
 /* IMD terminology for 24-hour rainfall, in mm (Forecasting SOP, IMD 2021, p. 25) */
 var IMD=[[204.5,'Extremely heavy rain',3],[115.6,'Very heavy rain',2],[64.5,'Heavy rain',1],[15.6,'Moderate rain',0]];
@@ -188,27 +189,40 @@ function render(el,opt){
   var lat=SITES.map(function(s){return s.lat;}).join(','), lng=SITES.map(function(s){return s.lng;}).join(',');
   el.innerHTML='<p class="state-msg">Loading the latest forecasts</p>';
   var J=function(r){if(!r.ok)throw 0;return r.json();};
-  /* Rain at the sample points of every upstream basin (one request for all, shared points once), from
-     three models; if that fails, one model; if the basin list is missing, at each place only.
-     If all rain fails, the river part still shows. */
-  var A=fetch('assets/data/river-basins.json?v=1').then(J).catch(function(){return null;}).then(function(b){
+  /* Rain at the sample points of every upstream basin, from three models. Open-Meteo counts each
+     point as one call (39 here) against a free limit of 600 a minute per IP address, which shared
+     mobile and campus IPs can use up. So, in order: (1) the hourly copy kept by the relay for all
+     visitors (alerts/worker.js, /rain); (2) the same request sent directly; (3) rain at the eight
+     places only (8 calls), labelled as such. If all rain fails, the river part still shows. */
+  var BAS=fetch('assets/data/river-basins.json?v=1').then(J).catch(function(){return null;});
+  var A=BAS.then(function(b){
     var pts=[],idx={};
     function add(p){var k=p[0]+','+p[1];if(idx[k]==null){idx[k]=pts.length;pts.push(p);}return idx[k];}
     var map=SITES.map(function(s){
       var pl=b&&b.places.filter(function(x){return x.name===s.n;})[0];
       return pl&&pl.points.length?pl.points.map(add):[add([s.lat,s.lng])];
     });
-    var url='https://api.open-meteo.com/v1/forecast?latitude='+pts.map(function(p){return p[0];}).join(',')+'&longitude='+pts.map(function(p){return p[1];}).join(',')+'&daily=precipitation_sum&forecast_days=7&timezone=Asia%2FKolkata';
-    return fetch(url+'&models='+MODELS.map(function(m){return m[0];}).join(',')).then(J)
-      .catch(function(){return fetch(url).then(J);})
-      .then(function(r){return {r:[].concat(r),map:map,basins:b};});
+    var q=function(list){return 'https://api.open-meteo.com/v1/forecast?latitude='+list.map(function(p){return p[0];}).join(',')+'&longitude='+list.map(function(p){return p[1];}).join(',')+'&daily=precipitation_sum&forecast_days=7&timezone=Asia%2FKolkata&models='+MODELS.map(function(m){return m[0];}).join(',');};
+    /* the relay's answer, put in the order of pts; null if it lacks any point */
+    var fromRelay=function(j){
+      var at={};j.points.forEach(function(p,i){at[p[0]+','+p[1]]=i;});
+      var r=pts.map(function(p){var i=at[p[0]+','+p[1]];return i==null?null:j.r[i];});
+      if(!r.every(Boolean))throw 0;
+      return r;
+    };
+    return fetch(RELAY+'/rain').then(J).then(fromRelay)
+      .catch(function(){return fetch(q(pts)).then(J).then(function(r){return [].concat(r);});})
+      .then(function(r){return {r:r,map:map,basins:b};},function(){
+        return fetch(q(SITES.map(function(s){return [s.lat,s.lng];}))).then(J)
+          .then(function(r){return {r:[].concat(r),map:SITES.map(function(_,i){return [i];}),basins:null};});
+      });
   }).catch(function(){return null;});
   var B=fetch('https://flood-api.open-meteo.com/v1/flood?latitude='+lat+'&longitude='+lng+'&daily=river_discharge&past_days='+PAST+'&forecast_days='+AHEAD).then(J).catch(function(){return null;});
   var E=fetch('https://flood-api.open-meteo.com/v1/flood?latitude='+lat+'&longitude='+lng+'&daily=river_discharge&forecast_days='+AHEAD+'&ensemble=true').then(J).catch(function(){return null;});
   var C=fetch('assets/data/river-climate.json?v=3').then(J).catch(function(){return null;});
-  Promise.all([A,B,C,E]).then(function(res){
+  Promise.all([A,B,C,E,BAS]).then(function(res){
     if(!res[0]&&!res[1])throw 0;
-    var rain=res[0], flow=res[1]?[].concat(res[1]):null, cl=res[2], ens=res[3]?[].concat(res[3]):null, from=cl?cl.years[0]:'';
+    var rain=res[0], flow=res[1]?[].concat(res[1]):null, cl=res[2], ens=res[3]?[].concat(res[3]):null, bas=res[4], from=cl?cl.years[0]:'';
     var anyEns=0, maxR=0;
     var rows=SITES.map(function(s,i){
       /* rain: per model, the rain at each of this place's sample points and their average per day */
@@ -265,15 +279,15 @@ function render(el,opt){
       var R=o.R,q=R.q;
       h+='<tr><td class="place"><b>'+esc(o.s.n)+'</b><i>'+esc(o.s.r)+'</i>'+(o.s.note?'<span class="caveat">'+esc(o.s.note)+'</span>':'')+'</td>'
         +'<td class="hide-s hide-m">'+(o.mid.length?bars(o.mid,o.top,Math.max(maxR,10)):'')+'</td>'
-        +'<td class="num rain" data-label="'+(basin?'Rain upstream, 7 days':'Rain, 7 days')+'">'+(R.rain.models.length?rainCell({t:R.rain.t,models:R.rain.models}):'<span class="lvl">Not available</span>')+'</td>'
+        +'<td class="num rain" data-label="'+(basin?'Rain upstream, 7 days':'Rain, 7 days')+'">'+(R.rain.models.length?rainCell({t:R.rain.t,models:R.rain.models}):'<span class="lvl">Rain forecast unavailable right now</span>')+'</td>'
         +'<td class="chart">'+(q.length>1?riverLine(R,o.c):'<span class="muted">No data</span>')+'</td>'
         +'<td class="num flow">'+(q.length?'<b class="rt">'+Math.round(q[R.today])+' m³/s</b>'+status(R,o.c,opt.hindi):'')+'</td></tr>';
     });
     if(window.siteTrack)siteTrack('action','Live feed','Forecast loaded');
     var map='';
-    if(basin&&rain.basins.map&&cl){
+    if(bas&&bas.map&&cl){
       var used={};rows.forEach(function(o){used[o.R.group||'x']=1;});
-      map='<figure class="omap">'+basinMap(rain.basins,rows)
+      map='<figure class="omap">'+basinMap(bas,rows)
         +'<figcaption class="sans"><span class="omap-key">'+['fl','w','n','x'].filter(function(g){return used[g];}).map(function(g){return '<span><i class="g-'+g+'"></i>'+GROUP[g]+'</span>';}).join('')+'</span>'
         +'<span class="muted">Each shade is the area that drains to that place, not counting the places upstream of it. Basins from HydroBASINS (Lehner and Grill 2013), simplified; no state or national boundaries are drawn.</span></figcaption></figure>';
     }
@@ -292,7 +306,7 @@ function render(el,opt){
       +'River flow is modelled by GloFAS for the nearest main-river grid cell (about 5 km), not measured at a gauge. Flood levels are the flows the same model reaches on average once in 2, 5 and 20 years, '
       +'estimated from its 1997 to 2025 record; they are not official danger levels. '
       +'Fetched '+new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'; GloFAS issues one forecast a day. For warnings, follow IMD and the Uttarakhand State Disaster Management Authority.</p>'
-      +(basin&&rain.basins.notice?'<details class="muted sans note credit"><summary>Basin data licence</summary><p>'+esc(rain.basins.notice)+'</p></details>':'');
+      +(bas&&bas.notice?'<details class="muted sans note credit"><summary>Basin data licence</summary><p>'+esc(bas.notice)+'</p></details>':'');
   }).catch(function(){
     if(window.siteTrack)siteTrack('action','Live feed','Forecast unavailable');
     el.innerHTML='<p class="state-msg">Live forecasts appear when this page runs on the public website. This preview cannot reach outside data services.</p>';

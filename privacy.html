@@ -17,7 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Satyender Yadav: multi-hazard risk in the Himalaya">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230F6F6B'/%3E%3Cpath d='M5 20c5-6 9 2 13-4s6-3 9-2' stroke='%23F2F5F4' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap" rel="stylesheet">
@@ -85,7 +87,7 @@ article ul{padding-left:1.2em}
       <p>The statistics are processed on Cloudflare servers used only for this site and are deleted automatically after 13 months. I am the only person who can see them.</p>
 
       <h2>Live data on Hazcade</h2>
-      <p>Hazcade and its Indian Himalaya page ask outside services for live data when they open: Open-Meteo for weather and river flow; GDACS, NASA EONET and USGS for hazard events. As with any website, these services see your IP address when your browser contacts them. Official alerts on the Indian Himalaya page come through a small relay that I run on Cloudflare, because browsers cannot read India's national alert system, SACHET, directly. The relay keeps no record of requests: nothing is logged or stored.</p>
+      <p>Hazcade and its Indian Himalaya page ask outside services for live data when they open: Open-Meteo for weather and river flow; GDACS, NASA EONET and USGS for hazard events. As with any website, these services see your IP address when your browser contacts them. Some data come through a small relay that I run on Cloudflare instead: official alerts on the Indian Himalaya page, because browsers cannot read India's national alert system, SACHET, directly; a copy of the GDACS event list, used if GDACS is slow; and the rain forecast, which the relay fetches from Open-Meteo once an hour for everyone. Your browser asks Open-Meteo for rain directly only if the relay cannot answer. The relay keeps no record of requests: nothing about visitors is logged or stored.</p>
 
       <h2 id="linkedin">LinkedIn posts in News and stories</h2>
       <p>Some posts in News and stories can show a LinkedIn post. Nothing is loaded from LinkedIn until you press "Show the post here". If you do, your browser fetches the post from LinkedIn, which sees your IP address and may set its own cookies under <a href="https://www.linkedin.com/legal/privacy-policy">LinkedIn's privacy policy</a>. This site itself still sets no cookies.</p>
