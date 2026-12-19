@@ -35,6 +35,17 @@
     "file": "posts/2026-11-19-wlf7-ai-research-assistant.md"
   },
   {
+    "slug": "egu26-flood-talk",
+    "title": "At the EGU General Assembly 2026: uncertainty in Himalayan flood mapping",
+    "date": "2026-05-07",
+    "tags": [
+      "Floods",
+      "Conferences"
+    ],
+    "summary": "A virtual oral talk at the EGU General Assembly in Vienna on flood susceptibility in Rudraprayag District: what changes when expert judgements are treated as ranges rather than exact numbers, and how the two maps compared with past floods.",
+    "file": "posts/2026-05-07-egu26-flood-talk.md"
+  },
+  {
     "slug": "rwc2026-roorkee",
     "title": "Reflections on a memorable Roorkee Water Conclave 2026, and meeting Prof. Vijay P. Singh",
     "date": "2026-02",
