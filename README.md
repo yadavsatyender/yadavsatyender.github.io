@@ -24,6 +24,10 @@ Each release of the catalogue is archived on Zenodo:
 
 That DOI always points to the latest version; version 1.0 is [10.5281/zenodo.25413018](https://doi.org/10.5281/zenodo.25413018). When you use a dataset listed in the catalogue, cite its provider as well; each entry gives the citation.
 
+## Suggest a dataset or a correction
+
+Use the [dataset suggestion form](https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=suggest-dataset.yml) or the [correction form](https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml). Each suggestion is checked against the provider's own pages, and any citation against Crossref or DataCite, before it is listed. No GitHub account? Use the email link on the [Hazcade page](https://yadavsatyender.github.io/hub.html#suggest).
+
 ## Data sources
 
 The live views fetch these sources in your browser when a page opens:

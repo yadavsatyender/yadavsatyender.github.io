@@ -96,6 +96,13 @@
 .ds .cite .cb button,.ds .acts a,.ds .acts button{display:inline-flex;align-items:center;min-height:32px}
 .ds .cite .chk{color:var(--scree);font-size:.8rem;margin:4px 0 0}
 .empty{font-family:var(--sans);padding:28px 0;color:var(--scree)}
+.ds .acts a.rp{color:var(--scree);font-size:.85rem}
+.ds .acts a.rp:hover{color:var(--lake)}
+.suggest{margin-top:34px;max-width:64ch}
+.suggest h3{font-family:var(--sans);font-size:1.15rem;font-weight:620;margin:0 0 6px}
+.suggest p{margin:0 0 14px}
+.sg-btns{display:flex;flex-wrap:wrap;gap:10px}
+.sg-note{font-family:var(--sans);font-size:.9rem;color:var(--scree)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--snow);font-family:var(--sans);font-size:.95rem;padding:10px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 
@@ -170,7 +177,7 @@
       </div>
       <div>
         <p class="lede">Open data for hydroclimatic extremes and <span class="nw">multi-hazard</span> risk, in one place: what exists, where to get it, how to cite it, and a live view of what is happening now.</p>
-        <p class="by">Curated by Satyender Yadav. Free to use, and open to contributions. <a href="#cite" data-track="Cite Hazcade link">How to cite</a></p>
+        <p class="by">Curated by Satyender Yadav. Free to use, and <a href="#suggest" data-track="Suggest link" data-track-detail="intro">open to contributions</a>. <a href="#cite" data-track="Cite Hazcade link">How to cite</a></p>
       </div>
       <div class="counts" aria-label="Hazcade at a glance">
         <div><b id="c-all">101</b><span>datasets</span></div>
@@ -265,6 +272,12 @@
       <p class="resultline" id="resultline" aria-live="polite"></p>
       <button type="button" class="copyview" id="copyview" data-track="Copy link to catalogue view" hidden>Copy link to this list</button>
       <div id="results"></div>
+      <div class="suggest" id="suggest">
+        <h3>Missing a dataset, or spotted a mistake?</h3>
+        <p>Hazcade grows through suggestions. Each one is checked against the provider's own pages, and any citation against Crossref or DataCite, before it is listed.</p>
+        <p class="sg-btns"><a class="btn" href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=suggest-dataset.yml" data-track="Suggest a dataset" data-track-detail="catalogue">Suggest a dataset</a> <a class="btn ghost" href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml" data-track="Report a correction" data-track-detail="catalogue">Report a correction</a></p>
+        <p class="sg-note">Both open a short form on GitHub, where suggestions are public. No GitHub account? <a href="mailto:satyenderyadav17@gmail.com?subject=Hazcade%3A%20dataset%20suggestion%20or%20correction&amp;body=Dataset%20name%3A%0ALink%3A%0ATopic%20%28flood%2C%20landslide%2C%20glacial%20lake%20outburst%20flood%2C%20drought%2C%20multi-hazard%2C%20exposure%20and%20vulnerability%29%3A%0AWhy%20it%20is%20useful%2C%20or%20what%20needs%20fixing%3A%0AFor%20a%20correction%2C%20where%20the%20correct%20information%20is%20published%3A%0AYour%20connection%20to%20the%20dataset%20%28I%20use%20it%2C%20I%20produce%20it%2C%20other%29%3A%0A" data-track="Suggest by email">Email the details</a> instead.</p>
+      </div>
     </section>
 
     <!-- CITE -->
@@ -296,12 +309,12 @@
       <ol class="road">
         <li class="done"><h3>Catalogue</h3><p>Curated open datasets with access routes and citations.</p><span class="st">Live</span></li>
         <li class="done"><h3>Live watch</h3><p>Rainfall, river flow and global events from open APIs.</p><span class="st">Live</span></li>
-        <li class="done"><h3>Community submissions</h3><p>Anyone can suggest a dataset through GitHub, reviewed before it is listed.</p><span class="st">Open</span></li>
+        <li class="done"><h3>Community submissions</h3><p>Anyone can suggest a dataset or a correction, through a short form or by email; each is checked before it is listed.</p><span class="st">Open</span></li>
         <li><h3>Region pages</h3><p>Pages with local alerts, inventories and agencies. The <a href="himalaya.html">Indian Himalaya page</a> is live; Andes and Alps pages are planned.</p><span class="st">In progress</span></li>
         <li><h3>Ask Hazcade</h3><p>AI search over datasets and literature with cited answers, built like the research assistant I made for the <a href="https://unescodrr.github.io/iclarticles/">International Consortium on Landslides (ICL)</a>.</p><span class="st">Planned</span></li>
       </ol>
       <div class="contrib">
-        <a class="btn" href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?title=Dataset%20suggestion">Suggest a dataset</a>
+        <a class="btn" href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=suggest-dataset.yml" data-track="Suggest a dataset" data-track-detail="roadmap">Suggest a dataset</a>
         <a class="btn ghost" href="assets/data/datasets.json">Get the catalogue as JSON</a>
       </div>
     </section>
@@ -376,6 +389,8 @@ function codeBlock(d,i){
     +(c.curl?'<button type="button" data-code="curl" data-i="'+i+'" data-track="Copy curl command"'+tr+'>Copy curl command</button>':'')+'</p>'
     +'<p class="chk">'+esc(c.checked)+'.</p></details>';
 }
+/* Each dataset links to the correction form on GitHub with its name filled in (GitHub issue forms read ?dataset= and ?title=). */
+var FIX='https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml&dataset=';
 function render(){
   var toks=f.q.toLowerCase().split(/\s+/).filter(Boolean);
   var list=DS.filter(function(d){
@@ -396,7 +411,7 @@ function render(){
       out+='<article class="ds"><div><p class="nm"><a href="'+esc(d.url)+'">'+esc(d.name)+'</a></p><p class="pv">'+esc(d.provider)+'</p><p class="de">'+esc(d.desc)+'</p>'
         +'<div class="tags">'+d.hazards.map(function(h){return '<span class="tag '+h+'">'+HZ[h]+'</span>';}).join('')+d.access.map(function(a){return '<span class="tag">'+AC[a]+'</span>';}).join('')+'</div>'+citeBlock(d,i)+codeBlock(d,i)+'</div>'
         +'<dl class="meta"><dt>Coverage</dt><dd>'+esc(d.coverage)+'</dd><dt>Resolution</dt><dd>'+esc(d.resolution)+'</dd><dt>Period</dt><dd>'+esc(d.period)+'</dd><dt>Licence</dt><dd>'+(d.licence?esc(d.licence):'See the provider\'s terms')+'</dd>'+(d.status?'<dt>Status</dt><dd>'+esc(d.status)+'</dd>':'')+(d.gee?'<dt>Earth Engine</dt><dd><code style="font-size:.82rem;word-break:break-all">'+esc(d.gee)+'</code></dd>':'')+'</dl>'
-        +'<div class="acts"><a href="'+esc(d.url)+'">Open dataset</a>'+(d.gee?'<button type="button" data-snip="'+i+'" data-track="Copy Earth Engine code" data-track-detail="'+esc(d.name)+'">Copy Earth Engine code</button>':'')+(d.paper&&d.paper!==d.url?'<a href="'+esc(d.paper)+'">Paper</a>':'')+'</div></article>';
+        +'<div class="acts"><a href="'+esc(d.url)+'">Open dataset</a>'+(d.gee?'<button type="button" data-snip="'+i+'" data-track="Copy Earth Engine code" data-track-detail="'+esc(d.name)+'">Copy Earth Engine code</button>':'')+(d.paper&&d.paper!==d.url?'<a href="'+esc(d.paper)+'">Paper</a>':'')+'<a class="rp" href="'+esc(FIX+encodeURIComponent(d.name)+'&title='+encodeURIComponent('Correction: '+d.name))+'" data-track="Report a problem" data-track-detail="'+esc(d.name)+'">Report a problem</a></div></article>';
     });
     out+='</div>';
   });
@@ -470,9 +485,10 @@ document.querySelectorAll('[data-filter]').forEach(function(g){
 });
 var fromLink=linkParts.length>0;
 /* The live feeds above the catalogue load slowly and grow the page, which would push a linked list out of
-   view. Keep the catalogue at the top while they load, until the visitor scrolls or clicks (at most 20 s). */
-function holdCatalogue(){
-  var cat=document.getElementById('catalogue');if(!cat)return;
+   view. Keep the catalogue (or the suggest block, for hub.html#suggest) at the top while they load, until the
+   visitor scrolls or clicks (at most 20 s). */
+function holdCatalogue(id){
+  var cat=document.getElementById(id||'catalogue');if(!cat)return;
   var stop=false,go=function(){if(!stop)cat.scrollIntoView({block:'start'});};
   go();if(!window.ResizeObserver)return;
   ['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){stop=true;},{once:true,passive:true});});
@@ -488,7 +504,8 @@ fetch('assets/data/datasets.json').then(function(r){return r.json();}).then(func
   document.getElementById('c-gee').textContent=d.filter(function(x){return x.gee;}).length;
   document.getElementById('c-api').textContent=d.filter(function(x){return x.access.indexOf('api')>=0;}).length;
   render();
-  if(fromLink)holdCatalogue();
+  if(location.hash==='#suggest')holdCatalogue('suggest');
+  else if(fromLink)holdCatalogue();
 }).catch(function(){document.getElementById('results').innerHTML='<p class="empty">The catalogue could not load. Refresh the page to try again.</p>';});
 
 /* ---------- Cite Hazcade ---------- */

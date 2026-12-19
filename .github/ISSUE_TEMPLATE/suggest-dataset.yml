@@ -1,0 +1,90 @@
+name: Suggest a dataset
+description: Tell us about an open dataset that belongs in the Hazcade catalogue.
+title: "Dataset suggestion: "
+labels: ["dataset suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping Hazcade grow. Every suggestion is checked against the provider's own pages before it is added, and any citation is checked against Crossref or DataCite.
+
+        **What Hazcade includes.** Datasets that are
+        - free to view or download (a free registration is fine);
+        - about floods, landslides, glacial lake outburst floods, drought, multi-hazard risk, or exposure and vulnerability;
+        - published by an identifiable provider, with documentation of how the data were made;
+        - still available, or archived with a persistent identifier such as a DOI.
+
+        This page is public. Please don't include phone numbers or other personal details. No GitHub account? [Email the details instead](https://yadavsatyender.github.io/hub.html#suggest).
+  - type: input
+    id: name
+    attributes:
+      label: Dataset name
+      placeholder: "e.g. Glacial lakes of the Hindu Kush Himalaya, 2005"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the dataset
+      description: The provider's own page, or its DOI.
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      description: Choose all that apply.
+      multiple: true
+      options:
+        - Flood
+        - Landslide
+        - Glacial lake outburst flood
+        - Drought
+        - Multi-hazard
+        - Exposure and vulnerability
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: How can people get the data?
+      multiple: true
+      options:
+        - Google Earth Engine
+        - API
+        - Download
+        - Web map or viewer only
+        - Not sure
+  - type: input
+    id: coverage
+    attributes:
+      label: Area and period covered
+      placeholder: "e.g. Global, 2000 to present; or Uttarakhand, 1990 to 2020"
+  - type: input
+    id: licence
+    attributes:
+      label: Licence, if you know it
+      placeholder: "e.g. CC BY 4.0"
+  - type: input
+    id: cite
+    attributes:
+      label: How the provider asks to be cited (DOI or reference), if you know it
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+      description: Who would use it, and for what? One or two sentences is plenty.
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your connection to this dataset
+      description: Suggestions from the people who make a dataset are very welcome; we note it for transparency.
+      options:
+        - I use it
+        - I am part of the team that produces it
+        - Other
+    validations:
+      required: true

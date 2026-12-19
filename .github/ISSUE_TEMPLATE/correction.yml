@@ -1,0 +1,45 @@
+name: Report a correction
+description: A broken link, a wrong citation or licence, or anything else in Hazcade that needs fixing.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. Corrections are checked against the source you give, made in the live catalogue, and carried into the next version archived on Zenodo.
+
+        This page is public. Please don't include phone numbers or other personal details. No GitHub account? [Email the details instead](https://yadavsatyender.github.io/hub.html#suggest).
+  - type: input
+    id: dataset
+    attributes:
+      label: Which dataset or page?
+      description: The dataset name as shown in the catalogue, or the page address.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What needs fixing?
+      options:
+        - Broken or moved link
+        - Citation or DOI
+        - Licence
+        - Description, coverage or period
+        - Access route or code example
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where is the correct information published?
+      description: A link to the provider's page, the paper or the DOI record, so the fix can be checked.
+      placeholder: "https://..."
+    validations:
+      required: true
