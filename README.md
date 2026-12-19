@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript served by GitHub Pages. There is no build step an
 | `index.html` | Home: research, publications and talks, about, contact |
 | `hub.html` | [Hazcade](https://yadavsatyender.github.io/hub.html): Uttarakhand rainfall and river outlook, global hazard pulse, and a searchable catalogue of open datasets |
 | `himalaya.html` | [Indian Himalaya](https://yadavsatyender.github.io/himalaya.html): official alerts in force, the river outlook, and a map of past glacial lake outburst floods |
+| `hazcade-methods.html` | [How Hazcade works](https://yadavsatyender.github.io/hazcade-methods.html): inclusion criteria, how entries are checked, live-data methods, limits and references |
 | `blog.html`, `blog/` | News and stories: one page per post |
 | `papers/` | One page per published paper or preprint |
 | `privacy.html` | How the site's visitor statistics work, and how to opt out |

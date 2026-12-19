@@ -14,6 +14,8 @@ body:
         - published by an identifiable provider, with documentation of how the data were made;
         - still available, or archived with a persistent identifier such as a DOI.
 
+        More in [How Hazcade works](https://yadavsatyender.github.io/hazcade-methods.html).
+
         This page is public. Please don't include phone numbers or other personal details. No GitHub account? [Email the details instead](https://yadavsatyender.github.io/hub.html#suggest).
   - type: input
     id: name
