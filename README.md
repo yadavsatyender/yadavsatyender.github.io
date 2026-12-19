@@ -1,51 +1,61 @@
 # yadavsatyender.github.io
 
-Personal research website of Satyender Yadav, with Hazcade (called Hazard Hub until December 2026), its open-data catalogue for multi-hazard risk, and the News and stories blog. Plain HTML, CSS and JavaScript: no build step, so it runs on GitHub Pages as it is.
+Source of [yadavsatyender.github.io](https://yadavsatyender.github.io), the research website of Satyender Yadav (multi-hazard risk in the Indian Himalaya), and of **Hazcade**, an open data platform for hydroclimatic extremes and multi-hazard risk.
 
-## Pages
+Plain HTML, CSS and JavaScript served by GitHub Pages. There is no build step and no framework.
 
-| File | What it is |
+## What is here
+
+| Path | Page |
 |---|---|
-| `index.html` | Home: globe, research (risk equation), map-unit explainer, AI assistant, publications, about, contact |
-| `hub.html` | Hazcade: live Uttarakhand rainfall and river outlook, global hazard pulse, dataset catalogue |
-| `blog.html` | News and stories: list of posts (called Field notes until December 2026) |
-| `blog/` | One page per post, built from `posts/*.md` by `tools/make_posts.mjs` (in the private workspace) |
-| `cv.pdf` | **Add this.** Use a public version of your CV without phone number and referee contacts |
+| `index.html` | Home: research, publications and talks, about, contact |
+| `hub.html` | [Hazcade](https://yadavsatyender.github.io/hub.html): Uttarakhand rainfall and river outlook, global hazard pulse, and a searchable catalogue of open datasets |
+| `himalaya.html` | [Indian Himalaya](https://yadavsatyender.github.io/himalaya.html): official alerts in force, the river outlook, and a map of past glacial lake outburst floods |
+| `blog.html`, `blog/` | News and stories: one page per post |
+| `papers/` | One page per published paper or preprint |
+| `privacy.html` | How the site's visitor statistics work, and how to opt out |
+| `assets/data/` | Data the pages load, including the Hazcade catalogue (`datasets.json`) |
 
-## Put it online (GitHub Pages, free)
+## Cite Hazcade
 
-1. Create a GitHub repository named exactly `yadavsatyender.github.io`.
-2. Upload every file and folder in this project, keeping the folder structure.
-3. In the repository, open **Settings, Pages**, set the source to the `main` branch and root folder, and save.
-4. After a minute the site is live at `https://yadavsatyender.github.io`.
-5. Optional: buy a domain such as `satyenderyadav.com` and add it under **Settings, Pages, Custom domain**.
+Each release of the catalogue is archived on Zenodo:
 
-The live feeds (Open-Meteo, GloFAS, NASA EONET, USGS) only work on the real website, not in previews.
+> Yadav, S. (2026). *Hazcade: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25413017
 
-## Add your weekly blog post
+That DOI always points to the latest version; version 1.0 is [10.5281/zenodo.25413018](https://doi.org/10.5281/zenodo.25413018). When you use a dataset listed in the catalogue, cite its provider as well; each entry gives the citation.
 
-1. Write the story as a Markdown file in `posts/`, named `YYYY-MM-DD-short-title.md`.
-2. Add an entry at the top of `posts/index.json`:
+## Data sources
 
-```json
-{
-  "slug": "short-title",
-  "title": "Your title",
-  "date": "2026-11-26",
-  "tags": ["Landslides"],
-  "summary": "One or two sentences that make people want to read it.",
-  "file": "posts/2026-11-26-short-title.md"
-}
-```
+The live views fetch these sources in your browser when a page opens:
 
-3. Remove `"draft": true` from a post when it is ready. Images go in `posts/img/` and are linked as `![Caption](posts/img/photo.jpg)`.
+| Source | Used for | Terms |
+|---|---|---|
+| [Open-Meteo](https://open-meteo.com) (ECMWF, GFS and ICON forecasts) | Rainfall outlook | CC BY 4.0 |
+| [GloFAS](https://global-flood.emergency.copernicus.eu) via Open-Meteo's flood API | River-flow outlook | CC BY 4.0 |
+| [GDACS](https://www.gdacs.org), [NASA EONET](https://eonet.gsfc.nasa.gov), [USGS](https://earthquake.usgs.gov) | Global hazard pulse | See each provider |
+| [SACHET](https://sachet.ndma.gov.in) (National Disaster Management Authority, India) | Official alerts on the Himalaya page | See provider |
 
-Or ask Claude Code: *"Add this story as this week's blog post"* and paste the text.
+Files kept in `assets/data/`:
 
-## Add a dataset to Hazcade
+| File | Source | Terms |
+|---|---|---|
+| `glofs.json` | Lützow, Veh and Korup, GLOF Database v4.2 (location and year only) | CC BY 4.0 |
+| `river-basins.json` | Derived from HydroSHEDS / HydroBASINS | HydroSHEDS licence; the copyright notice is in the file |
+| `river-climate.json` | Derived from GloFAS reanalysis via Open-Meteo, 1997–2025 | CC BY 4.0 |
+| `countries-110m.json`, `land-path.txt`, `himalaya-rivers.json` | Natural Earth | Public domain |
 
-Add an object to `assets/data/datasets.json` with `name, provider, group, hazards, access, coverage, resolution, period, desc, url`, plus `gee` and `ee` if it is in Google Earth Engine. `group` must be one of the seven groups already used.
+## Libraries
 
-## Credits
+Kept in `assets/`: [globe.gl](https://github.com/vasturiano/globe.gl) and three.js (MIT), [topojson-client](https://github.com/topojson/topojson-client) (ISC), [marked](https://github.com/markedjs/marked) (MIT), [web-vitals](https://github.com/GoogleChrome/web-vitals) (Apache 2.0). Fonts: Archivo and Source Serif 4 from Google Fonts (SIL Open Font License).
 
-globe.gl (MIT), three.js (MIT), topojson-client (ISC), world-atlas from Natural Earth (ISC, public domain data), marked (MIT). Weather data by Open-Meteo.com (CC BY 4.0), GloFAS (Copernicus Emergency Management Service), NASA EONET, USGS.
+## Privacy
+
+The site counts visits without cookies and without third-party trackers. [How it works, and how to opt out](https://yadavsatyender.github.io/privacy.html).
+
+## Reuse
+
+The Hazcade catalogue (`assets/data/datasets.json`) is released under CC BY 4.0, as on Zenodo. Third-party data and libraries keep their own terms, listed above. All other text, photos and design are © Satyender Yadav; please ask before reusing them.
+
+## Contact
+
+[yadavsatyender.github.io](https://yadavsatyender.github.io/#contact) · [ORCID 0009-0008-9498-3699](https://orcid.org/0009-0008-9498-3699)
