@@ -377,6 +377,7 @@ function render(el,opt){
       +(anyEns?'<span><i class="k-ens"></i>Forecast range: the middle half of '+anyEns+' forecasts</span>':'')
       +(cl&&cl.sites[0].flood?'<span><i class="k-fl"></i>2-year flood level, drawn when flow comes near it</span>':'')
       +'</p>'
+      +'<p class="sans note"><strong>Not a flash-flood warning.</strong> This model of large rivers misses floods from cloudbursts, debris flows and lake outbursts: during the 2013 Kedarnath disaster its flow at Rudraprayag stayed below its 2-year level. <a href="hazcade-methods.html#past-floods">How the outlook did in past disasters</a>.</p>'
       +'<p class="muted sans note">'
       +(basin?'Rain is averaged over the whole upstream basin of each place (HydroBASINS, Lehner and Grill 2013), sampled every 0.25°, because a river responds to rain over its whole basin. ':'')
       +'<span class="hide-s hide-m">Rain bars share one scale across places: dark is the middle of three weather models (ECMWF, GFS, ICON), pale the highest. </span>'

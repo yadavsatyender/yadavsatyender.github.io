@@ -94,7 +94,7 @@ article li{margin:0 0 .35em}
           <li><a href="#include">What gets in</a></li>
           <li><a href="#checks">How each entry is checked</a></li>
           <li><a href="#versions">Versions and corrections</a></li>
-          <li><a href="#outlook">River and rain outlook</a></li>
+          <li><a href="#outlook">River and rain outlook</a> (<a href="#past-floods">checked against past disasters</a>)</li>
           <li><a href="#pulse">Global hazard pulse</a></li>
           <li><a href="#himalaya">Indian Himalaya page</a></li>
           <li><a href="#freshness">Freshness and data status</a></li>
@@ -196,6 +196,20 @@ article li{margin:0 0 .35em}
           <li>The 2-, 5- and 20-year levels are the model's own statistics, not the official warning or danger levels set by the Central Water Commission.</li>
           <li>The outlook has not been verified against observed river levels in Uttarakhand.</li>
         </ul>
+        <h3 id="past-floods">Checked against past disasters</h3>
+        <p>To see what the outlook would have shown, the model's own daily flow record (GloFAS version 4, the series the flood levels come from) was read for three disasters in Uttarakhand. The table gives the highest daily flow in the days around each one, and that flow as a share of the model's 2-year flood level at the place.</p>
+        <table class="checks">
+          <thead><tr><th scope="col">Disaster</th><th scope="col">Place</th><th scope="col">Highest model flow</th><th scope="col">Share of the 2-year level</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" rowspan="2">Kedarnath, June 2013: extreme rain and the breach of Chorabari Lake (Allen et al., 2016)</th><td>Rudraprayag (Alaknanda and Mandakini)</td><td>681&nbsp;m³/s</td><td>84%</td></tr>
+            <tr><td>Devprayag (Ganga)</td><td>1,207&nbsp;m³/s</td><td>85%</td></tr>
+            <tr><th scope="row" rowspan="2">Chamoli, February 2021: a rock and ice avalanche that became a debris flow (Shugar et al., 2021)</th><td>Tapovan (Dhauliganga)</td><td>11&nbsp;m³/s</td><td>11%</td></tr>
+            <tr><td>Joshimath (Alaknanda)</td><td>19&nbsp;m³/s</td><td>9%</td></tr>
+            <tr><th scope="row">Dharali, August 2025: a flash flood and debris flow on the Kheer Ganga (Nainwal et al., 2026)</th><td>Uttarkashi (Bhagirathi)</td><td>265&nbsp;m³/s</td><td>104%</td></tr>
+          </tbody>
+        </table>
+        <p>In none of the three did the model's flow come near the scale of the disaster. Each was driven by something a daily river model on a 5 km grid does not represent: intense local rain with a lake breach, an avalanche, a debris flow from a small side valley. A reading of "normal" or "below the 2-year level" therefore does not mean a place is safe from flash floods, debris flows or lake outbursts. The outlook describes large-river flow from widespread rain; it is not a warning for those hazards.</p>
+        <p class="muted">Days read: 14 to 20 June 2013, 6 to 9 February 2021 and 4 to 7 August 2025, from Open-Meteo's flood API on 20 December 2026. Flows are the model's simulation, not gauge measurements.</p>
       </section>
 
       <section id="pulse" data-track-section="Methods: pulse">
@@ -256,9 +270,9 @@ article li{margin:0 0 .35em}
           <li><strong>Change.</strong> Providers move pages, release new versions and change terms. Always check the provider's page before relying on a licence or version.</li>
           <li><strong>Fitness for purpose.</strong> Resolution, period and method differ widely between datasets. The documentation each provider publishes, linked from every entry, is the place to judge whether a dataset suits your question.</li>
         </ul>
-        <h3>Open issues, 19 December 2026</h3>
+        <h3>Open issues, 20 December 2026</h3>
         <ul>
-          <li>The licences of DesInventar Sendai and the Bhukosh landslide inventory are not yet confirmed, because their sites could not be reached; their entries say "See the provider's terms".</li>
+          <li>The licences of DesInventar Sendai and the Bhukosh landslide inventory are not yet confirmed, because their sites could not be reached; their entries say "See the provider's terms". Their sites and the Dartmouth Flood Observatory's did not respond when checked on 20 December 2026, and their entries say so.</li>
         </ul>
       </section>
 
@@ -275,17 +289,20 @@ article li{margin:0 0 .35em}
         <h2>References</h2>
         <ol class="refs">
           <li>Alfieri, L., Burek, P., Dutra, E., Krzeminski, B., Muraro, D., Thielen, J. and Pappenberger, F. (2013). GloFAS – global ensemble streamflow forecasting and flood early warning. <em>Hydrology and Earth System Sciences</em>, 17(3), 1161–1175. <a href="https://doi.org/10.5194/hess-17-1161-2013">https://doi.org/10.5194/hess-17-1161-2013</a></li>
+          <li>Allen, S. K., Rastner, P., Arora, M., Huggel, C. and Stoffel, M. (2016). Lake outburst and debris flow disaster at Kedarnath, June 2013: hydrometeorological triggering and topographic predisposition. <em>Landslides</em>, 13(6), 1479–1491. <a href="https://doi.org/10.1007/s10346-015-0584-3">https://doi.org/10.1007/s10346-015-0584-3</a></li>
           <li>Hosking, J. R. M. (1990). L-moments: analysis and estimation of distributions using linear combinations of order statistics. <em>Journal of the Royal Statistical Society, Series B</em>, 52(1), 105–124. <a href="https://doi.org/10.1111/j.2517-6161.1990.tb01775.x">https://doi.org/10.1111/j.2517-6161.1990.tb01775.x</a></li>
           <li>India Meteorological Department (2021). <em>Standard Operation Procedure: Weather Forecasting and Warning Services</em>. Ministry of Earth Sciences, New Delhi. <a href="https://mausam.imd.gov.in/imd_latest/contents/pdf/forecasting_sop.pdf">PDF</a></li>
           <li>Jacot des Combes, H., Murray, V., Stevance, A.-S. and others (2025). <em>UNDRR–ISC Hazard Information Profiles – 2025 Update</em>. United Nations Office for Disaster Risk Reduction and International Science Council. <a href="https://doi.org/10.24948/2025.05">https://doi.org/10.24948/2025.05</a></li>
           <li>Lehner, B. and Grill, G. (2013). Global river hydrography and network routing: baseline data and new approaches to study the world's large river systems. <em>Hydrological Processes</em>, 27(15), 2171–2186. <a href="https://doi.org/10.1002/hyp.9740">https://doi.org/10.1002/hyp.9740</a></li>
           <li>Lützow, N. and Veh, G. (2026). <em>Glacial Lake Outburst Flood Database</em>, version 4.2 [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.7330344">https://doi.org/10.5281/zenodo.7330344</a></li>
           <li>Lützow, N., Veh, G. and Korup, O. (2023). A global database of historic glacier lake outburst floods. <em>Earth System Science Data</em>, 15(7), 2983–3000. <a href="https://doi.org/10.5194/essd-15-2983-2023">https://doi.org/10.5194/essd-15-2983-2023</a></li>
+          <li>Nainwal, H. C., Pandey, A., Shah, S. S., Kneib, M., Sati, M., Tripathi, U. and others (2026). Hydro-meteorological analysis of the Dharali-Uttarkashi flash flood event of 05 August 2025. <em>Landslides</em>, 23(7), 1951–1965. <a href="https://doi.org/10.1007/s10346-026-02747-4">https://doi.org/10.1007/s10346-026-02747-4</a></li>
+          <li>Shugar, D. H., Jacquemart, M., Shean, D., Bhushan, S., Upadhyay, K., Sattar, A. and others (2021). A massive rock and ice avalanche caused the 2021 disaster at Chamoli, Indian Himalaya. <em>Science</em>, 373(6552), 300–306. <a href="https://doi.org/10.1126/science.abh4455">https://doi.org/10.1126/science.abh4455</a></li>
           <li>United Nations General Assembly (2016). <em>Report of the open-ended intergovernmental expert working group on indicators and terminology relating to disaster risk reduction</em>, A/71/644. <a href="https://docs.un.org/en/A/71/644">https://docs.un.org/en/A/71/644</a></li>
           <li>Zippenfenig, P. (2024). <em>Open-Meteo.com Weather API</em> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.7970649">https://doi.org/10.5281/zenodo.7970649</a></li>
         </ol>
         <p>Every dataset's own references are on its entry in the <a href="hub.html#catalogue">catalogue</a>.</p>
-        <p class="muted">Last updated 19 December 2026. Spotted something wrong on this page? <a href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml&amp;dataset=How%20Hazcade%20works%20page">Report a correction</a>.</p>
+        <p class="muted">Last updated 20 December 2026. Spotted something wrong on this page? <a href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml&amp;dataset=How%20Hazcade%20works%20page">Report a correction</a>.</p>
       </section>
     </article>
   </main>
