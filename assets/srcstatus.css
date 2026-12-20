@@ -1,0 +1,42 @@
+/* Data status for Hazcade's live views (assets/srcstatus.js). Colours come only from site.css tokens. */
+.ss{font-family:var(--sans);font-size:.84rem;color:var(--scree);margin:12px 0 0}
+.ss details{border-top:1px solid var(--rule)}
+.ss summary{cursor:pointer;padding:9px 0 3px;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ss summary::-webkit-details-marker{display:none}
+.ss summary:focus-visible{outline:2px solid var(--lake);outline-offset:2px;border-radius:2px}
+.ss-h{font-weight:620;color:var(--ink)}
+.ss-h::after{content:" +";color:var(--scree);font-weight:400}
+.ss details[open] .ss-h::after{content:" −"}
+.ss-sum{display:flex;flex-wrap:wrap;gap:3px 14px}
+.ss-c{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ss-i{flex:none}
+.ss-available .ss-i{color:var(--lake)}
+.ss-stale .ss-i,.ss-unavailable .ss-i{color:var(--silt)}
+.ss-loading .ss-i,.ss-unknown .ss-i{color:var(--scree)}
+.ss-stale,.ss-unavailable{color:var(--ink)}
+.ss-body{padding:6px 0 4px}
+.ss-tab{width:100%;border-collapse:collapse;font-size:.84rem}
+.ss-tab th,.ss-tab td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule)}
+.ss-tab thead th{font-weight:560;color:var(--scree);padding-top:4px}
+.ss-tab tbody th{font-weight:620;color:var(--ink);width:24%}
+.ss-tab td:nth-child(2){width:20%}
+.ss-what,.ss-via{display:block;font-weight:400;color:var(--scree);margin-top:2px}
+.ss-t{list-style:none;margin:0;padding:0;color:var(--ink)}
+.ss-t li{margin:0 0 2px}
+.ss-tl{color:var(--scree)}
+.ss-rel{color:var(--scree)}
+.ss-note{margin:4px 0 0;color:var(--ink)}
+.ss-basis{margin:4px 0 0;color:var(--scree);max-width:96ch;line-height:1.5}
+.ss-body>.ss-basis{margin-top:10px}
+@media (max-width:640px){
+  .ss-tab thead{display:none}
+  .ss-tab,.ss-tab tbody,.ss-tab tr,.ss-tab th,.ss-tab td{display:block;width:auto}
+  .ss-tab tr{border-bottom:1px solid var(--rule);padding:8px 0}
+  .ss-tab th,.ss-tab td{border:0;padding:2px 0}
+  .ss-tab tbody th,.ss-tab td:nth-child(2){width:auto}
+  .ss-tab td:nth-child(2) .ss-via{display:inline;margin-left:4px}
+  .ss-tab td:nth-child(2) .ss-via::before{content:"· "}
+}
+@media (forced-colors:active){.ss-i{color:CanvasText}}
+#pz-status.ss{margin:-4px 0 16px}
+.wcard + .ss,#hw + .ss{margin-top:16px}

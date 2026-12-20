@@ -97,6 +97,7 @@ article li{margin:0 0 .35em}
           <li><a href="#outlook">River and rain outlook</a></li>
           <li><a href="#pulse">Global hazard pulse</a></li>
           <li><a href="#himalaya">Indian Himalaya page</a></li>
+          <li><a href="#freshness">Freshness and data status</a></li>
           <li><a href="#limits">Limits and open issues</a></li>
           <li><a href="#reuse">Citing, reuse and privacy</a></li>
           <li><a href="#refs">References</a></li>
@@ -216,6 +217,35 @@ article li{margin:0 0 .35em}
           <li><strong>Glacial lake figures</strong> are quoted from official sources with their dates. The page does not rank or name lakes itself.</li>
           <li>The map draws no international boundaries.</li>
         </ul>
+      </section>
+
+      <section id="freshness" data-track-section="Methods: freshness">
+        <h2>Freshness and data status</h2>
+        <p>Under the pulse and under the outlook, <em>Data status</em> lists each live source on its own: whether it answered, how it was fetched, and every time the source itself provides, in UTC. Nothing is estimated: a time a source does not give is not shown.</p>
+        <p>Times are kept apart because they mean different things: when Hazcade <strong>retrieved</strong> the data; when the provider <strong>generated</strong> its feed; when an event was last <strong>observed</strong> or updated; when a forecast was <strong>issued</strong> (the model run); and the days it is <strong>valid</strong> for.</p>
+        <p>Each source has one of five states:</p>
+        <ul>
+          <li><strong>Loading</strong>: the request has not finished.</li>
+          <li><strong>Available</strong>: received, and newer than three of the provider's documented update cycles, and never judged on less than 15 minutes.</li>
+          <li><strong>Stale</strong>: received, but older than that. The data are still shown, labelled as old; reloading the page fetches them again.</li>
+          <li><strong>Freshness unknown</strong>: received, but the provider publishes no update schedule or timestamp to judge it by.</li>
+          <li><strong>Unavailable</strong>: the request failed or the answer could not be read. This never means there is nothing to report, and the page says so. A source that answers with no events is not Unavailable: the page says it reported none.</li>
+        </ul>
+        <table class="checks">
+          <thead><tr><th scope="col">Source</th><th scope="col">Documented update cycle</th><th scope="col">Marked stale after</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">USGS earthquakes, M4.5+, past 7 days</th><td>Every minute (<a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">USGS feed documentation</a>); the feed carries the time it was generated</td><td>15 minutes since generated</td></tr>
+            <tr><th scope="row">GDACS, through the relay</th><td>The relay fetches GDACS every 30 minutes and keeps the last good copy, with its fetch time</td><td>90 minutes since fetched</td></tr>
+            <tr><th scope="row">GDACS, read directly</th><td>No schedule or feed time published</td><td>Freshness unknown</td></tr>
+            <tr><th scope="row">NASA EONET</th><td>No schedule or feed time published</td><td>Freshness unknown</td></tr>
+            <tr><th scope="row">Rain forecast (ECMWF, GFS, ICON)</th><td>The relay copy is refreshed every hour; each model runs every 6 hours (<a href="https://open-meteo.com/en/docs/model-updates">Open-Meteo model updates</a>)</td><td>3 hours since the copy was fetched, or 18 hours since a model run</td></tr>
+            <tr><th scope="row">GloFAS river flow and ensemble</th><td>One forecast a day (Open-Meteo model updates)</td><td>3 days since the run</td></tr>
+          </tbody>
+        </table>
+        <p>Forecast issue times come from Open-Meteo's metadata, which gives each model's latest run and when it became available. A copy made before the latest run was available, or within 10 minutes of it (Open-Meteo's servers can take that long to agree), holds an earlier run, and is described as "earlier than" that run rather than given a time. A GFS time is shown only when Open-Meteo's two GFS grids report the same run.</p>
+        <p>GDACS gives its event times without a time zone. They are read as UTC, which matches the times GDACS publishes, marked GMT, in its RSS feed.</p>
+        <p>Last good copies are kept only on Hazcade's relay, for GDACS and the rain forecast. Browsers keep nothing between visits, in line with the <a href="privacy.html">privacy note</a>.</p>
+        <p>Data status checks how old Hazcade's copy is against each provider's own schedule. It cannot tell whether a provider has missed an event or published late, and it is not a measure of forecast accuracy.</p>
       </section>
 
       <section id="limits" data-track-section="Methods: limits">

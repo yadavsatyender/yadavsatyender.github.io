@@ -37,6 +37,43 @@ function imd(v){for(var i=0;i<IMD.length;i++)if(v>=IMD[i][0])return IMD[i];retur
 function spread(f){return f<=0.25?'Isolated':f<=0.5?'Scattered':f<=0.75?'Fairly widespread':'Widespread';}
 var FLOOD=['20','5','2'];
 
+/* ---------- Data status (assets/srcstatus.js) ----------
+   Forecast issue times come from Open-Meteo's metadata API (open-meteo.com/en/docs/model-updates):
+   the latest run of each model on Open-Meteo, when it became available, and how often it updates.
+   A copy fetched before that run was available holds an earlier run, which is then said as such. */
+var MIN=6e4, H=36e5;
+var META={ecmwf:['https://api.open-meteo.com/data/ecmwf_ifs025/static/meta.json'],
+  gfs:['https://api.open-meteo.com/data/ncep_gfs025/static/meta.json','https://api.open-meteo.com/data/ncep_gfs013/static/meta.json'],
+  icon:['https://api.open-meteo.com/data/dwd_icon/static/meta.json'],
+  glofas:['https://flood-api.open-meteo.com/data/glofas_forecast_v4/static/meta.json']};
+var RUNNAME={ecmwf:'ECMWF IFS run',gfs:'GFS run',icon:'ICON run',glofas:'GloFAS run'};
+function getMeta(){
+  var keys=Object.keys(META),out={};
+  return Promise.all(keys.map(function(k){
+    return Promise.all(META[k].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}))
+      .then(function(ms){
+        if(ms.some(function(m){return !m||!m.last_run_initialisation_time;}))return;
+        var init=ms[0].last_run_initialisation_time;
+        if(ms.some(function(m){return m.last_run_initialisation_time!==init;}))return; // parts of one model disagree: say nothing
+        out[k]={init:init*1000,avail:Math.max.apply(null,ms.map(function(m){return (m.last_run_availability_time||0)*1000;})),every:ms[0].update_interval_seconds*1000};
+      });
+  })).then(function(){return out;});
+}
+/* The run a copy holds: the latest run if the copy was made at least 10 minutes after it became
+   available (Open-Meteo's servers take up to 10 minutes to agree), otherwise an earlier one */
+function run(m,at){
+  if(!m)return null;
+  var t=Date.parse(at); if(isNaN(t))return {text:'not known (the copy has no fetch time)',known:false};
+  return t>=m.avail+10*MIN?{iso:new Date(m.init).toISOString(),known:true}:{text:'earlier than '+window.SourceStatus.utc(new Date(m.init).toISOString()),known:false};
+}
+function span(days,what){return days&&days.length?day(days[0],true)+' to '+day(days[days.length-1],true)+' ('+what+')':null;}
+/* Freshness: whichever is furthest past its limit, the copy's age or the oldest forecast run's */
+function worst(pairs){
+  var best=null;
+  pairs.forEach(function(p){if(!p||!p[0])return;var r=(Date.now()-Date.parse(p[0]))/p[1];if(!isNaN(r)&&(!best||r>best.r))best={r:r,from:p[0],max:p[1]};});
+  return best;
+}
+
 function median(a){var s=a.slice().sort(function(x,y){return x-y;}),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null;}
 function quant(a,p){var s=a.slice().sort(function(x,y){return x-y;}),k=(s.length-1)*p,f=Math.floor(k);return s[f]+((s[Math.min(f+1,s.length-1)]-s[f])*(k-f));}
 function day(t,withMonth){var d=new Date(t+'T00:00:00Z');return d.toLocaleString('en-GB',{weekday:'short',timeZone:'UTC'})+(withMonth?' '+d.getUTCDate()+' '+d.toLocaleString('en-GB',{month:'short',timeZone:'UTC'}):'');}
@@ -210,16 +247,58 @@ function render(el,opt){
       if(!r.every(Boolean))throw 0;
       return r;
     };
-    return fetch(RELAY+'/rain').then(J).then(fromRelay)
-      .catch(function(){return fetch(q(pts)).then(J).then(function(r){return [].concat(r);});})
-      .then(function(r){return {r:r,map:map,basins:b};},function(){
+    var now=function(){return new Date().toISOString();};
+    return fetch(RELAY+'/rain').then(J).then(function(j){return {r:fromRelay(j),via:'relay',fetched:j.fetched||null,at:now(),n:pts.length};})
+      .catch(function(){return fetch(q(pts)).then(J).then(function(r){return {r:[].concat(r),via:'direct',at:now(),n:pts.length};});})
+      .then(function(x){x.map=map;x.basins=b;return x;},function(){
         return fetch(q(SITES.map(function(s){return [s.lat,s.lng];}))).then(J)
-          .then(function(r){return {r:[].concat(r),map:SITES.map(function(_,i){return [i];}),basins:null};});
+          .then(function(r){return {r:[].concat(r),via:'places',at:now(),n:SITES.length,map:SITES.map(function(_,i){return [i];}),basins:null};});
       });
   }).catch(function(){return null;});
   var B=fetch('https://flood-api.open-meteo.com/v1/flood?latitude='+lat+'&longitude='+lng+'&daily=river_discharge&past_days='+PAST+'&forecast_days='+AHEAD).then(J).catch(function(){return null;});
   var E=fetch('https://flood-api.open-meteo.com/v1/flood?latitude='+lat+'&longitude='+lng+'&daily=river_discharge&forecast_days='+AHEAD+'&ensemble=true').then(J).catch(function(){return null;});
   var C=fetch('assets/data/river-climate.json?v=3').then(J).catch(function(){return null;});
+  var SS=null;
+  if(window.SourceStatus){
+    var box=document.createElement('div'); el.parentNode.insertBefore(box,el.nextSibling);
+    SS=SourceStatus(box,{id:opt.hindi?'outlook-himalaya':'outlook'});
+    SS.set('rain',{name:'Rain forecast',short:'Rain',what:'Open-Meteo: ECMWF, GFS and ICON, next 7 days',state:'loading'});
+    SS.set('flow',{name:'GloFAS river flow',short:'River flow',what:'Open-Meteo flood API: past 7 days and next 10',state:'loading'});
+    SS.set('ens',{name:'GloFAS ensemble',short:'Ensemble',what:'51 forecasts, next 10 days',state:'loading'});
+    var Bt=B.then(function(x){return x&&{j:x,at:new Date().toISOString()};}), Et=E.then(function(x){return x&&{j:x,at:new Date().toISOString()};});
+    Promise.all([A,Bt,Et,getMeta().catch(function(){return {};})]).then(function(res){
+      var rain=res[0], fl=res[1], en=res[2], meta=res[3], noMeta='Forecast issue times are not available right now (Open-Meteo metadata did not answer).';
+      /* Rain */
+      if(!rain)SS.set('rain',{name:'Rain forecast',short:'Rain',what:'Open-Meteo: ECMWF, GFS and ICON, next 7 days',state:'failed',times:[['Tried',new Date().toISOString(),'retrieved']],note:'Neither the Hazcade relay nor Open-Meteo gave a usable answer, so the rain columns are empty.'+(fl||en?' River flow is unaffected.':'')});
+      else{
+        var made=rain.via==='relay'?rain.fetched:rain.at, times=[], pairs=[], d0=rain.r[0]&&rain.r[0].daily&&rain.r[0].daily.time;
+        times.push(rain.via==='relay'?['Copy fetched from Open-Meteo',rain.fetched,'retrieved']:['Retrieved',rain.at,'retrieved']);
+        var missing=false;
+        ['ecmwf','gfs','icon'].forEach(function(k){var x=run(meta[k],made);if(!x){missing=true;return;}times.push([RUNNAME[k]+' (issued)',x.known?x.iso:x.text,'issued']);if(x.known)pairs.push([x.iso,3*meta[k].every]);});
+        times.push(['Valid',span(d0,'daily totals, calendar days in IST'),'valid']);
+        if(rain.via==='relay'&&rain.fetched)pairs.push([rain.fetched,3*H]);
+        var w=worst(pairs);
+        SS.set('rain',{name:'Rain forecast',short:'Rain',what:'Open-Meteo: ECMWF, GFS and ICON, next 7 days',state:'ok',
+          via:rain.via==='relay'?'Copy kept by the Hazcade relay':rain.via==='direct'?'Direct from Open-Meteo':'Direct from Open-Meteo, at the eight places only',
+          count:rain.via==='places'?'Upstream basin points unavailable: rain at the 8 places only':rain.n+' points in the upstream basins',
+          ageFrom:w&&w.from, maxAge:w&&w.max, times:times, note:[rain.via==='relay'&&!rain.fetched?'This relay copy carries no fetch time, so its age is unknown.':'',missing?noMeta:''].filter(Boolean).join(' '),
+          basis:(rain.via==='relay'?'The relay fetches the rain forecast every hour, so its copy is marked stale after 3 hours. ':'')+'Each model updates every 6 hours (Open-Meteo metadata); a run older than 18 hours also marks the forecast stale.'});
+      }
+      /* River flow, single forecast and ensemble */
+      function riverRow(key,x,name,short,what,valid){
+        if(!x){SS.set(key,{name:name,short:short,what:what,state:'failed',times:[['Tried',new Date().toISOString(),'retrieved']],note:key==='flow'?'Open-Meteo\'s flood API gave no usable answer, so the past week is missing'+(en?'; the forecast is drawn from the ensemble.':'.'):'No usable answer, so the forecast range and flood-level likelihoods are missing'+(fl?'; the single forecast is shown instead.':'.')});return;}
+        var g=run(meta.glofas,x.at), t0=[].concat(x.j)[0], days=t0&&t0.daily&&t0.daily.time, times=[['Retrieved',x.at,'retrieved']];
+        if(g)times.push(['GloFAS run (issued)',g.known?g.iso:g.text,'issued']);
+        times.push(['Valid',valid(days),'valid']);
+        var n=key==='ens'&&t0&&t0.daily?Object.keys(t0.daily).filter(function(k){return k.indexOf('river_discharge')===0;}).length:0;
+        SS.set(key,{name:name,short:short,what:what,state:'ok',via:'Direct from Open-Meteo (GloFAS v4, Copernicus)',count:n?n+' ensemble members':'',
+          ageFrom:g&&g.known?g.iso:null, maxAge:g&&g.known?3*meta.glofas.every:null, times:times, note:g?'':noMeta,
+          basis:'GloFAS issues one forecast a day (Open-Meteo metadata), so a run older than 3 days is marked stale. Flow is modelled, not measured at a gauge'+(key==='flow'?'; the past 7 days are model values too.':'.')});
+      }
+      riverRow('flow',fl,'GloFAS river flow','River flow','Open-Meteo flood API: past 7 days and next 10',function(d){return d&&d.length>PAST?span(d.slice(PAST),'forecast; daily values, UTC dates'):span(d,'daily values, UTC dates');});
+      riverRow('ens',en,'GloFAS ensemble','Ensemble','51 forecasts, next 10 days',function(d){return span(d,'daily values, UTC dates');});
+    });
+  }
   Promise.all([A,B,C,E,BAS]).then(function(res){
     if(!res[0]&&!res[1])throw 0;
     var rain=res[0], flow=res[1]?[].concat(res[1]):null, cl=res[2], ens=res[3]?[].concat(res[3]):null, bas=res[4], from=cl?cl.years[0]:'';
@@ -305,11 +384,11 @@ function render(el,opt){
       +'Model rain is an average over each grid cell (about 10 to 25 km), so it can understate local downpours. '
       +'River flow is modelled by GloFAS for the nearest main-river grid cell (about 5 km), not measured at a gauge. Flood levels are the flows the same model reaches on average once in 2, 5 and 20 years, '
       +'estimated from its 1997 to 2025 record; they are not official danger levels. '
-      +'Fetched '+new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'; GloFAS issues one forecast a day. For warnings, follow IMD and the Uttarakhand State Disaster Management Authority.</p>'
+      +'GloFAS issues one forecast a day; when each forecast was issued and fetched is under Data status. For warnings, follow IMD and the Uttarakhand State Disaster Management Authority.</p>'
       +(bas&&bas.notice?'<details class="muted sans note credit"><summary>Basin data licence</summary><p>'+esc(bas.notice)+'</p></details>':'');
   }).catch(function(){
     if(window.siteTrack)siteTrack('action','Live feed','Forecast unavailable');
-    el.innerHTML='<p class="state-msg">Live forecasts appear when this page runs on the public website. This preview cannot reach outside data services.</p>';
+    el.innerHTML='<p class="state-msg">The forecast services (Open-Meteo for rain, GloFAS for river flow) did not answer just now, so the outlook cannot be shown. This says nothing about current conditions. Reload the page to try again. For warnings, follow <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">IMD</a>, the Uttarakhand State Disaster Management Authority and <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a>.</p>';
   });
 }
 window.RiverOutlook=render;
