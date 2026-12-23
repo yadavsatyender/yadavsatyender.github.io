@@ -38,6 +38,7 @@ The live views fetch these sources in your browser when a page opens:
 | [Open-Meteo](https://open-meteo.com) (ECMWF, GFS and ICON forecasts) | Rainfall outlook | CC BY 4.0 |
 | [GloFAS](https://global-flood.emergency.copernicus.eu) via Open-Meteo's flood API | River-flow outlook | CC BY 4.0 |
 | [GDACS](https://www.gdacs.org), [NASA EONET](https://eonet.gsfc.nasa.gov), [USGS](https://earthquake.usgs.gov) | Global hazard pulse | See each provider |
+| [NWS via IEM](https://mesonet.agron.iastate.edu/request/gis/lsrs.phtml), [IFRC GO](https://go.ifrc.org/) | Screened U.S. landslide reports and separate humanitarian context | See each provider |
 | [SACHET](https://sachet.ndma.gov.in) (National Disaster Management Authority, India) | Official alerts on the Himalaya page | See provider |
 
 Files kept in `assets/data/`:

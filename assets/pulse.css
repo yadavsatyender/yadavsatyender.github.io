@@ -91,3 +91,22 @@ html.pz-lock,html.pz-lock body{overflow:hidden}
   .pz-full .pz-reg{flex-wrap:nowrap;overflow-x:auto}
   .pz-full .pz-reg button{flex:none;white-space:nowrap}
 }
+
+/* Keep reporting bias next to the filter even when the full-screen summary is hidden. */
+.pz-slides,.pz-context{font: .87rem/1.45 var(--sans);color:var(--scree)}
+.pz-slides:not([hidden]){display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px}
+.pz-slides button{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--hz-ground);padding:3px 0;cursor:pointer}
+.pz-context{margin:14px 0 0}
+.pz-full .pz-context{display:none}
+.pulse.pz-full{overflow-y:auto}
+.pz-full .pz-body{min-height:300px}
+.pz-full .ss-body{max-height:30vh;overflow:auto}
+@media(max-width:640px){
+  .pz-full .pz-ctrl{display:flex;flex-wrap:wrap;gap:4px 8px}
+  .pz-full .pz-types{display:contents}
+  .pz-full .pz-sig{font-size:.8rem}
+  .pz-full .pz-types button{font-size:.81rem;padding:6px 9px;gap:4px}
+  .pz-full .pz-slides{font-size:.8rem;gap:3px 10px;margin-bottom:8px}
+  .pz-full #pz-coverage{order:1;flex-basis:100%}
+  .pz-full .pz-body{min-height:340px}
+}
