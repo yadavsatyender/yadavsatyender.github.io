@@ -329,7 +329,7 @@ article li{margin:0 0 .35em}
 /* The counts at the top and in "How each entry is checked" are read from the live catalogue, so they never fall out of step with it. The numbers in the HTML are the fallback. */
 (function(){
   function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
-  fetch('assets/data/datasets.json?v=117').then(function(r){return r.json();}).then(function(d){
+  fetch('assets/data/datasets.json?v=117.1').then(function(r){return r.json();}).then(function(d){
     var api=d.filter(function(x){return x.access.indexOf('api')>=0;}), codes=d.map(function(x){return x.code;}).filter(Boolean);
     set('g-n',d.length);
     set('g-cite',d.filter(function(x){return x.cite&&x.cite.length;}).length);
