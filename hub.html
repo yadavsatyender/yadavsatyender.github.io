@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="assets/site.css?v=3">
 <link rel="stylesheet" href="assets/outlook.css?v=3">
 <link rel="stylesheet" href="assets/srcstatus.css?v=1">
-<link rel="stylesheet" href="assets/pulse.css?v=2">
+<link rel="stylesheet" href="assets/pulse.css?v=3">
 <style>
 .hub-hero{padding:clamp(24px,5vw,64px) 0 clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hub-hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0}
@@ -195,7 +195,7 @@
     <section id="live" data-track-section="Live watch" aria-labelledby="live-h" style="border-top:0;padding-top:clamp(8px,2vw,24px)">
       <div class="sec-head">
         <h2 id="live-h">Live watch</h2>
-        <p>Two views that update every time the page opens: current floods, droughts, storms and earthquakes worldwide, as reported by GDACS, NASA EONET and USGS, and the rainfall and river outlook for my study region in the Uttarakhand Himalaya. Landslide reports combine sparse worldwide coverage from NASA with extra coverage in the United States. For official alerts from Ladakh to Arunachal Pradesh and the record of past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
+        <p>Two views that update every time the page opens: current floods, droughts, storms and earthquakes worldwide, as reported by GDACS, NASA EONET and USGS, and the rainfall and river outlook for my study region in the Uttarakhand Himalaya. Landslide reports combine NASA’s global feed with national sources in Nepal, Norway and the U.S. <a href="himalaya.html#landslides">Explore Indian landslide reports</a>. For official alerts from Ladakh to Arunachal Pradesh and the record of past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
       </div>
       <div class="pulse" id="pulse-card" data-track-section="Hazard pulse">
         <div class="pz-top">
@@ -213,6 +213,8 @@
         </div>
         <div class="pz-slides">
           <button type="button" id="pz-isolate" hidden>Only landslide reports</button>
+          <button type="button" id="pz-himalaya">Himalayan landslides</button>
+          <a href="himalaya.html#landslides">India archive</a>
           <span id="pz-coverage" role="status">Checking landslide reports…</span>
           <a href="hazcade-methods.html#landslides" target="_blank" rel="noopener">How we count</a>
         </div>
@@ -226,6 +228,7 @@
             </div>
             <div class="chips pz-reg" id="pz-reg" role="group" aria-label="Show a region">
               <button type="button" data-r="world" aria-pressed="true">World</button>
+              <button type="button" data-r="himalaya" aria-pressed="false">Himalaya</button>
               <button type="button" data-r="sasia" aria-pressed="false">South Asia</button>
               <button type="button" data-r="eap" aria-pressed="false">East Asia and Pacific</button>
               <button type="button" data-r="am" aria-pressed="false">Americas</button>
@@ -240,8 +243,9 @@
             <button type="button" class="pz-more" id="pz-more" hidden>Show all</button>
           </div>
         </div>
+        <p class="pz-context"><a href="himalaya.html#landslides">India · GSI report archive and regional evidence</a> · No nationwide live Indian incident feed is connected. <a href="https://gpm.nasa.gov/data/visualization/precip-apps" target="_blank" rel="noopener">NASA LHASA nowcast</a> shows modelled hazard, separate from reports.</p>
         <p class="pz-context" id="pz-go">Checking IFRC GO landslide emergencies…</p>
-        <p class="pz-src">Sources: GDACS (European Commission Joint Research Centre and UN OCHA), NASA EONET, U.S. NWS via IEM, USGS. Indicative only, not an official warning. In India, official alerts come from <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a>.</p>
+        <p class="pz-src">Sources: GDACS (European Commission Joint Research Centre and UN OCHA), NASA EONET, Nepal BIPAD, Norway NVE, U.S. NWS via IEM, USGS. Indicative only, not an official warning. In India, official alerts come from <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a>.</p>
       </div>
       <div class="watch">
         <div class="wcard">
@@ -343,15 +347,15 @@
 
   <footer class="site">
     <span>© 2026 Satyender Yadav. Catalogue CC BY 4.0. Dataset licences belong to their providers. <a href="hazcade-methods.html">How Hazcade works</a> · <a href="privacy.html">Privacy</a></span>
-    <span>Live data: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, GloFAS (Copernicus EMS), GDACS, NASA EONET, NWS via IEM, IFRC GO, USGS</span>
+    <span>Live data: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, GloFAS (Copernicus EMS), GDACS, NASA EONET, Nepal BIPAD, Norway NVE, NWS via IEM, IFRC GO, USGS</span>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/srcstatus.js?v=1"></script>
 <script src="assets/outlook.js?v=6"></script>
-<script src="assets/landslides.js?v=1" defer></script>
-<script src="assets/pulse.js?v=4" defer></script>
+<script src="assets/landslides.js?v=2" defer></script>
+<script src="assets/pulse.js?v=5" defer></script>
 <script>
 (function(){
 'use strict';

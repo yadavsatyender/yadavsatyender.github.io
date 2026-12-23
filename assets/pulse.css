@@ -110,3 +110,11 @@ html.pz-lock,html.pz-lock body{overflow:hidden}
   .pz-full #pz-coverage{order:1;flex-basis:100%}
   .pz-full .pz-body{min-height:340px}
 }
+.pz-full .pz-slides{gap:4px 12px}
+.pz-full .pz-slides button{min-height:30px}
+@media(max-width:640px){
+  .pz-full .pz-slides{gap:1px 10px}
+  .pz-full .pz-slides a{order:2}
+  .pz-full .ss-sum{column-gap:10px}
+  .pz-full .pz-src{font-size:.76rem}
+}

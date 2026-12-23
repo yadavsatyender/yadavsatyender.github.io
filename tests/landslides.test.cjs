@@ -43,3 +43,54 @@ test('separate GO records by start date, not update time',()=>{
 test('pending, unavailable, partial and empty results differ',()=>{
   assert.deepEqual([label(0,true,true),label(0,false,true),label(3,false,true),label(0,false,false),label(3,false,false)],['…','—','3 (partial)','None listed',3]);
 });
+
+const {nepal,loadNepal,norway}=require('../assets/landslides.js');
+const bp={id:27,hazard:17,verified:true,approved:true,point:{type:'Point',coordinates:[85.3,27.7]},incidentOn:'2026-03-20T00:00:00+05:45'};
+test('Nepal calendar day survives UTC conversion, repeated IDs count once',()=>{
+  const result=nepal({results:[bp,bp,{...bp,id:28}]},start,end);
+  assert.equal(result.records.length,2);
+  assert.equal(result.duplicates,1);
+  assert.equal(result.records[0].localDay,'2026-03-20');
+  assert.equal(result.records[0].date,'2026-03-19T18:15:00.000Z');
+  assert.equal(result.records[0].lat,27.7);
+});
+test('BIPAD requires both flags, recent incident date and plausible point',()=>{
+  for(const update of [{verified:false},{approved:false},{incidentOn:'2026-04-02'},{incidentOn:'2025-12-14'},
+    {point:{type:'Point',coordinates:[27.7,85.3]}},{point:null}]){
+    assert.equal(nepal({results:[{...bp,...update}]},start,end).records.length,0);
+  }
+  assert.throws(()=>nepal({results:[{...bp,hazard:10}]},start,end));
+  assert.throws(()=>nepal(null,start,end));
+});
+test('BIPAD tolerates spurious next URLs and retains incomplete pages explicitly',async()=>{
+  let calls=0;
+  const data=await loadNepal(async url=>{
+    assert.match(url,/^https:\/\/bipadportal.gov.np\/api\/v1\/incident\//);
+    calls++;
+    return calls===1?{results:Array(500).fill(bp),next:'invalid'}:null;
+  },start,end);
+  assert.equal(data.partial,true);assert.equal(data.records.length,1);assert.equal(calls,2);
+  const empty=await loadNepal(async()=>({results:[],next:'invalid'}),start,end);
+  assert.equal(empty.partial,false);assert.equal(empty.records.length,0);
+});
+const attrs={skredID:'{00000000-0000-0000-0000-000000000001}',skredType:111,skredTidspunkt:end-20000,
+             regStatus:'Registrert',noySkredTidspunkt:'Eksakt'};
+const nveExample={geometryType:'esriGeometryPoint',spatialReference:{wkid:4326}};
+const feature=(a={})=>({attributes:{...attrs,...a},geometry:{x:7,y:62}});
+test('NVE excludes snow, ice, unknown types, imprecise times and repeats',()=>{
+  const features=[feature(),feature(),feature({noySkredTidspunkt:'Ikke registrert'}),
+    ...[130,139,150,151,152,999].map(skredType=>feature({skredType}))];
+  const result=norway({...nveExample,features,exceededTransferLimit:true},start,end);
+  assert.equal(result.records.length,1);assert.equal(result.excluded,7);
+  assert.equal(result.duplicates,1);assert.equal(result.partial,true);
+});
+test('NVE rejects service errors and unexpected coordinate systems',()=>{
+  assert.throws(()=>norway({error:{}},start,end));
+  assert.throws(()=>norway({...nveExample,features:[],spatialReference:{wkid:25833}},start,end));
+});
+test('GSI snapshot holds unique bibliographic entries, no incident markers',()=>{
+  const index=require('../assets/data/gsi-index.json');
+  assert.equal(index.reports.length,new Set(index.reports.map(r=>JSON.stringify(r))).size);
+  assert.ok(index.reports.every(r=>r.length===3&&Number.isInteger(r[0])&&r[1]&&r[2]));
+  assert.ok(index.reports.some(([y,s,t])=>y===2026&&s==='Sikkim'&&t.includes('Rimbi')));
+});

@@ -139,6 +139,24 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
   .alert .hd{font-size:.95rem}
 }
 </style>
+<style>
+#landslides{scroll-margin-top:6rem}
+#landslides .hi-line{display:block;font-size:.55em;font-weight:500}
+.ls-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;margin-bottom:32px}
+.ls-evidence>div{border-top:2px solid var(--lake);padding-top:16px}
+#landslides h3{font-family:var(--sans);margin:0}
+#landslides p{max-width:85ch}
+#gsi-stamp,#gsi-count,#gsi-list span,#gsi-filters label{font: .9rem/1.5 var(--sans);color:var(--scree)}
+#gsi-filters:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+#gsi-filters label{display:grid;gap:4px;flex:1 1 150px;min-width:0}
+#gsi-filters label:first-child{flex-grow:2}
+#gsi-filters select,#gsi-filters input,#landslides button{font:1rem var(--sans);min-width:0;max-width:100%;padding:9px;color:var(--ink);background:var(--paper);border:1px solid var(--contour-major);border-radius:5px;min-height:44px}
+#landslides button{cursor:pointer}
+#gsi-list{list-style:none;padding:0;margin:0 0 14px}
+#gsi-list li{border-top:1px solid var(--rule);padding:13px 0;display:grid;grid-template-columns:minmax(150px,25%) 1fr;gap:12px;overflow-wrap:anywhere}
+@media(max-width:640px){#gsi-list li{grid-template-columns:1fr;gap:4px}}
+</style>
+<script src="assets/gsi.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -163,7 +181,7 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
     <div class="hero">
       <div>
         <h1>Indian Himalaya</h1>
-        <p class="lede">Official alerts in force from Ladakh to Arunachal Pradesh, the rainfall and river outlook for Uttarakhand, and the record of past glacial lake outburst floods.</p>
+        <p class="lede">Official alerts in force from Ladakh to Arunachal Pradesh, the rainfall and river outlook for Uttarakhand, <a href="#landslides">Indian landslide reports</a> and the record of past glacial lake outburst floods.</p>
         <p class="by">Part of Hazcade, curated by Satyender Yadav. Indicative only, not a warning. <span lang="hi" class="hi-line">केवल जानकारी के लिए, यह चेतावनी नहीं है।</span></p>
       </div>
       <div class="counts" aria-label="This page at a glance">
@@ -191,6 +209,38 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
           <div id="hw"></div>
         </div>
       </div>
+    </section>
+
+    <section id="landslides" aria-labelledby="ls-h">
+      <div class="sec-head">
+        <h2 id="ls-h">Landslides <span lang="hi" class="hi-line">भूस्खलन</span></h2>
+        <p>Search Indian geological investigations and compare them with <a href="hub.html#pulse-card">recent mapped reports</a>. India has no nationwide live incident feed connected here. Check <a href="#now">official alerts</a> separately.</p>
+      </div>
+      <div class="ls-evidence">
+        <div>
+          <h3>Locality report · Himachal Pradesh</h3>
+          <p><time datetime="2026-12-12">12 December 2026</time> · Two newspapers reported a landslide near Tindi on the Lahaul–Pangi road. The exact failure point is uncertain. This curated example is excluded from map totals and gives no current road status.</p>
+          <a href="https://www.amarujala.com/himachal-pradesh/kullu/sktt-route-blocked-near-tindi-due-to-a-landslide-restored-later-in-the-afternoon-kullu-news-c-89-1-ssml1012-194367-2026-12-12">Amar Ujala (Hindi)</a> · <a href="https://www.hindustantimes.com/cities/chandigarh-news/landslide-blocks-lahaul-pangi-link-keylong-freezes-at-92c-101797102463885-amp.html">Hindustan Times</a>
+        </div>
+        <div>
+          <h3>Field assessment · Sikkim</h3>
+          <p>GSI documented the 14 August 2026 failure at Rimbi and later reactivations. Its October assessment discusses rainfall, weathered material and erosion at the slope toe. One investigation can cover several episodes.</p>
+          <a href="https://bhusanket.gsi.gov.in/Output/LS_Incidence_Report/2026/Preliminary%20assessment%20of%20landslide%20incidence%20at%20Rimbi%20%2CGyalshing%20district%2CSikkim.pdf">Read the GSI assessment (PDF)</a>
+        </div>
+      </div>
+      <h3>Geological Survey of India · Report archive</h3>
+      <p id="gsi-stamp"></p>
+      <p>Titles and classifications from the <a href="https://bhusanket.gsi.gov.in/landslideIncidence.html">GSI incidence catalogue</a>. This snapshot includes related slope hazards. Year refers to the catalogue entry. Report totals cannot measure landslide frequency.</p>
+      <div id="gsi-filters" hidden>
+        <label>Title or place<input id="gsi-query" type="search" placeholder="Try Rimbi or Shimla"></label>
+        <label>State or territory<select id="gsi-state"><option value="">All areas</option></select></label>
+        <label>Report year<select id="gsi-year"><option value="">All years</option></select></label>
+        <button type="button" id="gsi-clear">Clear filters</button>
+      </div>
+      <p id="gsi-count" role="status">Loading report index…</p>
+      <ul id="gsi-list"></ul>
+      <button type="button" id="gsi-more" hidden>Show more reports</button>
+      <p>For past mapped landslides, see the <a href="https://www.nrsc.gov.in/nrscnew/resources_atlas_landslide.php?lang_code=en">NRSC/ISRO Landslide Atlas of India (1998–2022)</a>. For modelled rainfall-triggered hazard, see <a href="https://gpm.nasa.gov/data/visualization/precip-apps">NASA LHASA</a>.</p>
     </section>
 
     <!-- PAST -->

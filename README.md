@@ -38,6 +38,7 @@ The live views fetch these sources in your browser when a page opens:
 | [Open-Meteo](https://open-meteo.com) (ECMWF, GFS and ICON forecasts) | Rainfall outlook | CC BY 4.0 |
 | [GloFAS](https://global-flood.emergency.copernicus.eu) via Open-Meteo's flood API | River-flow outlook | CC BY 4.0 |
 | [GDACS](https://www.gdacs.org), [NASA EONET](https://eonet.gsfc.nasa.gov), [USGS](https://earthquake.usgs.gov) | Global hazard pulse | See each provider |
+| [BIPAD](https://bipadportal.gov.np/api/), [NVE](https://gis3.nve.no/map/rest/services/Mapservices/SkredHendelser/MapServer/1) | Nepal approved and verified reports, Norway registered release points | See each provider |
 | [NWS via IEM](https://mesonet.agron.iastate.edu/request/gis/lsrs.phtml), [IFRC GO](https://go.ifrc.org/) | Screened U.S. landslide reports and separate humanitarian context | See each provider |
 | [SACHET](https://sachet.ndma.gov.in) (National Disaster Management Authority, India) | Official alerts on the Himalaya page | See provider |
 
@@ -65,3 +66,7 @@ The Hazcade catalogue (`assets/data/datasets.json`) is released under CC BY 4.0,
 ## Contact
 
 [yadavsatyender.github.io](https://yadavsatyender.github.io/#contact) · [ORCID 0009-0008-9498-3699](https://orcid.org/0009-0008-9498-3699)
+
+## Landslide coverage
+Run `node --test tests/landslides.test.cjs` to check source filters and missing-data behavior.
+The Indian report search uses a dated bibliographic snapshot. Run `python3 scripts/index-gsi.py` to regenerate it from GSI, review changed entries and check PDF links. Bump the data URL version in `assets/gsi.js` and its script version in `himalaya.html` when publishing changes. Neither the report index nor the curated locality example feeds the 30-day point count.

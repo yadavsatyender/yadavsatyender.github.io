@@ -83,7 +83,79 @@ function label(count,pending,missing){
   if(missing)return count?count+' (partial)':'—';
   return count||'None listed';
 }
-var api={query,nws,nasa,isSlide,emergencies,label};
+const bp='https://bipadportal.gov.np/api/v1/incident/';
+const bpFields='fields=id,incident_on,hazard,point,verified,approved';
+const nve='https://gis3.nve.no/map/rest/services/Mapservices/SkredHendelser/MapServer/1/query?';
+const nveFields='&outFields=skredID,skredType,skredTidspunkt,noyPosisjon,regStatus,noySkredTidspunkt&outSR=4326&f=json';
+const nveCodes={110:'Rock slide',111:'Rock slope failure',112:'Rock slide',113:'Rock slide',
+  140:'Loose material slide',141:'Clay slide',142:'Debris flow',143:'Clay slide',
+  144:'Soil slide',145:'Soil slide',160:'Slope slip'};
+function nepalQuery(start,offset=0){
+  // Fetch an extra calendar day, then compare incident timestamps locally.
+  const day=new Date(start-86400000).toISOString().slice(0,10);
+  return bp+'?hazard=17&incident_on__gt='+day+'&ordering=-incident_on&limit=500&'+bpFields+'&offset='+offset;
+}
+function norwayQuery(start){
+  return nve+'where=skredTidspunkt%20%3E%3D%20DATE%20%27'+new Date(start).toISOString().slice(0,10)+'%27'+nveFields;
+}
+function nepal(j,start,end){
+  if(!j||!Array.isArray(j.results))throw Error('Invalid BIPAD response');
+  const records=[],seen=new Set();
+  let excluded=0,duplicates=0;
+  for(const r of j.results){
+    if(!r||r.hazard!==17||!Number.isSafeInteger(r.id)||typeof r.verified!=='boolean'||typeof r.approved!=='boolean')
+      throw Error('Unexpected BIPAD record');
+    const t=Date.parse(r.incidentOn),xy=r.point?.coordinates;
+    if(!r.verified||!r.approved||!Number.isFinite(t)||t<start||t>end||
+      r.point?.type!=='Point'||!Array.isArray(xy)||!point(...xy)||xy[0]<80||xy[0]>88.3||xy[1]<26.3||xy[1]>30.6){
+      excluded++;continue;
+    }
+    if(seen.has(r.id)){duplicates++;continue;}
+    seen.add(r.id);
+    const day=new Date(t+345*60000).toISOString().slice(0,10);
+    records.push({id:'bp'+r.id,kind:'landslide',title:'Nepal · BIPAD #'+r.id,lat:xy[1],lng:xy[0],
+      date:new Date(t).toISOString(),localDay:day,src:'Nepal BIPAD',sig:false,
+      evidence:'Verified and approved in BIPAD. A reported point may represent a locality. Time of failure is uncertain.',
+      url:bp+r.id+'/?'+bpFields});
+  }
+  return {records,excluded,duplicates,partial:!!j.partial};
+}
+async function loadNepal(get,start,end){
+  // The API may return a next link even on an empty final page. Never follow arbitrary response URLs.
+  const results=[];
+  for(let page=0;page<5;page++){
+    const data=await get(nepalQuery(start,results.length),20000);
+    if(!Array.isArray(data?.results)){
+      if(!results.length)throw Error('BIPAD unavailable');
+      break;
+    }
+    results.push(...data.results);
+    if(!data.next||data.results.length<500)return nepal({results},start,end);
+  }
+  return nepal({results,partial:true},start,end);
+}
+function norway(j,start,end){
+  if(!j||!Array.isArray(j.features)||j.spatialReference?.wkid!==4326||j.geometryType!=='esriGeometryPoint')
+    throw Error('Invalid NVE response');
+  const records=[],seen=new Set();
+  let excluded=0,duplicates=0;
+  for(const f of j.features){
+    const a=f.attributes,g=f.geometry;
+    if(!a||!Number.isInteger(a.skredType))throw Error('Missing NVE type');
+    const t=a.skredTidspunkt;
+    if(!nveCodes[a.skredType]||a.regStatus!=='Registrert'||a.noySkredTidspunkt!=='Eksakt'||
+      !Number.isFinite(t)||t<start||t>end||!point(g?.x,g?.y)||g.x<3||g.x>34||g.y<57||g.y>72||
+      !/^\{[a-f0-9-]{36}\}$/i.test(a.skredID)){excluded++;continue;}
+    if(seen.has(a.skredID)){duplicates++;continue;}
+    seen.add(a.skredID);
+    records.push({id:'nve'+a.skredID,kind:'landslide',title:nveCodes[a.skredType]+' · Norway',
+      lat:g.y,lng:g.x,date:new Date(t).toISOString(),src:'Norway NVE',sig:false,
+      evidence:'Registered release point, NVE type '+a.skredType+'. Positional accuracy may be unknown. Registration does not imply field verification.',
+      url:nve+'where=skredID%3D%27'+encodeURIComponent(a.skredID)+'%27'+nveFields});
+  }
+  return {records,excluded,duplicates,partial:!!j.exceededTransferLimit};
+}
+var api={nepalQuery,nepal,loadNepal,norwayQuery,norway,query,nws,nasa,isSlide,emergencies,label};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else root.HazcadeSlides=api;
 })(globalThis);
