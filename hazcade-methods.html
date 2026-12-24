@@ -157,6 +157,9 @@ article li{margin:0 0 .35em}
             <tr><th scope="row">How to cite</th><td>The reference the provider asks users to cite, checked field by field (authors, year, title, journal or publisher, DOI) against <a href="https://www.crossref.org/">Crossref</a> or <a href="https://datacite.org/">DataCite</a>. The entry shows which was used and when. Where the record itself has an error, such as a misspelt author name, Hazcade gives the corrected form. Where the licence asks for a credit line instead of a reference, the entry quotes it.</td></tr>
             <tr><th scope="row">Licence</th><td>Read from the provider's terms page. Where the provider states no licence, the entry says so rather than guessing.</td></tr>
             <tr><th scope="row">Earth Engine ID</th><td>Checked against Google's <a href="https://developers.google.com/earth-engine/datasets">Earth Engine Data Catalog</a>.</td></tr>
+            <tr><th scope="row">Product type, resolution class, time step, licence class</th><td>Assigned by Hazcade from the entry's own checked text, so that datasets can be filtered. A dataset can have more than one, for example satellite rainfall adjusted with gauges. They add no new facts.</td></tr>
+            <tr><th scope="row">Variables and units</th><td>For Earth Engine datasets, read by script from Google's public catalogue records; for a few others, from the provider's page. The entry links the source and gives the date it was read. The variables shown first are Hazcade's choice; the number of others is given.</td></tr>
+            <tr><th scope="row">Data delay, known limits</th><td>Only what a provider or Earth Engine page states, in Hazcade's words, with the link and the date it was read. Where nobody has checked yet, the entry says &ldquo;Not verified yet&rdquo;; that does not mean the information does not exist.</td></tr>
             <tr><th scope="row">API example</th><td>Run against the live service, with the date recorded. Where a service needs a personal key, the request is checked against the provider's documented rules instead, and the entry says so.</td></tr>
           </tbody>
         </table>
@@ -330,7 +333,7 @@ article li{margin:0 0 .35em}
 /* The counts at the top and in "How each entry is checked" are read from the live catalogue, so they never fall out of step with it. The numbers in the HTML are the fallback. */
 (function(){
   function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
-  fetch('assets/data/datasets.json?v=117.2').then(function(r){return r.json();}).then(function(d){
+  fetch('assets/data/datasets.json?v=117.3').then(function(r){return r.json();}).then(function(d){
     var api=d.filter(function(x){return x.access.indexOf('api')>=0;}), codes=d.map(function(x){return x.code;}).filter(Boolean);
     set('g-n',d.length);
     set('g-cite',d.filter(function(x){return x.cite&&x.cite.length;}).length);
