@@ -16,6 +16,7 @@
 .key .k-flow{height:0;border-top:2px solid var(--silt);vertical-align:3px}
 .key .k-ens{background:var(--silt);opacity:.22}
 .key .k-fl{height:0;border-top:1px dashed var(--silt);vertical-align:3px}
+.sites .nw{white-space:nowrap}
 .sites .rt{display:block;font-weight:600}
 .sites td.flow{min-width:12em}
 .sites td.flow .lvl,.sites td.rain .lvl{white-space:normal}
@@ -38,7 +39,8 @@
 .omap figcaption{font-size:.8rem;color:var(--scree);display:flex;flex-direction:column;gap:8px}
 .omap-key{display:flex;flex-direction:column;gap:4px;color:var(--ink)}
 .omap-key i{display:inline-block;width:14px;height:10px;margin-right:8px;vertical-align:-1px;border-radius:2px}
-.credit summary{cursor:pointer}
+.credit summary{cursor:pointer;width:max-content;max-width:100%;padding:4px 0}
+.credit p{max-width:80ch}
 .credit p{margin:4px 0 0}
 /* Layout follows the width the outlook has (#hw), not the screen: it sits in a narrower column on himalaya.html */
 #hw{container-type:inline-size}

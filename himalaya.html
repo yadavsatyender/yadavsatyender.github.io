@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yadavsatyender.github.io/himalaya.html">
 <meta property="og:site_name" content="Hazcade">
-<meta property="og:image" content="https://yadavsatyender.github.io/og-image.png">
+<meta property="og:image" content="https://yadavsatyender.github.io/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hazcade logo: two flood hydrographs, with the tagline and catalogue counts">
@@ -26,18 +26,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap" rel="stylesheet">
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||h>=19||h<7?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="assets/site.css?v=3">
-<link rel="stylesheet" href="assets/outlook.css?v=3">
+<link rel="stylesheet" href="assets/outlook.css?v=4">
 <link rel="stylesheet" href="assets/srcstatus.css?v=1">
 <style>
+/* Stand-ins with the same letter widths as the web fonts, so the page does not jump when the web fonts arrive */
+@font-face{font-family:"Archivo fallback";src:local("Arial");size-adjust:98.2%;ascent-override:90%;descent-override:21.5%;line-gap-override:0%}
+@font-face{font-family:"Source Serif fallback";src:local("Georgia");size-adjust:100%;ascent-override:104%;descent-override:34%;line-gap-override:0%}
+:root{--sans:"Archivo","Archivo fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4","Source Serif fallback",Georgia,serif}
 .crumb{font-family:var(--sans);font-size:.9rem;color:var(--scree);margin:clamp(20px,4vw,40px) 0 0}
 .crumb a{color:var(--scree)}
 .hero{padding:clamp(12px,2vw,20px) 0 clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
-.hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:46ch}
+.hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:22.95em}
 .hero .by{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:16px 0 0}
-.counts{display:flex;gap:clamp(20px,3vw,40px);font-family:var(--sans);flex-wrap:wrap}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:clamp(18px,2.4vw,36px);font-family:var(--sans)}
 .counts b{display:block;font-size:2.4rem;font-weight:720;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
-.counts span{font-size:.9rem;color:var(--scree)}
+.counts span{display:block;font-size:.9rem;line-height:1.35;color:var(--scree);margin-top:6px}
 [lang=hi]{font-family:var(--sans)}
 h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree);margin-top:2px}
 
@@ -151,6 +155,7 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
 #gsi-filters label{display:grid;gap:4px;flex:1 1 150px;min-width:0}
 #gsi-filters label:first-child{flex-grow:2}
 #gsi-filters select,#gsi-filters input,#landslides button{font:1rem var(--sans);min-width:0;max-width:100%;padding:9px;color:var(--ink);background:var(--paper);border:1px solid var(--contour-major);border-radius:5px;min-height:44px}
+#gsi-filters input::placeholder{color:var(--scree);opacity:1}
 #landslides button{cursor:pointer}
 #gsi-list{list-style:none;padding:0;margin:0 0 14px}
 #gsi-list li{border-top:1px solid var(--rule);padding:13px 0;display:grid;grid-template-columns:minmax(150px,25%) 1fr;gap:12px;overflow-wrap:anywhere}
@@ -184,7 +189,7 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
         <p class="lede">Official alerts in force from Ladakh to Arunachal Pradesh, the rainfall and river outlook for Uttarakhand, <a href="#landslides">Indian landslide reports</a> and the record of past glacial lake outburst floods.</p>
         <p class="by">Part of Hazcade, curated by Satyender Yadav. Indicative only, not a warning. <span lang="hi" class="hi-line">केवल जानकारी के लिए, यह चेतावनी नहीं है।</span></p>
       </div>
-      <div class="counts" aria-label="This page at a glance">
+      <div class="counts" role="group" aria-label="This page at a glance">
         <div><b id="n-alerts">–</b><span>official alerts in force</span></div>
         <div><b>8</b><span>river sites watched</span></div>
         <div><b id="n-glofs">–</b><span>past lake outburst floods mapped</span></div>
@@ -338,7 +343,7 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
 </div>
 
 <script src="assets/srcstatus.js?v=1"></script>
-<script src="assets/outlook.js?v=6"></script>
+<script src="assets/outlook.js?v=7"></script>
 <script>
 (function(){
 'use strict';

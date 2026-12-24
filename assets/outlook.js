@@ -169,7 +169,7 @@ function status(R,c,hindi){
   var html='<span class="'+cls+'">'+out+'</span>';
   if(hindi)html+='<span class="'+cls+'" lang="hi">'+hin+'</span>';
   if(count)html+='<span class="lvl">'+count+'</span>';
-  if(pk>from&&peak>q[from]*1.1)html+='<span class="lvl">Rising to '+Math.round(peak)+' m³/s by '+day(t[pk],true)+'</span>';
+  if(pk>from&&peak>q[from]*1.1)html+='<span class="lvl">Rising to '+Math.round(peak)+' m³/s <span class="nw">by '+day(t[pk],true)+'</span></span>';
   if(R.e&&R.e[pk]){var sp=(R.e[pk][3]-R.e[pk][2])/Math.max(peak,1);if(sp>0.5)html+='<span class="lvl">Forecasts differ widely</span>';}
   return html;
 }
@@ -198,7 +198,7 @@ function rainCell(R){
     var count=R.models.filter(function(m){return m.pts.some(function(p){return p[bd]!=null&&p[bd]>=best[0];});}).length;
     var n=R.models[0].pts.length;
     var label=n>=4?spread(bf)+' '+best[1].charAt(0).toLowerCase()+best[1].slice(1):best[1];
-    s+='<span class="lvl'+(best[2]>=1?' hi':'')+'">'+label+' '+day(R.t[bd])+(count<R.models.length?' ('+count+' of '+R.models.length+' models)':'')+'</span>';
+    s+='<span class="lvl'+(best[2]>=1?' hi':'')+'">'+label+' '+day(R.t[bd])+(count<R.models.length?' <span class="nw">('+count+' of '+R.models.length+' models)</span>':'')+'</span>';
   }
   return s;
 }
@@ -377,15 +377,15 @@ function render(el,opt){
       +(anyEns?'<span><i class="k-ens"></i>Forecast range: the middle half of '+anyEns+' forecasts</span>':'')
       +(cl&&cl.sites[0].flood?'<span><i class="k-fl"></i>2-year flood level, drawn when flow comes near it</span>':'')
       +'</p>'
-      +'<p class="sans note"><strong>Not a flash-flood warning.</strong> This model of large rivers misses floods from cloudbursts, debris flows and lake outbursts: during the 2013 Kedarnath disaster its flow at Rudraprayag stayed below its 2-year level. <a href="hazcade-methods.html#past-floods">How the outlook did in past disasters</a>.</p>'
-      +'<p class="muted sans note">'
+      +'<p class="sans note"><strong>Not a flash-flood warning.</strong> This model of large rivers misses floods from cloudbursts, debris flows and lake outbursts: during the 2013 Kedarnath disaster its flow at Rudraprayag stayed below its 2-year level. <a href="hazcade-methods.html#past-floods">How the outlook did in past disasters</a>. For warnings, follow IMD and the Uttarakhand State Disaster Management Authority.</p>'
+      +'<details class="muted sans note credit"><summary data-track="How the outlook is made">How this outlook is made</summary><p>'
       +(basin?'Rain is averaged over the whole upstream basin of each place (HydroBASINS, Lehner and Grill 2013), sampled every 0.25°, because a river responds to rain over its whole basin. ':'')
       +'<span class="hide-s hide-m">Rain bars share one scale across places: dark is the middle of three weather models (ECMWF, GFS, ICON), pale the highest. </span>'
       +'Rain terms follow the India Meteorological Department\'s 24-hour categories, and its terms for how widespread rain is (isolated, scattered, fairly widespread, widespread), applied here to the share of forecast points in the basin rather than of rain gauges; IMD counts days to 08:30 IST, these are calendar days. '
       +'Model rain is an average over each grid cell (about 10 to 25 km), so it can understate local downpours. '
       +'River flow is modelled by GloFAS for the nearest main-river grid cell (about 5 km), not measured at a gauge. Flood levels are the flows the same model reaches on average once in 2, 5 and 20 years, '
       +'estimated from its 1997 to 2025 record; they are not official danger levels. '
-      +'GloFAS issues one forecast a day; when each forecast was issued and fetched is under Data status. For warnings, follow IMD and the Uttarakhand State Disaster Management Authority.</p>'
+      +'GloFAS issues one forecast a day; when each forecast was issued and fetched is under Data status. <a href="hazcade-methods.html#outlook">Full method and limits</a>.</p></details>'
       +(bas&&bas.notice?'<details class="muted sans note credit"><summary>Basin data licence</summary><p>'+esc(bas.notice)+'</p></details>':'');
   }).catch(function(){
     if(window.siteTrack)siteTrack('action','Live feed','Forecast unavailable');

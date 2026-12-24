@@ -950,7 +950,7 @@ fetch('posts/index.json').then(function(r){return r.json();}).then(function(list
 }).catch(function(){});
 
 /* ---------- Hub stats ---------- */
-fetch('assets/data/datasets.json?v=117.1').then(function(r){return r.json();}).then(function(d){
+fetch('assets/data/datasets.json?v=117.2').then(function(r){return r.json();}).then(function(d){
   document.getElementById('hs-n').textContent=d.length;
   document.getElementById('hs-g').textContent=d.filter(function(x){return x.gee;}).length;
 }).catch(function(){});

@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yadavsatyender.github.io/hazcade-methods.html">
 <meta property="og:site_name" content="Hazcade">
-<meta property="og:image" content="https://yadavsatyender.github.io/og-image.png">
+<meta property="og:image" content="https://yadavsatyender.github.io/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hazcade: open data for hydroclimatic extremes and multi-hazard risk">
@@ -79,8 +79,8 @@ article li{margin:0 0 .35em}
 
       <ul class="glance" aria-label="The catalogue at a glance">
         <li><b id="g-n">117</b>datasets</li>
-        <li><b id="g-cite">89</b>with references checked against Crossref or DataCite</li>
-        <li><b id="g-lic">115</b>with licence or terms recorded</li>
+        <li><b id="g-cite">90</b>with references checked against Crossref or DataCite</li>
+        <li><b id="g-lic">116</b>with licence or terms recorded</li>
         <li><b id="g-gee">35</b>with an Earth Engine ID</li>
         <li><b id="g-api">12</b>with API guidance</li>
       </ul>
@@ -282,9 +282,10 @@ article li{margin:0 0 .35em}
           <li><strong>Change.</strong> Providers move pages, release new versions and change terms. Always check the provider's page before relying on a licence or version.</li>
           <li><strong>Fitness for purpose.</strong> Resolution, period and method differ widely between datasets. The documentation each provider publishes, linked from every entry, is the place to judge whether a dataset suits your question.</li>
         </ul>
-        <h3>Open issues, 20 December 2026</h3>
+        <h3>Open issues, 24 December 2026</h3>
         <ul>
-          <li>The licences of DesInventar Sendai and the Bhukosh landslide inventory are not yet confirmed, because their sites could not be reached; their entries say "See the provider's terms". Their sites and the Dartmouth Flood Observatory's did not respond when checked on 20 December 2026, and their entries say so.</li>
+          <li>The licence of the Bhukosh landslide inventory is not yet confirmed, because its site could not be reached; its entry says "See the provider's terms".</li>
+          <li>The sites that hold Bhukosh, FABDEM and the JRC's own GHS-POP downloads were not available when checked on 24 December 2026, and their entries say so.</li>
         </ul>
       </section>
 
@@ -314,7 +315,7 @@ article li{margin:0 0 .35em}
           <li>Zippenfenig, P. (2024). <em>Open-Meteo.com Weather API</em> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.7970649">https://doi.org/10.5281/zenodo.7970649</a></li>
         </ol>
         <p>Every dataset's own references are on its entry in the <a href="hub.html#catalogue">catalogue</a>.</p>
-        <p class="muted">Last updated 20 December 2026. Spotted something wrong on this page? <a href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml&amp;dataset=How%20Hazcade%20works%20page">Report a correction</a>.</p>
+        <p class="muted">Last updated 24 December 2026. Spotted something wrong on this page? <a href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml&amp;dataset=How%20Hazcade%20works%20page">Report a correction</a>.</p>
       </section>
     </article>
   </main>
@@ -329,7 +330,7 @@ article li{margin:0 0 .35em}
 /* The counts at the top and in "How each entry is checked" are read from the live catalogue, so they never fall out of step with it. The numbers in the HTML are the fallback. */
 (function(){
   function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
-  fetch('assets/data/datasets.json?v=117.1').then(function(r){return r.json();}).then(function(d){
+  fetch('assets/data/datasets.json?v=117.2').then(function(r){return r.json();}).then(function(d){
     var api=d.filter(function(x){return x.access.indexOf('api')>=0;}), codes=d.map(function(x){return x.code;}).filter(Boolean);
     set('g-n',d.length);
     set('g-cite',d.filter(function(x){return x.cite&&x.cite.length;}).length);
