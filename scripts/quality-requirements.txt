@@ -1,0 +1,2 @@
+pystac[validation]==1.14.1
+playwright==1.62.0

@@ -27,7 +27,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||h>=19||h<7?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="assets/site.css?v=3">
 <link rel="stylesheet" href="assets/outlook.css?v=4">
-<link rel="stylesheet" href="assets/srcstatus.css?v=1">
+<link rel="stylesheet" href="assets/srcstatus.css?v=2">
 <style>
 /* Stand-ins with the same letter widths as the web fonts, so the page does not jump when the web fonts arrive */
 @font-face{font-family:"Archivo fallback";src:local("Arial");size-adjust:98.2%;ascent-override:90%;descent-override:21.5%;line-gap-override:0%}
@@ -200,7 +200,7 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
     <section id="now" data-track-section="Himalaya now" aria-labelledby="now-h" style="border-top:0;padding-top:clamp(8px,2vw,24px)">
       <div class="sec-head">
         <h2 id="now-h">Now</h2>
-        <p>What official agencies are warning about across the six Himalayan states and union territories, and how rain and river flow compare with normal in Uttarakhand. Both update every time the page opens.</p>
+        <p>What official agencies are warning about across the six Himalayan states and union territories, and how rain and river flow compare with normal in Uttarakhand. Both refresh automatically while this page is visible.</p>
       </div>
       <div class="watch">
         <div class="wcard">
@@ -342,8 +342,9 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
   </footer>
 </div>
 
-<script src="assets/srcstatus.js?v=1"></script>
-<script src="assets/outlook.js?v=7"></script>
+<script src="assets/quality.js?v=1"></script>
+<script src="assets/srcstatus.js?v=2"></script>
+<script src="assets/outlook.js?v=8"></script>
 <script>
 (function(){
 'use strict';
@@ -360,12 +361,17 @@ RiverOutlook(document.getElementById('hw'),{hindi:true});
   var IST={timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false};
   function when(t){return new Date(t).toLocaleString('en-GB',IST).replace(',','');}
   var LINK='<a href="https://sachet.ndma.gov.in/">sachet.ndma.gov.in</a>';
-  fetch('https://himalaya-alerts.yadavsatyender.workers.dev/himalaya').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-    var now=Date.now(), list=d.alerts.filter(function(a){return Date.parse(a.expires)>now;});
-    n.textContent=list.length;
+  const Q=HazQuality,store=Q.snapshot(),panel=document.createElement('div');
+  el.after(panel);
+  const source=SourceStatus(panel,{id:'sachet'}),name='SACHET via Hazcade relay';
+  source.set('sachet',{name,state:'loading'});
+  let active=null;
+  function show(d){
+    const list=Q.alerts(d,STATES);
+    n.textContent=d.failed.length&&!list.length?'–':list.length+(d.failed.length?' (partial)':'');
     var by={}; list.forEach(function(a){(by[a.state]=by[a.state]||[]).push(a);});
     var quiet=STATES.filter(function(s){return !by[s]&&d.failed.indexOf(s)<0;});
-    var h=list.length?'<ul class="alerts">':'<p class="calm">No alerts are in force in the six states and union territories right now.</p>';
+    var h=list.length?'<ul class="alerts">':'<p class="calm">No active alerts listed in the available response. Verify with '+LINK+'.</p>';
     STATES.forEach(function(s){
       if(!by[s])return;
       h+='<li class="st">'+esc(s)+'</li>';
@@ -378,16 +384,44 @@ RiverOutlook(document.getElementById('hw'),{hindi:true});
       });
     });
     if(list.length)h+='</ul>';
-    if(list.length&&quiet.length)h+='<p class="calm">No alerts in force: '+esc(quiet.join(', '))+'.</p>';
+    if(list.length&&quiet.length)h+='<p class="calm">No active alerts listed for '+esc(quiet.join(', '))+'.</p>';
     if(d.failed.length)h+='<p class="calm">Could not be read just now: '+esc(d.failed.join(', '))+'. See '+LINK+'.</p>';
     h+='<p class="note">From SACHET, the alert system of the National Disaster Management Authority, read at '+when(d.fetched)+' IST. In an emergency, follow your district administration and dial 112.</p>';
     el.innerHTML=h;
-    if(window.siteTrack)siteTrack('action','Live feed','Himalaya alerts loaded');
-  }).catch(function(){
+  }
+  function hide(reason,state){
+    active=null;
     n.textContent='–';
-    el.innerHTML='<p class="state-msg">Official alerts could not be loaded just now. See them at '+LINK+', the alert system of the National Disaster Management Authority.</p>';
-    if(window.siteTrack)siteTrack('action','Live feed','Himalaya alerts unavailable');
-  });
+    if(state)source.set('sachet',{name,state,note:reason});
+    el.innerHTML='<p class="state-msg">Current official alerts could not be verified. Check '+LINK+'.</p>';
+  }
+  function expire(){
+    if(!active)return;
+    if(source.judge('sachet')==='stale')hide();
+    else if(active.alerts.some(a=>Date.parse(a.expires)<=Date.now())){
+      active={...active,alerts:Q.alerts(active,STATES)};
+      const prev=source.get('sachet');
+      source.set('sachet',{...prev,received:prev.last_successful_fetch,empty:!active.alerts.length});
+      show(active);
+    }
+  }
+  setInterval(expire,60000);
+  document.addEventListener('visibilitychange',expire);
+  Q.poll(async()=>{
+    let d;
+    try{d=await Q.read('https://himalaya-alerts.yadavsatyender.workers.dev/himalaya');}
+    catch(e){hide('Relay unavailable.',e instanceof SyntaxError?'invalid':'failed');return;}
+    try{
+      const list=Q.alerts(d,STATES), t=Date.parse(d.fetched);
+      if(new Set(d.failed).size===STATES.length){hide('No region returned data.','failed');return;}
+      const row={name,state:'ok',partial:!!d.failed.length,empty:!list.length,
+        ageFrom:d.fetched,maxAge:30*60000,times:[['Relay fetched',d.fetched,'retrieved']]};
+      if(Date.now()-t>row.maxAge){source.set('sachet',row);hide();return;}
+      if(!store.put('sachet',d,t))throw Error('Older response');
+      active={...d,alerts:list};
+      source.set('sachet',row);show(active);
+    }catch(e){hide('Invalid or older relay response.','invalid');}
+  },10*60000);
 })();
 
 /* ---------- Past: GLOF map and disaster list ---------- */

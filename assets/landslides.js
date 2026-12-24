@@ -124,13 +124,21 @@ async function loadNepal(get,start,end){
   // The API may return a next link even on an empty final page. Never follow arbitrary response URLs.
   const results=[];
   for(let page=0;page<5;page++){
-    const data=await get(nepalQuery(start,results.length),20000);
+    let data;
+    try{data=await get(nepalQuery(start,results.length),20000);}
+    catch(error){if(!results.length)throw error;break;}
     if(!Array.isArray(data?.results)){
-      if(!results.length)throw Error('BIPAD unavailable');
+      if(!results.length)throw Error('Invalid BIPAD response');
       break;
     }
+    // BIPAD may advertise a sentinel count greater than MAX_SAFE_INTEGER.
+    // Confirm an empty final page instead of treating this as a real total.
+    const known=Number.isSafeInteger(data.count)&&data.count>=0;
+    if(results.length&&data.results.length&&data.results.every(r=>results.some(x=>x.id===r.id)))break;
     results.push(...data.results);
-    if(!data.next||data.results.length<500)return nepal({results},start,end);
+    if(!data.next||!data.results.length||(known&&results.length>=data.count)){
+      return nepal({results,partial:known&&data.count>results.length},start,end);
+    }
   }
   return nepal({results,partial:true},start,end);
 }

@@ -40,3 +40,6 @@
 @media (forced-colors:active){.ss-i{color:CanvasText}}
 #pz-status.ss{margin:-4px 0 16px}
 .wcard + .ss,#hw + .ss{margin-top:16px}
+
+.ss-partial .ss-i,.ss-invalid .ss-i{color:var(--silt)}
+.ss-c{white-space:normal;overflow-wrap:anywhere}

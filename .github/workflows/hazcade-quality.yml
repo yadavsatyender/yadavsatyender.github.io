@@ -1,0 +1,75 @@
+name: Hazcade quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+    - cron: '43 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Checks to run
+        required: true
+        type: choice
+        default: regression
+        options: [regression, feeds, external]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hazcade-${{ github.ref }}-${{ github.event.schedule || inputs.mode || 'regression' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MODE: ${{ github.event.schedule == '43 3 * * 1' && 'external' || github.event.schedule == '17 */6 * * *' && 'feeds' || inputs.mode || 'regression' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: python -m pip install -r scripts/quality-requirements.txt
+      - name: Validate catalogue and optional STAC objects
+        run: python scripts/quality.py
+      - name: Offline provider regressions
+        if: env.MODE == 'regression'
+        run: |
+          node --test tests/*.cjs
+          python -m unittest discover -s tests -p 'test_*.py'
+      - name: Install test browser
+        if: env.MODE != 'external'
+        run: python -m playwright install --with-deps chromium --only-shell
+      - name: Browser fixtures
+        if: env.MODE == 'regression'
+        run: python tests/browser_quality.py
+      - name: Probe live adapters
+        if: env.MODE == 'feeds'
+        run: python scripts/live_health.py
+      - name: Check destinations and DOI metadata
+        if: env.MODE == 'external'
+        run: python scripts/quality.py --external
+      - name: Summarise available reports
+        if: always()
+        run: |
+          for file in reports/*.md; do
+            if test -f "$file"; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+      - name: Retain evidence for review
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hazcade-${{ env.MODE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,3 +1,8 @@
 
 # Brand kit sources: copy files out of it, never commit the kit itself
 Hazcade_brand_kit/
+
+# Local Hazcade health reports and test environments
+/reports/
+__pycache__/
+.venv/

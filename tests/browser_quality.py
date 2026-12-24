@@ -1,0 +1,121 @@
+"""Deterministic browser integration tests. All provider requests intercepted."""
+import datetime as dt
+import json
+from pathlib import Path
+import sys
+from urllib.parse import urlsplit,parse_qs
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from live_health import sync_playwright,serve
+
+T=dt.datetime(2026,8,20,12,tzinfo=dt.timezone.utc)
+def iso(offset=0):
+    return (T+dt.timedelta(minutes=offset)).isoformat()
+
+def forecast(u):
+    query=parse_qs(urlsplit(u).query)
+    rain='precipitation_sum' in u
+    past=int(query.get('past_days',['0'])[0])
+    dates=[(T+dt.timedelta(days=i)).date().isoformat() for i in range(-past,int(query['forecast_days'][0]))]
+    fields=['precipitation_sum_'+k for k in query['models'][0].split(',')] if rain else ['river_discharge']
+    if 'ensemble' in query:
+        fields+=['river_discharge_member%02d'%i for i in range(1,51)]
+    rows=[]
+    for i,(lat,lon) in enumerate(zip(query['latitude'][0].split(','),query['longitude'][0].split(','))):
+        daily={'time':dates}
+        units={}
+        for k in fields:
+            values=[0 if rain else 80+j-past for j in range(len(dates))]
+            if rain and not i:
+                values[1]=None
+            if past:
+                values[2]=None
+                if i==1:
+                    values[past]=None
+            daily[k]=values
+            units[k]='mm' if rain else 'm³/s'
+        rows.append(dict(latitude=float(lat),longitude=float(lon),daily=daily,daily_units=units,
+                         utc_offset_seconds=19800 if rain else 0))
+    return rows
+
+def test(browser,width,origin):
+    page=browser.new_page(viewport=dict(width=width,height=880),timezone_id='America/New_York')
+    page.set_default_timeout(9000)
+    errors=[]
+    page.on('pageerror',lambda err:errors.append(str(err)))
+    mode=['down']
+    def respond(route):
+        u=route.request.url
+        if u.startswith(origin):
+            return route.abort() if 'analytics.js' in u else route.continue_()
+        if route.request.resource_type!='fetch' or mode[0]=='down':
+            return route.abort()
+        obj={}
+        if 'earthquake.usgs.gov' in u:
+            if mode[0]=='invalid':
+                obj={'error':'malformed'}
+            else:
+                generated=T+dt.timedelta(minutes=(-50 if mode[0]=='stale' else 12))
+                obj=dict(type='FeatureCollection',features=[],metadata=dict(count=0,status=200,generated=int(generated.timestamp()*1000)))
+        elif 'gdacs.org' in u:
+            obj=dict(features=[])
+        elif 'eonet' in u:
+            obj=dict(events=[])
+        elif 'bipad' in u or 'ifrc' in u:
+            obj=dict(results=[])
+        elif 'nve.no' in u:
+            obj=dict(features=[],geometryType='esriGeometryPoint',spatialReference={'wkid':4326})
+        elif 'mesonet' in u:
+            return route.fulfill(body='VALID,LAT,LON,WFO,TYPETEXT,CITY,STATE,SOURCE,REMARK\n',headers={'Access-Control-Allow-Origin':'*'})
+        elif 'workers.dev/himalaya' in u:
+            obj=dict(fetched=iso(),alerts=[],failed=['Ladakh'])
+        elif 'workers.dev' in u:
+            return route.abort()
+        elif 'meta.json' in u:
+            obj=dict(last_run_initialisation_time=int(T.timestamp()-3600),last_run_availability_time=int(T.timestamp()-1500),update_interval_seconds=21600)
+        elif 'open-meteo' in u:
+            obj=forecast(u)
+        return route.fulfill(json=obj,headers={'Access-Control-Allow-Origin':'*'})
+    page.route('**/*',respond)
+    page.clock.install(time=T)
+    page.goto(origin+'/hub.html',wait_until='domcontentloaded')
+    page.wait_for_selector('#pulse-msg .state-msg')
+    assert 'None of the map feeds' in page.inner_text('#pulse-msg')
+    assert 'zero' not in page.inner_text('#pz-sum').lower()
+    mode[0]='invalid'
+    def jump(n):
+        page.clock.fast_forward(n*60000)
+    def state(k,v):
+        page.wait_for_selector(f'.ss tr[data-source="{k}"][data-state="{v}"]',state='attached')
+    jump(6);state('u','invalid')
+    assert 'recorded no earthquakes' not in page.inner_text('#pz-sum')
+    mode[0]='ok';jump(6);state('u','empty')
+    assert page.inner_text('#pulse-msg')==''
+    assert page.locator('#pz-types').is_visible()
+    jump(62);state('rain','partial')
+    page.wait_for_selector('#hw .sites')
+    assert 'Total withheld' in page.inner_text('#hw')
+    assert '0 mm' in page.inner_text('#hw')
+    assert '80 m³/s' in page.locator('#hw td.flow').first.inner_text()
+    assert 'Today unavailable' in page.locator('#hw td.flow').nth(1).inner_text()
+    state('u','stale')
+    assert 'recorded no earthquakes' not in page.inner_text('#pz-sum')
+    assert page.locator('#hw svg [d*="NaN"]').count()==0
+    assert page.locator('.ds').count()>0
+    assert page.locator('.ds').first.get_by_text('Access and citation checks').count()==1
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    page.goto(origin+'/himalaya.html',wait_until='domcontentloaded')
+    state('sachet','stale')
+    assert page.inner_text('#n-alerts')=='–'
+    assert not errors,errors
+    page.close()
+    print('PASS',width,'outage, malformed, empty recovery, stale, partial rain, date gaps, catalogue, alert expiry')
+
+if __name__=='__main__':
+    server,origin=serve()
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=sys.argv[1] if len(sys.argv)>1 else None)
+        for width in (1280,390):
+            test(browser,width,origin)
+        browser.close()
+    server.shutdown()

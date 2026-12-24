@@ -27,7 +27,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||h>=19||h<7?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="assets/site.css?v=3">
 <link rel="stylesheet" href="assets/outlook.css?v=4">
-<link rel="stylesheet" href="assets/srcstatus.css?v=1">
+<link rel="stylesheet" href="assets/srcstatus.css?v=2">
 <link rel="stylesheet" href="assets/explore.css?v=1">
 <link rel="stylesheet" href="assets/pulse.css?v=3">
 <style>
@@ -212,7 +212,7 @@
     <section id="live" data-track-section="Live watch" aria-labelledby="live-h" style="border-top:0;padding-top:clamp(8px,2vw,24px)">
       <div class="sec-head">
         <h2 id="live-h">Live watch</h2>
-        <p>Recent hazards reported worldwide, and the rain and river outlook for Uttarakhand, my study region. Both update each time the page opens. For official alerts, Indian landslide reports and past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
+        <p>Recent hazards reported worldwide, and the rain and river outlook for Uttarakhand, my study region. Both refresh automatically while this page is visible. For official alerts, Indian landslide reports and past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
       </div>
       <div class="pulse" id="pulse-card" data-track-section="Hazard pulse">
         <div class="pz-top">
@@ -390,11 +390,12 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/srcstatus.js?v=1"></script>
-<script src="assets/outlook.js?v=7"></script>
+<script src="assets/quality.js?v=1"></script>
+<script src="assets/srcstatus.js?v=2"></script>
+<script src="assets/outlook.js?v=8"></script>
 <script src="assets/explore.js?v=1"></script>
-<script src="assets/landslides.js?v=2" defer></script>
-<script src="assets/pulse.js?v=5" defer></script>
+<script src="assets/landslides.js?v=3" defer></script>
+<script src="assets/pulse.js?v=6" defer></script>
 <script>
 (function(){
 'use strict';
@@ -465,11 +466,28 @@ function cmpBox(x){
   if(!META)return '';
   return '<label class="x-pick"><input type="checkbox" data-pick="'+esc(x.id)+'"'+(cmp.indexOf(x.id)>=0?' checked':'')+'> Compare<span class="vh"> '+esc(x.d.name)+'</span></label>';
 }
+// The health artifact is published separately after review. One record never validates another.
+var qualityIndex={};
+function qualityBlock(x){
+  const d=x.d, record=qualityIndex[x.id];
+  const verified=record&&record.name===d.name&&record.url===d.url;
+  const describe=(s,t)=>esc(String(s).replace(/_/g,' '))+' · '+esc(t);
+  let h='<details class="cite"><summary>Access and citation checks</summary><p>Automated link check · '+
+    (verified?describe(record.status,record.checked_at):'No published result')+'</p>';
+  for(const c of d.cite||[]){
+    const r=verified&&Array.isArray(record.references)&&record.references.find(v=>v.doi===c.doi&&v.role===c.type);
+    h+='<p>'+esc(c.type==='dataset'?'Dataset':'Publication')+' DOI '+esc(c.doi)+' · '+
+       (r?'destination '+describe(r.destination,r.checked_at)+' · registry '+esc(r.registry):'No published automated result')+'</p>';
+  }
+  if(!d.cite?.length)h+='<p>No DOI references listed.</p>';
+  return h+'<p>Recorded citation review · '+esc(d.citecheck||'No record')+
+    '</p><p>Scientific metadata review · No separate review date recorded. Link availability does not establish scientific accuracy.</p></details>';
+}
 function card(x){
   var d=x.d,i=x.i;
   return '<article class="ds" id="'+esc(x.id)+'"><div><p class="nm"><a href="'+esc(d.url)+'">'+esc(d.name)+'</a></p><p class="pv">'+esc(d.provider)+'</p><p class="de">'+esc(d.desc)+'</p>'
     +'<div class="tags">'+(x.m.type||[]).map(function(k){return '<span class="tag kind">'+esc(L.type[k])+'</span>';}).join('')+d.hazards.map(function(h){return '<span class="tag '+h+'">'+HZ[h]+'</span>';}).join('')+d.access.map(function(a){return '<span class="tag">'+AC[a]+'</span>';}).join('')+'</div>'+(d.usageNote?'<p class="un"><b>Note:</b> '+esc(d.usageNote)+'</p>':'')
-    +(META?'<details class="cite"><summary data-track="Scientific details" data-track-detail="'+esc(d.name)+'">Scientific details</summary>'+X.detailHtml(x,L)+'</details>':'')+citeBlock(d,i)+codeBlock(d,i)+'</div>'
+    +(META?'<details class="cite"><summary data-track="Scientific details" data-track-detail="'+esc(d.name)+'">Scientific details</summary>'+X.detailHtml(x,L)+'</details>':'')+qualityBlock(x)+citeBlock(d,i)+codeBlock(d,i)+'</div>'
     +'<dl class="meta"><dt>Coverage</dt><dd>'+esc(d.coverage)+'</dd><dt>Resolution</dt><dd>'+esc(d.resolution)+'</dd><dt>Period</dt><dd>'+esc(d.period)+'</dd>'+(d.version?'<dt>Version</dt><dd>'+esc(d.version)+' · '+esc(d.published)+'</dd>':'')+(d.format?'<dt>Format</dt><dd>'+esc(d.format)+'</dd>':'')+'<dt>Licence</dt><dd>'+(d.licenceUrl?'<a href="'+esc(d.licenceUrl)+'">'+esc(d.licence)+'</a>':d.licence?esc(d.licence):'See the provider\'s terms')+'</dd>'+(d.status?'<dt>Status</dt><dd>'+esc(d.status)+'</dd>':'')+(d.gee?'<dt>Earth Engine</dt><dd><code style="font-size:.82rem;word-break:break-all">'+esc(d.gee)+'</code></dd>':'')+'</dl>'
     +'<div class="acts">'+cmpBox(x)+'<a href="'+esc(d.url)+'">Open dataset</a>'+(d.metadataUrl?'<a href="'+esc(d.metadataUrl)+'">Metadata (PDF)</a>':'')+(d.gee?'<button type="button" data-snip="'+i+'" data-track="Copy Earth Engine code" data-track-detail="'+esc(d.name)+'">Copy Earth Engine code</button>':'')+(d.paper&&d.paper!==d.url?'<a href="'+esc(d.paper)+'">Paper</a>':'')+'<a class="rp" href="'+esc(FIX+encodeURIComponent(d.name)+'&title='+encodeURIComponent('Correction: '+d.name))+'" data-track="Report a problem" data-track-detail="'+esc(d.name)+'">Report a problem</a></div></article>';
 }
@@ -755,7 +773,9 @@ document.getElementById('go-cat').addEventListener('click',function(e){
 if(fromLink)document.addEventListener('DOMContentLoaded',function(){if(window.siteTrack)siteTrack('action','Hub topic link',linkParts.join('&'));});
 /* The structured metadata adds filters, details and comparison. If it cannot load, the catalogue still works without them. */
 Promise.all([fetch('assets/data/datasets.json?v=117.3').then(function(r){return r.json();}),
-  fetch('assets/data/datasets-meta.json?v=1').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;})]).then(function(both){
+  fetch('assets/data/datasets-meta.json?v=1').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;}),
+  HazQuality.read('assets/data/catalogue-health.json',3000).catch(()=>null)]).then(function(both){
+  if(both[2]?.version===1&&both[2].records)qualityIndex=both[2].records;
   var d=both[0],meta=both[1];
   DS=d;META=!!meta;L=meta?meta.labels:{};XS=X.join(d,meta||{datasets:{},labels:{}});
   var link=X.fromUrl(location.search,inHash,L,META?XS.map(function(x){return x.id;}):[]);

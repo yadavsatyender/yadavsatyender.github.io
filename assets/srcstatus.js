@@ -24,7 +24,7 @@ function rel(iso){
   var s=m<1?(f?'in under a minute':'just now'):m<60?Math.round(m)+' min':m<48*60?Math.round(m/60)+' h':Math.round(m/1440)+' days';
   return m<1?s:(f?'in '+s:s+' ago');
 }
-var LABEL={loading:'Loading',available:'Available',stale:'Stale',unavailable:'Unavailable',unknown:'Freshness unknown'};
+var LABEL={loading:'Loading',available:'Available',stale:'Stale',unavailable:'Temporarily unavailable',empty:'Valid but empty',partial:'Partial',invalid:'Invalid response',unknown:'Freshness unknown'};
 var ICON={
   loading:'<circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>',
   available:'<circle cx="6" cy="6" r="4.5" fill="currentColor"/>',
@@ -32,11 +32,16 @@ var ICON={
   unavailable:'<path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   unknown:'<circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6" r="1.3" fill="currentColor"/>'
 };
+ICON.invalid=ICON.unavailable; ICON.partial=ICON.stale; ICON.empty=ICON.unknown;
 function ic(s){return '<svg class="ss-i" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">'+ICON[s]+'</svg>';}
 /* The state shown: loading and failures as given; received data judged by its age where a schedule is known */
 function judge(r){
   if(r.state==='loading')return 'loading';
+  if(r.state==='invalid')return 'invalid';
   if(r.state!=='ok')return 'unavailable';
+  if(r.ageFrom&&r.maxAge&&Date.now()-Date.parse(r.ageFrom)>r.maxAge)return 'stale';
+  if(r.partial)return 'partial';
+  if(r.empty)return 'empty';
   if(r.ageFrom&&r.maxAge){var a=Date.now()-new Date(r.ageFrom);if(!isNaN(a))return a>r.maxAge?'stale':'available';}
   return 'unknown';
 }
@@ -46,28 +51,49 @@ function make(el,opt){
   el.classList.add('ss');
   function render(){
     var hadFocus=el.contains(document.activeElement);
+    const focusLink=hadFocus&&document.activeElement.tagName==='A';
+    const previous=el.querySelector('details');
+    if(previous)open=previous.open;
     var any=order.length, worst=order.map(function(k){return judge(rows[k]);});
     var head=order.map(function(k,i){var s=worst[i];return '<span class="ss-c ss-'+s+'">'+ic(s)+esc(rows[k].short||rows[k].name)+': '+LABEL[s].toLowerCase()+'</span>';}).join('');
     var body=order.map(function(k,i){
       var r=rows[k],s=worst[i];
-      var times=(r.times||[]).filter(function(x){return x&&x[1];}).map(function(x){
+      var times=[['Last attempt',r.checked_at],['Last successful fetch',r.last_successful_fetch]].concat(r.times||[]).filter(x=>!['Retrieved','Tried'].includes(x[0])).filter(function(x){return x&&x[1];}).map(function(x){
         var val=x[2]==='valid'||!/^\d{4}-\d\d-\d\d/.test(x[1])?esc(x[1]):esc(utc(x[1]))+' <span class="ss-rel">('+esc(rel(x[1]))+')</span>';
         return '<li><span class="ss-tl">'+esc(x[0])+'</span> '+val+'</li>';
       }).join('');
-      return '<tr><th scope="row">'+esc(r.name)+(r.what?'<span class="ss-what">'+esc(r.what)+'</span>':'')+'</th>'
+      return '<tr data-source="'+esc(k)+'" data-state="'+s+'"><th scope="row">'+esc(r.name)+(r.what?'<span class="ss-what">'+esc(r.what)+'</span>':'')+'</th>'
         +'<td><span class="ss-c ss-'+s+'">'+ic(s)+LABEL[s]+'</span>'+(r.via?'<span class="ss-via">'+esc(r.via)+'</span>':'')+(r.count?'<span class="ss-via">'+esc(r.count)+'</span>':'')+'</td>'
         +'<td>'+(times?'<ul class="ss-t">'+times+'</ul>':'<span class="ss-via">No times available</span>')
         +(r.note?'<p class="ss-note">'+esc(r.note)+'</p>':'')+(r.basis?'<p class="ss-basis">'+esc(r.basis)+'</p>':'')+'</td></tr>';
     }).join('');
     el.innerHTML='<details'+(open?' open':'')+'><summary data-track="Data status" data-track-detail="'+esc(opt.id||'')+'"><span class="ss-h">Data status</span><span class="ss-sum">'+(any?head:'')+'</span></summary>'
       +'<div class="ss-body"><table class="ss-tab"><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Times, in UTC</th></tr></thead><tbody>'+body+'</tbody></table>'
-      +'<p class="ss-basis">Available: received, and newer than three of the provider\'s documented update cycles (never less than 15 minutes). Stale: older than that; reload the page to fetch again. Freshness unknown: received, but the provider publishes no update schedule or timestamp to judge it by. Unavailable: the request failed; this does not mean there is nothing to report. <a href="hazcade-methods.html#freshness">How freshness is judged</a></p></div></details>';
+      +'<p class="ss-basis">Age is assessed separately from completeness. A failed check or an empty list cannot establish safety. Times refer to this visit. <a href="hazcade-methods.html#freshness">How freshness is judged</a></p></div></details>';
     var d=el.querySelector('details'); d.addEventListener('toggle',function(){open=d.open;});
-    if(hadFocus)el.querySelector('summary').focus({preventScroll:true});
+    if(hadFocus)el.querySelector(focusLink?'a':'summary').focus({preventScroll:true});
   }
   setInterval(function(){if(order.length&&!document.hidden)render();},60000);
+  el.hazHealth=()=>order.map(k=>({...rows[k],key:k,status:judge(rows[k])}));
   return {
-    set:function(key,r){if(!rows[key])order.push(key);rows[key]=r;render();},
+    set:function(key,r){
+      const prev=rows[key], times=r.times||[];
+      if(!prev)order.push(key);
+      if(r.state!=='loading'){
+        const time=kind=>times.find(t=>t[2]===kind)?.[1]||null;
+        r.checked_at=r.checked_at||new Date().toISOString();
+        r.last_successful_fetch=r.state==='ok'?(r.received||r.checked_at):prev?.last_successful_fetch||null;
+        r.source_generated_at=time('generated');
+        r.observation_time=time('observed');
+        r.forecast_issue_time=time('issued');
+        r.forecast_valid_time=r.forecast_valid_time||null;
+        if(r.state!=='ok'&&r.last_successful_fetch){
+          r.note=(r.note||'')+' Previous successful check retained in this tab. Excluded from current results.';
+        }
+        if((r.empty||r.partial)&&!r.ageFrom)r.note=(r.note||'')+' Freshness unknown.';
+      }
+      rows[key]=r;render();
+    },
     get:function(key){return rows[key];},
     judge:function(key){return rows[key]?judge(rows[key]):null;}
   };

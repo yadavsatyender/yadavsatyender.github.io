@@ -183,14 +183,16 @@ article li{margin:0 0 .35em}
           <li>Seven-day forecasts from three global weather models, ECMWF IFS, NOAA GFS and DWD ICON, served by Open-Meteo (Zippenfenig, 2024). Showing three models lets you see when they disagree; the page shows the middle value and the highest.</li>
           <li>A river responds to rain over its whole upstream basin, so rain is averaged over points every 0.25° inside each place's basin. Basins come from HydroBASINS level 10 (Lehner and Grill, 2013).</li>
           <li>The wettest day is named with the India Meteorological Department's 24-hour categories: moderate rain from 15.6 mm, heavy from 64.5 mm, very heavy from 115.6 mm, extremely heavy from 204.5 mm (IMD, 2021). How widespread rain is uses IMD's terms (isolated, scattered, fairly widespread, widespread), applied to the share of forecast points in the basin rather than of rain gauges.</li>
-          <li>The rain forecast is fetched once an hour by a small relay and shared by all visitors.</li>
+          <li>The hourly relay is shared across visitors. Missing, stale or incomplete copies prompt a direct <a href="https://open-meteo.com/en/docs">Open-Meteo forecast</a> request. When only site forecasts are available the table no longer describes them as upstream averages.</li>
+          <li>Rainfall uses Indian calendar days and millimetres. An average requires every intended sample point for that model and day. We preserve true zeros. Only models with all seven days at all points contribute to totals and intensity terms. Missing models are disclosed. Daily bars use the available complete daily averages. Their model coverage can vary by day.</li>
         </ul>
         <h3>River flow</h3>
         <ul>
           <li>Simulated daily river flow from the Global Flood Awareness System, GloFAS version 4 (about 5 km grid), served by Open-Meteo: the past seven days, then the next ten days from the 51-member ensemble forecast. Each place uses the nearest GloFAS grid cell on the main river, chosen by comparing monsoon flow in nearby cells.</li>
           <li><strong>Normal for the time of year</strong>: the 10th to 90th percentile of the model's own daily flow in 1997–2025, in a 15-day window around each date.</li>
           <li><strong>Flood levels</strong>: the flows the model reaches on average once in 2, 5 and 20 years, from a Gumbel distribution fitted by L-moments (Hosking, 1990) to the highest flow of each year, 1997–2025. These return periods follow the thresholds GloFAS has long used for its own flood alerts (Alfieri et al., 2013). Because the levels come from the same model as the forecast, forecast and threshold are compared like with like.</li>
-          <li>A flood level is called <em>likely</em> when at least half of the 51 forecasts peak above it, and the 2-year level <em>possible</em> when at least 1 in 5 do.</li>
+          <li>The <a href="https://open-meteo.com/en/docs/flood-api">Open-Meteo flood API</a> supplies daily model discharge in m³/s. The UTC date selects today's main forecast. Missing dates remain gaps, including when a historical day is missing. Future dates use the ensemble median when at least ten values are available, otherwise the main model series. The ten-member display minimum is a Hazcade convention. A missing value for today stays unavailable. We withhold categories for incomplete forward series or an incomplete ensemble. If the entire ensemble is unavailable, the single forecast can show a modelled threshold crossing without a probability.</li>
+          <li>With all 51 ten-day member series present, a flood level is called <em>likely</em> when at least half of the 51 forecasts peak above it, and the 2-year level <em>possible</em> when at least 1 in 5 do.</li>
         </ul>
         <h3>What the outlook cannot tell you</h3>
         <ul>
@@ -225,7 +227,7 @@ article li{margin:0 0 .35em}
           <li><strong>USGS</strong>: earthquakes of magnitude 4.5 or more in the last seven days. Magnitude 6 or more, or a PAGER alert of yellow or above, counts as significant.</li>
         </ul>
         <h3 id="landslides">How we count landslide reports</h3>
-        <p>The triangle counts mapped reports over the preceding 30 days at page load. Several reports may describe one slope failure. National feeds improve coverage only in their jurisdictions. The regional shortcut zooms to the Himalayan area. Layer counts remain worldwide and the list follows the map viewport. A blank area or “None listed” tells us nothing about safety. “Partial” means one or more responses were unavailable or incomplete. A dash means no usable count. Reload for a new time window.</p>
+        <p>The triangle counts mapped reports over the preceding 30 days at each retrieval. Several reports may describe one slope failure. National feeds improve coverage only in their jurisdictions. The regional shortcut zooms to the Himalayan area. Layer counts remain worldwide and the list follows the map viewport. A blank area or “None listed” tells us nothing about safety. “Partial” means one or more responses were unavailable or incomplete. A dash means no usable count. The window moves on each refresh.</p>
         <ul>
           <li><a href="https://bipadportal.gov.np/api/">Nepal BIPAD</a>. We require the Landslide category (17), verified and approved flags, a point in Nepal’s geographic range and a unique incident ID. We filter by incident timestamp, show the Nepal calendar date and omit personal details. Midnight often marks a date only. Locations can repeat across reports. We request up to five pages of 500 records and flag truncated results.</li>
           <li><a href="https://gis3.nve.no/map/rest/services/Mapservices/SkredHendelser/MapServer/1">Norway NVE</a>. We select registered mainland release points with exact time codes, once per skredID. We include rock and soil movements (110–113, 140–145, 160), excluding snow avalanches, ice falls and unknown types. This conservative time filter misses some genuine reports. Exact time does not guarantee precise location.</li>
@@ -248,18 +250,25 @@ article li{margin:0 0 .35em}
         </ul>
       </section>
 
+      <section id="catalogue-checks">
+        <h2>Catalogue maintenance</h2>
+        <p>Automated checks distinguish the destination of a link from the identity of its content. An accessible provider homepage can serve multiple products. A restricted page, rate limit or temporary failure needs a different follow-up from a missing URL. A DOI may identify an associated paper, the data product itself or a specific release.</p>
+        <p>The maintenance workflow compares DOI, title, year and record type with <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref</a> or <a href="https://support.datacite.org/docs/how-do-i-query-the-rest-api-and-whats-in-the-response">DataCite</a>. Differences prompt human review. The public catalogue only shows automated results from a separately published report. The recorded citation check and any scientific review remain distinct.</p>
+        <p>Where present, STAC objects are checked against the declared supported <a href="https://stacspec.org/en/about/stac-spec/">STAC core schema</a>. Passing a schema check cannot establish scientific suitability. See also <a href="https://doi.org/10.3390/ijgi11010027">Martín-Segura and colleagues (2022)</a> on broken links and content drift in spatial catalogues.</p>
+      </section>
+
       <section id="freshness" data-track-section="Methods: freshness">
         <h2>Freshness and data status</h2>
-        <p>Under the pulse and under the outlook, <em>Data status</em> lists each live source on its own: whether it answered, how it was fetched, and every time the source itself provides, in UTC. Nothing is estimated: a time a source does not give is not shown.</p>
-        <p>Times are kept apart because they mean different things: when Hazcade <strong>retrieved</strong> the data; when the provider <strong>generated</strong> its feed; when an event was last <strong>observed</strong> or updated; when a forecast was <strong>issued</strong> (the model run); and the days it is <strong>valid</strong> for.</p>
-        <p>Each source has one of five states:</p>
+        <p>Open <em>Data status</em> for source-specific results. A check is an attempt by this browser. Last successful fetch means a usable response was received. A relay can return an older copy. Its original fetch time is shown separately. All timestamps use UTC unless marked otherwise.</p>
+        <p>While the tab is visible, Hazcade checks USGS every five minutes, SACHET every ten minutes, GDACS every 30 minutes, NASA EONET, the US storm reports, IFRC GO and the outlook hourly, and Nepal BIPAD and Norway NVE every three hours. These are browser polling intervals. Actual runs can be delayed. Hidden tabs resume due work on return.</p>
         <ul>
-          <li><strong>Loading</strong>: the request has not finished.</li>
-          <li><strong>Available</strong>: received, and newer than three of the provider's documented update cycles, and never judged on less than 15 minutes.</li>
-          <li><strong>Stale</strong>: received, but older than that. The data are still shown, labelled as old; reloading the page fetches them again.</li>
-          <li><strong>Freshness unknown</strong>: received, but the provider publishes no update schedule or timestamp to judge it by.</li>
-          <li><strong>Unavailable</strong>: the request failed or the answer could not be read. This never means there is nothing to report, and the page says so. A source that answers with no events is not Unavailable: the page says it reported none.</li>
+          <li><strong>Available</strong> means the response passed the structural checks and the age indicator falls within the limit below. <strong>Freshness unknown</strong> means no suitable time or schedule was available.</li>
+          <li><strong>Valid but empty</strong> means the selected feed and filters returned no qualifying records. This says nothing about safety or the completeness of reporting.</li>
+          <li><strong>Partial</strong> flags missing dates, model or spatial coverage, or incomplete result pages. Counts describe only the available reports.</li>
+          <li><strong>Temporarily unavailable</strong> covers access and network failures. <strong>Invalid response</strong> covers unexpected fields, units, dates or geometry. Neither counts as a successful zero.</li>
+          <li><strong>Stale</strong> means the relevant age limit was exceeded. Current summaries exclude stale sources. The historical map, when shown, is explicitly labelled. These are screening rules for data delivery. They do not assess hazard probability.</li>
         </ul>
+        <p>Hazcade generally uses three update cycles with a 15-minute minimum for age screening. SACHET relay copies older than 30 minutes are excluded and alerts are checked for expiry every minute. Official updates may change between checks. Consult <a href="https://sachet.ndma.gov.in/">SACHET</a> directly.</p>
         <table class="checks">
           <thead><tr><th scope="col">Source</th><th scope="col">Documented update cycle</th><th scope="col">Marked stale after</th></tr></thead>
           <tbody>
@@ -271,9 +280,10 @@ article li{margin:0 0 .35em}
             <tr><th scope="row">GloFAS river flow and ensemble</th><td>One forecast a day (Open-Meteo model updates)</td><td>3 days since the run</td></tr>
           </tbody>
         </table>
-        <p>Forecast issue times come from Open-Meteo's metadata, which gives each model's latest run and when it became available. A copy made before the latest run was available, or within 10 minutes of it (Open-Meteo's servers can take that long to agree), holds an earlier run, and is described as "earlier than" that run rather than given a time. A GFS time is shown only when Open-Meteo's two GFS grids report the same run.</p>
+        <p>The <a href="https://open-meteo.com/en/docs/model-updates">latest service run</a> is an age indicator. It cannot prove the exact run behind a particular response. Open-Meteo advises allowing ten minutes for servers to agree. Hazcade reports service metadata separately and leaves the exact issue time unset unless supplied. GFS metadata requires both grids to agree. Forecast validity dates describe the requested window. Gaps stay missing.</p>
+        <p>The <a href="https://www.gdacs.org/Documents/2025/GDACS_API_quickstart_v2.pdf">GDACS service</a> is tried directly before the relay. USGS event counts must agree with the received feature list before duplicate IDs are resolved. Report age and event occurrence are separate. Quiet periods alone do not indicate a broken feed.</p>
         <p>GDACS gives its event times without a time zone. They are read as UTC, which matches the times GDACS publishes, marked GMT, in its RSS feed.</p>
-        <p>Last good copies are kept only on Hazcade's relay, for GDACS and the rain forecast. Browsers keep nothing between visits, in line with the <a href="privacy.html">privacy note</a>.</p>
+        <p>The tab keeps usable snapshots in memory until it closes or reloads. On failure, previous successful check times remain visible and old values are excluded from current summaries. The GDACS and rainfall relays may keep copies between visits, in line with the <a href="privacy.html">privacy note</a>.</p>
         <p>Data status checks how old Hazcade's copy is against each provider's own schedule. It cannot tell whether a provider has missed an event or published late, and it is not a measure of forecast accuracy.</p>
       </section>
 

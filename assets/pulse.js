@@ -52,12 +52,10 @@ function ymd(t){return t.toISOString().slice(0,10);}
 function z(s){return s&&typeof s==='string'&&!/(Z|[+-]\d\d:?\d\d)$/.test(s)?s+'Z':s;}
 
 /* ---------- Feeds ---------- */
-function get(url,ms,asText){
-  var ctl=window.AbortController?new AbortController():null, to=setTimeout(function(){if(ctl)ctl.abort();},ms||20000);
-  return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw 0;return asText?r.text():r.json();}).catch(function(){return null;}).finally(function(){clearTimeout(to);});
+var Q=window.HazQuality, get=Q.read, historyBySource=Q.snapshot();
+function gdacs(from,now){
+  return 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=FL;DR;TC&alertlevel=Green;Orange;Red&fromdate='+ymd(from)+'&todate='+ymd(now);
 }
-var now=new Date(), from=new Date(now-30*864e5);
-var GD='https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=FL;DR;TC&alertlevel=Green;Orange;Red&fromdate='+ymd(from)+'&todate='+ymd(now);
 var EO='https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&category=floods,severeStorms&limit=120';
 var US='https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson';
 var GMAP={FL:'flood',TC:'storm',DR:'drought'}, EMAP={floods:'flood',severeStorms:'storm'};
@@ -71,12 +69,18 @@ var SS=window.SourceStatus&&document.getElementById('pz-status')?SourceStatus(do
 var MIN=6e4;
 function latest(a){var m=null;a.forEach(function(x){var t=Date.parse(x);if(!isNaN(t)&&(m==null||t>m))m=t;});return m==null?null:new Date(m).toISOString();}
 function plural(n,one,many){return n+' '+(n===1?one:many);}
-function status(k,j,at){
+function status(k,j,at,error){
   if(!SS)return;
   var name=sourceNames[k];
   var what={g:'Floods, droughts, tropical cyclones; last 30 days',e:'Open floods and storms; last 30 days',l:'EONET landslide points, open and closed; 30 days',i:'U.S. NWS local storm reports; 30 days',b:'Verified and approved Nepal landslide reports; 30 days',v:'Registered mainland release points with exact time; 30 days',u:'Earthquakes M4.5+; last 7 days'}[k];
   if(pending[k]){SS.set(k,{name:name,what:what,state:'loading'});return;}
-  if(!j){SS.set(k,{name:name,what:what,state:'failed',times:[['Tried',at,'retrieved']],note:k==='g'?'Neither GDACS nor the Hazcade relay gave a usable answer (an error or no reply within 45 seconds). Its events are missing from the map.':'No usable answer (an error or no reply within 20 seconds). Its events are missing from the map.'});return;}
+  if(!j){
+    const message=error?.message||'Request failed';
+    const unavailable=/^(HTTP|Rate limited)/.test(message)||error?.name==='AbortError'||error instanceof TypeError;
+    SS.set(k,{name,what,state:unavailable?'failed':'invalid',checked_at:at,
+      note:unavailable?'Request unavailable. This source is excluded from current counts.':'Rejected response. '+message});
+    return;
+  }
   var r={name:name,what:what,state:'ok'};
   if(slideSources.includes(k)){
     r.via={i:'Iowa Environmental Mesonet archive',l:'NASA EONET',b:'BIPAD public incident API',v:'NVE Skredhendelser'}[k];
@@ -87,7 +91,7 @@ function status(k,j,at){
       k==='v'?'Registered rock and soil movements with exact time codes. Snow and ice events are excluded.':
       k==='i'?'Preliminary U.S. reports coded LANDSLIDE with explicit movement in the remarks. This screen can miss reports or retain errors.':'First observation must be a point in the time window. Reporting is sparse worldwide.';
   } else if(k==='g'){
-    var f=(j.features||[]).filter(function(x){return x.properties&&GMAP[x.properties.eventtype];});
+    var f=(j.features).filter(function(x){return x.properties&&GMAP[x.properties.eventtype];});
     r.count=f.length?plural(f.length,'event','events')+' in the list':'No events in the list: a successful, empty answer';
     var obs=latest(f.map(function(x){return z(x.properties.todate);}));
     if(j===viaRelay){
@@ -101,19 +105,23 @@ function status(k,j,at){
       r.basis='Read live from GDACS. GDACS publishes no update schedule or feed timestamp, so its freshness cannot be judged.';
     }
   } else if(k==='e'){
-    var ev=j.events||[];
+    var ev=j.events;
     r.via='Direct from NASA EONET';
     r.count=ev.length?plural(ev.length,'open event','open events'):'No open events: a successful, empty answer';
     r.times=[['Retrieved',at,'retrieved'],['Latest event observation',latest(ev.map(function(e){var g=e.geometry||[];return g.length?g[g.length-1].date:null;})),'observed']];
     r.basis='Read live from NASA EONET, which publishes no update schedule or feed timestamp, so its freshness cannot be judged. EONET compiles events from other sources and lists them while they stay open.';
   } else {
-    var fs=j.features||[], gen=j.metadata&&j.metadata.generated?new Date(j.metadata.generated).toISOString():null;
+    var fs=j.features, gen=j.metadata&&j.metadata.generated?new Date(j.metadata.generated).toISOString():null;
     r.via='Direct from USGS';
     r.count=fs.length?plural(fs.length,'earthquake','earthquakes'):'No earthquakes of M4.5 or more: a successful, empty answer';
     if(gen){r.ageFrom=gen;r.maxAge=15*MIN;}
     r.times=[['Retrieved',at,'retrieved'],['Feed generated by USGS',gen,'generated'],['Latest earthquake in the feed',latest(fs.map(function(q){return q.properties&&q.properties.time?new Date(q.properties.time).toISOString():null;})),'observed']];
     r.basis='USGS updates this feed every minute, so it is marked stale if it was generated more than 15 minutes ago.';
   }
+  r.partial=!!j.partial;
+  r.empty=!(j.records||j.events||j.features).length;
+  r.received=at;
+  if(r.partial)r.note='Incomplete source coverage. Counts cover only usable records.';
   SS.set(k,r);
 }
 
@@ -154,8 +162,7 @@ function fromUsgs(j){
   });
 }
 
-/* Each feed is drawn as soon as it arrives. GDACS often answers slowly, so it is asked two ways at once
-   (directly, and through the site's relay, which may hold a recent copy); the first good answer wins. */
+/* Keep provider refreshes independent. Only a validated direct response can supersede a relay copy. */
 var RAW={}, pending={g:1,e:1,u:1,l:1,i:1,b:1,v:1}, loaded=false, viaRelay=null;
 Object.keys(pending).forEach(k=>status(k));
 function busy(){return Object.values(pending).some(Boolean);}
@@ -165,15 +172,20 @@ function coverage(){
   slideLine.textContent='30 days · Nepal '+number('b')+' · Norway '+number('v')+' · U.S. '+number('i')+' · NASA global '+number('l')+'. No dedicated India feed connected.';
   isolate.hidden=!onlySlides()&&!EV.some(e=>e.kind==='landslide');
 }
-function loadReports(k,url,parse,asText){
-  get(url,20000,asText).then(data=>parse(data,+from,+now)).catch(()=>null).then(data=>settle(k,data));
-}
 function rebuild(){
+  if(fallback&&Object.values(srcOK).some(Boolean)){
+    fallback=false; msg.textContent=''; typesEl.hidden=false; sigEl.parentNode.hidden=false;
+    if(slideLine)slideLine.parentNode.hidden=false;
+  }
   var gd=fromGdacs(RAW.g);
   var tc=gd.filter(function(e){return e.kind==='storm';}).map(function(e){return e.title.toLowerCase();});
   EV=gd.concat(fromEonet(RAW.e,tc),fromUsgs(RAW.u), slideSources.flatMap(k=>RAW[k]?RAW[k].records:[]));
   coverage();
-  if(sel&&!byId(sel.id))closeDetail(true);
+  if(sel){
+    const revised=byId(sel.id);
+    if(!revised)closeDetail(true);
+    else if(JSON.stringify(revised)!==JSON.stringify(sel))select(revised,true,true);
+  }
   if(EV.length){if(!loaded){loaded=true;track('Live feed','Events loaded');}chips();summary();draw();list();}
   else if(!busy()){
     if(!Object.values(srcOK).some(Boolean))showFallback();
@@ -181,19 +193,60 @@ function rebuild(){
   }
   else summary();
 }
-function settle(k,j){RAW[k]=j;pending[k]=0;srcOK[k]=!!j;status(k,j,new Date().toISOString());rebuild();}
-function first(ps){return new Promise(function(res){var left=ps.length;ps.forEach(function(p){p.then(function(j){if(j&&j.features)res(j);else if(--left===0)res(null);});});});}
-first([get(GD,45000),get('https://himalaya-alerts.yadavsatyender.workers.dev/gdacs',45000).then(function(j){if(j)viaRelay=j;return j;})]).then(function(j){settle('g',j);});
-get(EO,20000).then(function(j){settle('e',j&&Array.isArray(j.events)?j:null);});
-if(slides){
-  slides.loadNepal(get,+from,+now).catch(()=>null).then(data=>settle('b',data));
-  loadReports('v',slides.norwayQuery(+from),slides.norway);
-  loadReports('l',NASA_SLIDES,slides.nasa);
-  loadReports('i',slides.query(from,now),slides.nws,true);
-  // GO emergencies can aggregate many sites. Never place them at country centroids.
-  var context=document.getElementById('pz-go');
-  if(context)get(GO,20000).then(j=>slides.emergencies(j,+from,+now)).catch(()=>null).then(function(rows){
-    if(!rows){context.textContent='IFRC GO emergency records unavailable.';return;}
+async function receive(k,start,end){
+  if(k==='u')return Q.events(k,await get(US));
+  if(k==='e')return Q.events(k,await get(EO,45000));
+  if(k==='g'){
+    const relay='https://himalaya-alerts.yadavsatyender.workers.dev/gdacs';
+    try{
+      const direct=Q.events(k,await get(gdacs(new Date(start),new Date(end)),45000));
+      viaRelay=null;
+      return direct;
+    }catch(primary){
+      let data;
+      try{data=await get(relay,45000);}catch(other){throw primary;}
+      const copy=Q.events(k,data);
+      if(!Q.timestamp(copy.fetched))throw Error('Missing GDACS copy time');
+      viaRelay=copy;
+      return copy;
+    }
+  }
+  if(k==='b')return slides.loadNepal(get,start,end);
+  if(k==='v')return slides.norway(await get(slides.norwayQuery(start)),start,end);
+  if(k==='l')return slides.nasa(await get(NASA_SLIDES,45000),start,end);
+  if(k==='i')return slides.nws(await get(slides.query(start,end),20000,true),start,end);
+}
+async function refresh(k){
+  const end=Date.now(), start=end-30*864e5;
+  let value=null,error;
+  try{
+    const j=await receive(k,start,end);
+    const t=k==='u'?j.metadata.generated:k==='g'&&j===viaRelay?Date.parse(j.fetched):end;
+    const stale=k==='u'&&Date.now()-t>15*MIN||k==='g'&&j===viaRelay&&Date.now()-t>90*MIN;
+    if(!stale&&!historyBySource.put(k,j,t))throw Error('Out-of-order source timestamp');
+    value=j;
+  }catch(e){error=e;}
+  pending[k]=0;
+  status(k,value,new Date().toISOString(),error);
+  RAW[k]=SS?.judge(k)==='stale'?null:value;
+  srcOK[k]=!!RAW[k];
+  rebuild();
+}
+const intervals={u:5,g:30,e:60,l:60,i:60,b:180,v:180};
+Object.keys(intervals).forEach(k=>Q.poll(()=>refresh(k),intervals[k]*MIN));
+function expire(){
+  let changed=false;
+  for(const k of Object.keys(RAW)){
+    if(RAW[k]&&SS?.judge(k)==='stale'){RAW[k]=null;srcOK[k]=false;changed=true;}
+  }
+  if(changed)rebuild();
+}
+setInterval(expire,MIN);
+document.addEventListener('visibilitychange',expire);
+const context=document.getElementById('pz-go');
+if(context&&slides)Q.poll(async()=>{
+  try{
+    const end=Date.now(),rows=slides.emergencies(await get(GO,45000),end-30*864e5,end);
     context.textContent=rows.length?'Recent IFRC GO landslide emergencies (separate from map counts) · ':'No matches among the ten latest IFRC GO landslide emergencies in this 30-day window.';
     rows.forEach(function(r,i){
       var link=document.createElement('a');
@@ -203,16 +256,18 @@ if(slides){
       if(i)context.append(' / ');
       context.append(link);
     });
-  });
-}else{slideSources.forEach(k=>settle(k,null));}
-get(US,20000).then(function(j){settle('u',j);});
+  }catch(e){context.textContent='IFRC GO emergency records unavailable.';}
+},60*MIN);
 function showFallback(){
   if(fallback)return;
+  if(sel)closeDetail(true);
+  EV=[]; draw(); list();
   track('Live feed','Events unavailable');
   fallback=true; if(slideLine)slideLine.parentNode.hidden=true; typesEl.hidden=true; sigEl.parentNode.hidden=true;
-  msg.innerHTML='<p class="state-msg">None of the map feeds answered just now, so current events cannot be shown. This does not mean there are none. Reload the page to try again, or see <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> and <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener">USGS</a> directly. Shown instead: selected past disasters from my research reading, not current events.</p>';
+  msg.innerHTML='<p class="state-msg">None of the map feeds supplied usable current data, so current events cannot be shown. This does not mean there are none. Automatic retries are scheduled, or see <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> and <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener">USGS</a> directly. Shown instead: selected past disasters from my research reading, not current events.</p>';
   sumEl.textContent='';
   fetch('assets/data/events.json').then(function(r){return r.json();}).then(function(dd){
+    if(!fallback)return;
     EV=dd.events.map(function(e,i){return {id:'p'+i,kind:'past',title:e.name,lat:e.lat,lng:e.lng,year:e.year,what:e.kind,date:String(e.year),sig:false};});
     draw();list();
   }).catch(function(){});
@@ -225,7 +280,7 @@ function n(x,one,many){return '<b>'+x+'</b> '+(x===1?one:many);}
 function summary(){
   var c=function(k,src){return EV.filter(function(e){return e.kind===k&&(!src||e.src===src);}).length;};
   var parts=[];
-  if(srcOK.g){
+  if(srcOK.g&&!RAW.g.partial){
     var g=[];
     if(c('flood','GDACS'))g.push(n(c('flood','GDACS'),'flood','floods'));
     if(c('drought','GDACS'))g.push(n(c('drought','GDACS'),'drought','droughts'));
@@ -234,13 +289,15 @@ function summary(){
     if(g.length)parts.push('In the last 30 days GDACS flagged '+joinList(g)+'; '+(hi?'<b>'+hi+'</b> '+(hi===1?'is':'are')+' at Orange or Red alert.':'none rose above Green alert.'));
     else parts.push('GDACS flagged no floods, droughts or tropical cyclones in the last 30 days.');
   }
-  if(srcOK.u){
+  if(srcOK.u&&!RAW.u.partial){
     var qs=EV.filter(function(e){return e.kind==='quake';});
     if(qs.length){
       var big=qs.reduce(function(a,b){return b.mag>a.mag?b:a;});
       parts.push('In the last 7 days USGS recorded '+n(qs.length,'earthquake','earthquakes')+' of magnitude 4.5 or more; the largest was <b>M'+big.mag.toFixed(1)+'</b>, '+esc(big.place||'')+'.');
     } else parts.push('USGS recorded no earthquakes of magnitude 4.5 or more in the last 7 days.');
   }
+  const incomplete=Object.keys(RAW).filter(k=>RAW[k]?.partial).map(k=>sourceNames[k]);
+  if(incomplete.length)parts.push('Partial coverage from '+joinList(incomplete)+'.');
   var wait=[],down=[];
   Object.keys(pending).forEach(function(k){
     if(pending[k])wait.push(sourceNames[k]);else if(!srcOK[k])down.push(sourceNames[k]);
@@ -248,7 +305,7 @@ function summary(){
   var old=SS?[['g','GDACS'],['u','USGS']].filter(function(x){return SS.judge(x[0])==='stale';}).map(function(x){return x[1];}):[];
   if(old.length)parts.push('The '+joinList(old)+' '+(old.length>1?'lists are':'list is')+' older than usual; see Data status below.');
   if(wait.length)parts.push('Still loading: '+joinList(wait)+'.');
-  if(down.length)parts.push(joinList(down)+' returned no usable data, so '+(down.length>1?'their':'its')+' events are missing. Reload the page to try again.');
+  if(down.length)parts.push(joinList(down)+' returned no usable data, so '+(down.length>1?'their':'its')+' events are missing. Automatic retries are scheduled.');
   if(!EV.length){sumEl.innerHTML=parts.join(' ')||'Loading current events…';return;}
   var hm=EV.filter(function(e){return e.lat>=26&&e.lat<=38&&e.lng>=70&&e.lng<=100;}).length;
   if(hm)parts.push('Himalayan region: '+n(hm,'record','records')+' on the map now. For official alerts, see the <a href="himalaya.html">Indian Himalaya page</a>.');
@@ -260,6 +317,8 @@ function chips(){
   var focused=typesEl.contains(document.activeElement)&&document.activeElement.dataset.k;
   typesEl.innerHTML=ORDER.map(function(k){
     var c=EV.filter(function(e){return e.kind===k;}).length;
+    const sources=k==='quake'?['u']:k==='drought'?['g']:['g','e'];
+    if(k!=='landslide'&&sources.some(id=>!RAW[id]||RAW[id].partial))c=c?c+' (partial)':'—';
     if(k==='landslide')c=slides?slides.label(c,slideSources.some(id=>pending[id]),slideSources.some(id=>!RAW[id]||RAW[id].partial)):'—';
     return '<button type="button" data-k="'+k+'" aria-pressed="'+(on[k]?'true':'false')+'">'+icon(k,13)+K[k].many+' <span class="n">'+c+'</span></button>';
   }).join('');
@@ -410,8 +469,8 @@ function pick(hits){
   det.querySelector('h4').focus({preventScroll:true});
 }
 function lvl(l){return l?'<span class="lvl '+esc(l)+'"><i aria-hidden="true"></i>'+esc(l.charAt(0).toUpperCase()+l.slice(1))+'</span>':'';}
-function select(e,fromMap){
-  sel=e; track('Hazard pulse','Event '+K[e.kind].one);
+function select(e,fromMap,quiet){
+  sel=e; if(!quiet)track('Hazard pulse','Event '+K[e.kind].one);
   if(!fromMap){ // bring it into view if the map is zoomed away from it
     var p=P(e.lat,e.lng),h=view.w*A;
     if(p[0]<view.x||p[0]>view.x+view.w||p[1]<view.y||p[1]>view.y+h)setView(p[0]-view.w/2,p[1]-h/2,view.w);
@@ -439,13 +498,14 @@ function select(e,fromMap){
     if(e.wind)rows.push(['Wind','About '+Math.round(e.wind*1.852)+' km/h']);
   }
   rows.push(['Source',esc(e.src||'My research reading')]);
-  var link=e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+(e.office?'Source data (GeoJSON, ±1 minute)':e.src==='GDACS'?'Open the GDACS report':e.src==='USGS'?'Open the USGS event page':'Open the source')+'</a>':'';
+  var link=/^https?:\/\//i.test(e.url)?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+(e.office?'Source data (GeoJSON, ±1 minute)':e.src==='GDACS'?'Open the GDACS report':e.src==='USGS'?'Open the USGS event page':'Open the source')+'</a>':'';
   var find=k.find?'<button type="button" class="btn ghost" data-find="'+e.kind+'">'+k.find.label+'</button>':'';
   det.hidden=false;
   det.innerHTML='<div class="pz-dh">'+icon(e.kind)+'<span class="k">'+k.one+'</span><button type="button" class="pz-x" data-close>Back to the list</button></div>'
     +'<h4 tabindex="-1">'+esc(e.title)+'</h4><dl class="pz-dl">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>'
     +'<p class="pz-acts">'+link+find+'</p>';
   draw();
+  if(quiet)return;
   if(!fromMap||full||window.innerWidth>960)det.querySelector('h4').focus({preventScroll:true});
   if(fromMap&&!full&&window.innerWidth<=960&&det.scrollIntoView)det.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
 }
@@ -466,7 +526,7 @@ function list(){
   var zoomed=view.w<999, vs=visible().filter(function(e){return !zoomed||inView(e);}).sort(function(a,b){
     if(a.sig!==b.sig)return a.sig?-1:1; return String(b.date||'').localeCompare(String(a.date||''));
   });
-  if(!EV.length&&!fallback){lh.textContent=busy()?'Loading events…':'Records · 0';listEl.innerHTML=busy()?'':'<li class="empty">The feeds that answered list no current events.</li>';more.hidden=true;return;}
+  if(!EV.length&&!fallback){lh.textContent=busy()?'Loading events…':'No mapped records';listEl.innerHTML=busy()?'':'<li class="empty">No mapped records from the available responses. Check coverage in Data status.</li>';more.hidden=true;return;}
   lh.textContent=(fallback?'Past disasters':onlySlides()?'Latest reports first':'Most significant first')+' · '+vs.length+(zoomed?' in this view':fallback?' events':' records');
   var cap=showAll||full?vs.length:8;
   listEl.classList.toggle('all',showAll);
