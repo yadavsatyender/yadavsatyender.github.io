@@ -243,16 +243,18 @@ async function rainfall(b,now){
   const upstream=SITES.map(s=>b?.places.find(p=>p.name===s.n)?.points);
   const basins=upstream.every(list=>list?.length);
   const map=basins?upstream.map(list=>list.map(add)):null;
+  /* Eight days, not seven: Open-Meteo starts from the UTC date, so between midnight and 05:30 IST a
+     seven-day answer lacks the seventh Indian day. Only the seven days from today in India are used. */
   function query(list){
     return 'https://api.open-meteo.com/v1/forecast?latitude='+list.map(p=>p[0]).join(',')+
-      '&longitude='+list.map(p=>p[1]).join(',')+'&daily=precipitation_sum&forecast_days=7&timezone=Asia%2FKolkata&models='+MODELS.map(m=>m[0]).join(',');
+      '&longitude='+list.map(p=>p[1]).join(',')+'&daily=precipitation_sum&forecast_days=8&timezone=Asia%2FKolkata&models='+MODELS.map(m=>m[0]).join(',');
   }
   let reason='';
   if(basins){
     try{
       const j=await Q.read(RELAY+'/rain');
-      const r=Q.relayRows(j,pts);
-      return {at:new Date().toISOString(),r,map,basins,via:'relay',fetched:j.fetched};
+      const {rows,partial}=Q.relayRows(j,pts);
+      return {at:new Date().toISOString(),r:rows,partial,map,basins,via:'relay',fetched:j.fetched};
     }catch(e){
       reason='Relay unavailable or incomplete. ';
       if(e.message==='Invalid location or timezone'||e.message==='Unexpected or unknown unit'){

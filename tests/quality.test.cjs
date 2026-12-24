@@ -107,7 +107,12 @@ test('relay rejects stale and stripped copies and preserves provider units for a
     a.daily[k]=a.daily[rain];a.daily_units[k]='mm';
   }
   const good={points:[[30,79]],fetched:new Date(now).toISOString(),r:[a]};
-  assert.equal(Q.relayRows(good,good.points,now).length,1);
+  const whole=Q.relayRows(good,good.points,now);
+  assert.equal(whole.rows.length,1);assert.equal(whole.partial,false);
+  // A model run that ends before the last day: the gap stays a gap and is reported.
+  const short=structuredClone(good);short.r[0].daily.precipitation_sum_icon_seamless[6]=null;
+  const gap=Q.relayRows(short,short.points,now);
+  assert.equal(gap.partial,true);assert.equal(gap.rows[0].daily.precipitation_sum_icon_seamless[6],null);
   assert.throws(()=>Q.relayRows(good,good.points,now+4*3600000));
   assert.throws(()=>Q.relayRows({...good,r:[{daily:a.daily}]},good.points,now));
 });

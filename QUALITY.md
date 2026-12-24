@@ -42,16 +42,11 @@ The external check uses bounded workers and request sizes. Large-provider scans 
 
 ## Cloudflare relay compatibility
 
-The Worker source is absent from this checkout. The tested rainfall response included a point list and only daily arrays per result. This lacks returned model coordinates, an explicit UTC offset and units. The browser falls back to Open-Meteo directly, then to the eight named points if needed. A fresh copy that omits provenance cannot be made valid by inventing it. Direct fallback can increase provider traffic on shared networks. Repair the Worker before a high-traffic release.
+The rainfall relay's source is kept outside this repository. Each row of its `/rain` answer carries the coordinates Open-Meteo returned, the time zone, the UTC offset and the units, next to the daily values. `HazQuality.relayRows(envelope, expectedPoints)` refuses a copy that lacks any of these, is older than three hours or misses a point. The page then asks Open-Meteo directly, and the eight named points if that fails too. Direct requests count as one call per point, so a refused relay copy raises provider traffic for every visitor.
 
-In the external Worker, retain the existing `points`, `fetched`, `source`, `models` and `r` envelope. Keep the upstream order, validate the full response before replacing the cache, and preserve the provider fields in its existing mapper. For example, adapt the following projection where the original JSON rows are available.
+The relay checks each Open-Meteo answer before it replaces the stored copy, and `fetched` is the time that answer arrived. `service_runs` lists the latest model runs Open-Meteo reported at that moment. It does not prove which run produced a value.
 
-```js
-const r = rows.map(({latitude, longitude, location_id, utc_offset_seconds, timezone, daily_units, daily}) =>
-  ({latitude, longitude, location_id, utc_offset_seconds, timezone, daily_units, daily}))
-```
-
-Use the actual successful acquisition time. Validate the proposed envelope with `HazQuality.relayRows(envelope, expectedPoints)` in a staging client before activating any Worker change. No Worker change or deployment is included here.
+Both the relay and the direct request ask for eight days. Open-Meteo starts from the UTC date, so between midnight and 05:30 in India a seven-day answer lacks the seventh Indian day. The page uses the seven days from today in India. A model whose latest run ends earlier has no value for the last day. That gap stays a gap, the model is left out of the total and the page says so.
 
 ## Interpretation limits
 

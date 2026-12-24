@@ -54,8 +54,9 @@ function relayRows(j,pts,now=Date.now()){
   const a=model(source,'rain',j.points.length,now);
   const byPoint=new Map(j.points.map((p,i)=>[p.join(','),a.rows[i]]));
   const rows=pts.map(p=>byPoint.get(p.join(',')));
-  requireValue(!a.partial&&rows.every(Boolean)&&byPoint.size===j.points.length,'Incomplete relay');
-  return rows;
+  requireValue(rows.every(Boolean)&&byPoint.size===j.points.length,'Incomplete relay');
+  // A model run can end before the last day. Asking Open-Meteo directly would return the same gap.
+  return {rows,partial:a.partial};
 }
 function rainModels(rows,indices,keys){
   return keys.flatMap(key=>{
