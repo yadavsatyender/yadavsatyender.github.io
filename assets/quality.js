@@ -25,6 +25,7 @@ function model(rows,kind,size,now=Date.now()){
   const normal=rows.map((row,index)=>{
     const d=row?.daily, t=d?.time;
     requireValue(point([row?.longitude,row?.latitude])&&row.utc_offset_seconds===offset,'Invalid location or timezone');
+    if(rain)requireValue(['Asia/Kolkata','Asia/Calcutta'].includes(row.timezone),'Missing or inconsistent Indian timezone');
     if(row.location_id!=null)requireValue(row.location_id===index,'Unexpected location order');
     requireValue(Array.isArray(t)&&t.length&&t.every((s,i)=>validDay(s)&&(!i||s>t[i-1])),'Invalid or duplicate forecast dates');
     requireValue(t.some(s=>target.includes(s)&&s>=day(now+offset*1000)),'Forecast outside current window');
@@ -48,22 +49,54 @@ function model(rows,kind,size,now=Date.now()){
 // Never assume the requested coordinates are the returned model grid cell.
 function relayRows(j,pts,now=Date.now()){
   requireValue(timestamp(j?.fetched)&&Date.parse(j.fetched)<=now&&now-Date.parse(j.fetched)<=3*3600000,'Relay timestamp unavailable or stale');
-  requireValue(Array.isArray(j.points)&&j.points.length===j.r?.length,'Incomplete relay');
-  const source=j.r.map(r=>({...r,daily_units:r.daily_units??j.daily_units,
+  const pair=p=>Array.isArray(p)&&p.length===2&&point([p[1],p[0]]);
+  requireValue(!j.error&&Array.isArray(j.r)&&Array.isArray(j.points)&&j.points.every(pair)&&
+    j.points.length===j.r.length&&pts.every(pair)&&pts.length===j.points.length&&
+    new Set(pts.map(p=>p.join(','))).size===pts.length,'Incomplete relay');
+  const source=j.r.map(r=>({...r,timezone:r.timezone??j.timezone,daily_units:r.daily_units??j.daily_units,
     utc_offset_seconds:r.utc_offset_seconds??j.utc_offset_seconds}));
   const a=model(source,'rain',j.points.length,now);
   const byPoint=new Map(j.points.map((p,i)=>[p.join(','),a.rows[i]]));
   const rows=pts.map(p=>byPoint.get(p.join(',')));
   requireValue(rows.every(Boolean)&&byPoint.size===j.points.length,'Incomplete relay');
   // A model run can end before the last day. Asking Open-Meteo directly would return the same gap.
-  return {rows,partial:a.partial};
+  return {rows,partial:a.partial,runs:relayRuns(j)};
+}
+// The API can combine data from several runs. Keep component times distinct.
+function relayRuns(j){
+  const components=[
+    ['ecmwf_ifs025','ecmwf_ifs025','ECMWF IFS'],
+    ['gfs_seamless','ncep_gfs025','GFS 0.25°'],
+    ['gfs_seamless','ncep_gfs013','GFS 0.13°'],
+    ['icon_seamless','dwd_icon','ICON']
+  ];
+  if(!Array.isArray(j.service_runs))return [];
+  return components.flatMap(([model,grid,label])=>{
+    const matches=j.service_runs.filter(m=>m?.grid===grid&&m.model===model);
+    if(matches.length!==1)return [];
+    const {latest_run,available}=matches[0];
+    if(!timestamp(latest_run)||!timestamp(available)||Date.parse(latest_run)>Date.parse(available)||
+      Date.parse(available)>Date.parse(j.fetched))return [];
+    return [{model,grid,label,latest_run,available}];
+  });
+}
+function coverage(rows,models){
+  const days=rows[0].daily.time;
+  return models.map(([id,name])=>{
+    const key='precipitation_sum_'+id;
+    const missing=days.flatMap((day,i)=>{
+      const n=rows.filter(row=>!finite(row.daily[key]?.[i])).length;
+      return n?[{day,points:n}]:[];
+    });
+    return {name,missing};
+  });
 }
 function rainModels(rows,indices,keys){
   return keys.flatMap(key=>{
     const pts=indices.map(i=>rows[i]?.daily?.[key]);
     if(!pts.length||pts.some(p=>!p))return [];
     const avg=pts[0].map((_,i)=>pts.every(p=>finite(p[i]))?pts.reduce((s,p)=>s+p[i],0)/pts.length:null);
-    return [{avg,pts}];
+    return [{avg,pts,key}];
   });
 }
 function total(values){
@@ -158,7 +191,7 @@ async function read(url,timeout=20000,text=false){
     return await (text?r.text():r.json());
   }finally{clearTimeout(timer);}
 }
-const api={model,relayRows,dates,total,rainModels,events,alerts,poll,snapshot,read,timestamp};
+const api={model,relayRows,coverage,dates,total,rainModels,events,alerts,poll,snapshot,read,timestamp};
 if(typeof module==='object')module.exports=api;
 else root.HazQuality=api;
 })(globalThis);

@@ -5,7 +5,7 @@ function sample(kind='rain'){
   const rain=kind==='rain', offset=rain?19800:0;
   const time=Q.dates(now,offset,rain?0:7,rain?7:10);
   const key=rain?'precipitation_sum_ecmwf_ifs025':'river_discharge';
-  return {latitude:30,longitude:79,utc_offset_seconds:offset,daily_units:{[key]:rain?'mm':'m³/s'},daily:{time,[key]:time.map((_,i)=>i)}};
+  return {latitude:30,longitude:79,timezone:rain?"Asia/Kolkata":"GMT",utc_offset_seconds:offset,daily_units:{[key]:rain?'mm':'m³/s'},daily:{time,[key]:time.map((_,i)=>i)}};
 }
 const rain='precipitation_sum_ecmwf_ifs025';
 test('preserve true zero, IST midnight and incomplete rainfall totals',()=>{
@@ -115,4 +115,50 @@ test('relay rejects stale and stripped copies and preserves provider units for a
   assert.equal(gap.partial,true);assert.equal(gap.rows[0].daily.precipitation_sum_icon_seamless[6],null);
   assert.throws(()=>Q.relayRows(good,good.points,now+4*3600000));
   assert.throws(()=>Q.relayRows({...good,r:[{daily:a.daily}]},good.points,now));
+});
+
+function envelope(){
+  const r=sample();
+  return {fetched:new Date(now).toISOString(),points:[[30,79]],r:[r]};
+}
+test('reject a missing or conflicting zone, a wrong point set, and provider errors',()=>{
+  for(const change of [j=>delete j.r[0].timezone,j=>j.r[0].timezone='UTC',
+    j=>j.points[0]=[30,78],j=>j.error=true,j=>j.r[0].daily_units[rain]='cm']){
+    const j=envelope();change(j);
+    assert.throws(()=>Q.relayRows(j,[[30,79]],now));
+  }
+  const j=envelope();
+  j.timezone=j.r[0].timezone;delete j.r[0].timezone;
+  assert.equal(Q.relayRows(j,j.points,now).rows[0].timezone,'Asia/Kolkata');
+});
+test('IST midnight across a year boundary selects dates from either eight-day response',()=>{
+  const n=Date.parse('2026-12-31T18:30:00Z');
+  for(const back of [0,1]){
+    const j=envelope(),d=j.r[0].daily;
+    j.fetched=new Date(n).toISOString();
+    d.time=Q.dates(n,19800,back,8-back);
+    d[rain]=d.time.map((_,i)=>i);
+    const r=Q.relayRows(j,j.points,n).rows[0];
+    assert.equal(r.daily.time[0],'2027-01-01');
+    assert.equal(r.daily.time[6],'2027-01-07');
+    assert.equal(Q.total(r.daily[rain]),21+7*back);
+  }
+});
+test('component times remain distinct and invalid service metadata gives no issue time',()=>{
+  const j=envelope(),ts=h=>new Date(now-h*3600000).toISOString();
+  j.service_runs=['ncep_gfs025','ncep_gfs013'].map((grid,i)=>({grid,model:'gfs_seamless',latest_run:ts(12-i*6),available:ts(2)}));
+  const read=()=>Q.relayRows(j,j.points,now).runs;
+  assert.deepEqual(read().map(x=>x.latest_run),[ts(12),ts(6)]);
+  j.service_runs[0].available=ts(-1);
+  assert.equal(read().length,1);
+  j.service_runs[1].available=ts(8);
+  assert.deepEqual(read(),[]);
+});
+test('coverage identifies the missing model, point count and date without losing zeros',()=>{
+  const rows=[sample(),sample()],models=[['ecmwf_ifs025','ECMWF'],['icon_seamless','ICON']];
+  rows[0].daily[rain][6]=null;
+  const info=Q.coverage(rows,models);
+  assert.deepEqual(info[0].missing,[{day:'2026-08-21',points:1}]);
+  assert.equal(info[1].missing.length,7);
+  assert.equal(info[1].missing[0].points,2);
 });

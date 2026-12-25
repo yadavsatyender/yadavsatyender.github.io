@@ -39,6 +39,8 @@ function judge(r){
   if(r.state==='loading')return 'loading';
   if(r.state==='invalid')return 'invalid';
   if(r.state!=='ok')return 'unavailable';
+  // Enforce known deadlines even when some model times are unknown.
+  if(Number.isFinite(r.expires_at_ms)&&Date.now()>r.expires_at_ms)return 'stale';
   if(r.ageFrom&&r.maxAge&&Date.now()-Date.parse(r.ageFrom)>r.maxAge)return 'stale';
   if(r.partial)return 'partial';
   if(r.empty)return 'empty';

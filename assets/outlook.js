@@ -1,10 +1,8 @@
 /* River outlook for eight Uttarakhand places. Shared by hub.html and himalaya.html.
    Usage: RiverOutlook(element, {hindi: true})
 
-   Rain: 7-day forecasts from three weather models (ECMWF, GFS, ICON via Open-Meteo), so readers can
-   see when the models disagree, averaged over sample points in each place's upstream basin
-   (assets/data/river-basins.json, built by tools/build_river_basins.py from HydroBASINS). The wettest
-   day is named with IMD's 24-hour rainfall terms, and how widespread it is with IMD's spatial terms.
+   Total precipitation includes the water equivalent of snow. Seven Indian calendar
+   days, averaged over sample points in each upstream basin for each model.
    River: GloFAS river flow (via the Open-Meteo flood API): the past week, then the next 10 days from
    the 51-member ensemble. Flow is compared with the model's own 1997-2025 history: the normal range
    for the time of year, and flood levels reached on average once in 2, 5 and 20 years
@@ -30,25 +28,20 @@ var SITES=[
 var PAST=7, AHEAD=10;
 var RELAY='https://himalaya-alerts.yadavsatyender.workers.dev';
 var MODELS=[['ecmwf_ifs025','ECMWF'],['gfs_seamless','GFS'],['icon_seamless','ICON']];
-/* IMD terminology for 24-hour rainfall, in mm (Forecasting SOP, IMD 2021, p. 25) */
-var IMD=[[204.5,'Extremely heavy rain',3],[115.6,'Very heavy rain',2],[64.5,'Heavy rain',1],[15.6,'Moderate rain',0]];
-function imd(v){for(var i=0;i<IMD.length;i++)if(v>=IMD[i][0])return IMD[i];return null;}
-/* IMD terms for how widespread rain is, by share of stations (Forecasting SOP, IMD 2021, p. 24); here the share of forecast points */
-function spread(f){return f<=0.25?'Isolated':f<=0.5?'Scattered':f<=0.75?'Fairly widespread':'Widespread';}
+// Retain the existing 24-hour amount bands, without inferring the precipitation phase.
+const AMOUNTS=[204.5,115.6,64.5,15.6];
 var FLOOD=['20','5','2'];
 
 /* ---------- Data status (assets/srcstatus.js) ----------
-   Forecast issue times come from Open-Meteo's metadata API (open-meteo.com/en/docs/model-updates):
-   the latest run of each model on Open-Meteo, when it became available, and how often it updates.
-   A copy fetched before that run was available holds an earlier run, which is then said as such. */
+   Service run times are context only. The response has no per-value issue time. */
 var MIN=6e4, H=36e5;
 var META={ecmwf:['https://api.open-meteo.com/data/ecmwf_ifs025/static/meta.json'],
   gfs:['https://api.open-meteo.com/data/ncep_gfs025/static/meta.json','https://api.open-meteo.com/data/ncep_gfs013/static/meta.json'],
   icon:['https://api.open-meteo.com/data/dwd_icon/static/meta.json'],
   glofas:['https://flood-api.open-meteo.com/data/glofas_forecast_v4/static/meta.json']};
 var RUNNAME={ecmwf:'ECMWF IFS run',gfs:'GFS run',icon:'ICON run',glofas:'GloFAS run'};
-function getMeta(){
-  var keys=Object.keys(META),out={};
+function getMeta(keys){
+  var out={};
   return Promise.all(keys.map(function(k){
     return Promise.all(META[k].map(function(u){return Q.read(u).catch(function(){return null;});}))
       .then(function(ms){
@@ -174,38 +167,45 @@ function status(R,c,hindi){
   return html;
 }
 
-/* Rain cell. R.models: one entry per weather model, each {avg: basin-average rain per day,
-   pts: rain per day at each sample point}. Shows the 7-day basin average (one number if the models
-   agree, else their range) and the most severe IMD category any model gives on any day, with how
-   widespread it is (IMD's spatial terms, from the share of sample points; only with 4 or more points). */
-function rainCell(R){
+// Summarise complete models only. The daily bars can include shorter series.
+function rainCell(R,place){
   const complete=R.models.filter(m=>Q.total(m.avg)!==null);
   const coverage=R.models.map(m=>m.avg.filter(Number.isFinite).length);
-  if(!complete.length)return '<span class="lvl">Incomplete · '+Math.max(...coverage)+'/7 days at best. Total withheld.</span>';
-  R={...R,models:complete};
+  const modelName=m=>MODELS[rainKeys.indexOf(m.key)][1];
+  const detail='<details><summary aria-label="Model totals for '+esc(place)+'">Model totals</summary>'+MODELS.map(([id,name])=>{
+    const m=R.models.find(m=>m.key==='precipitation_sum_'+id);
+    const total=m?Q.total(m.avg):null;
+    return '<span class="lvl">'+name+' · '+(total===null?
+      (m?m.avg.filter(Number.isFinite).length:0)+'/7 days, withheld':total.toFixed(1)+' mm')+'</span>';
+  }).join('')+'</details>';
+  if(!complete.length)return '<span class="lvl">Incomplete · '+Math.max(...coverage)+'/7 days at best. Total withheld.</span>'+detail;
   const tots=complete.map(m=>Q.total(m.avg));
   var lo=Math.min.apply(null,tots),hi=Math.max.apply(null,tots),mid=median(tots);
   var agree=hi-lo<=Math.max(5,0.3*hi);
   var s='<b class="rt">'+(agree?Math.round(mid)+' mm':Math.round(lo)+'–'+Math.round(hi)+' mm')+'</b>';
-  if(complete.length!==MODELS.length)s+='<span class="lvl">Partial · '+complete.length+'/'+MODELS.length+' complete models</span>';
+  if(complete.length!==MODELS.length)s+='<span class="lvl">Partial · '+complete.length+'/3 complete · '+complete.map(modelName).join(', ')+'</span>';
   if(!agree)s+='<span class="lvl">Models differ</span>';
-  var best=null,bd=0,bf=0;
-  R.models.forEach(function(m){
-    R.t.forEach(function(_,k){
-      var vals=m.pts.map(function(p){return p[k];}).filter(function(v){return v!=null;});
-      if(!vals.length)return;
-      var top=imd(Math.max.apply(null,vals)); if(!top)return;
-      var f=vals.filter(function(v){return v>=top[0];}).length/vals.length;
-      if(!best||top[2]>best[2]||(top[2]===best[2]&&f>bf)){best=top;bd=k;bf=f;}
+  let best=null;
+  for(const model of complete){
+    R.t.forEach((date,i)=>{
+      const values=model.pts.map(p=>p[i]);
+      const band=AMOUNTS.find(n=>values.some(v=>v>=n));
+      if(!band)return;
+      const count=values.filter(v=>v>=band).length;
+      if(!best||band>best.band||(band===best.band&&count>best.count)){
+        best={date,band,count,n:values.length,name:modelName(model)};
+      }
     });
-  });
-  if(best){
-    var count=R.models.filter(function(m){return m.pts.some(function(p){return p[bd]!=null&&p[bd]>=best[0];});}).length;
-    var n=R.models[0].pts.length;
-    var label=n>=4?spread(bf)+' '+best[1].charAt(0).toLowerCase()+best[1].slice(1):best[1];
-    s+='<span class="lvl'+(best[2]>=1?' hi':'')+'">'+label+' '+day(R.t[bd])+(count<R.models.length?' <span class="nw">('+count+' of '+R.models.length+' models)</span>':'')+'</span>';
   }
-  return s;
+  if(best){
+    const i=R.t.indexOf(best.date);
+    // Models with at least one point at this amount on the same day.
+    const reach=complete.filter(m=>m.pts.some(p=>p[i]>=best.band)).length;
+    const where=best.n===1?'':best.count===best.n?(best.n===2?' at both points':' at all '+best.n+' points'):' at '+best.count+' of '+best.n+' points';
+    s+='<span class="lvl'+(best.band>=64.5?' hi':'')+'">'+day(best.date)+': '+best.band+' mm or more'+where+' ('+best.name+')'+
+      (complete.length>1?'. Reached by '+(reach===complete.length?(reach===2?'both':'all '+reach):reach+' of '+complete.length)+' models':'')+'</span>';
+  }
+  return s+detail;
 }
 
 /* Map: each place's own part of the upstream basins (HydroBASINS, generalised), shaded by its river
@@ -232,7 +232,7 @@ function forecastRows(kind,data,n,now){
   const result=Q.model([].concat(data),kind,n,now);
   return {r:result.rows,partial:result.partial,at:new Date().toISOString()};
 }
-async function rainfall(b,now){
+async function rainfall(b,now,onDirect){
   const pts=[], index=new Map();
   function add(p){
     const key=p.join(',');
@@ -243,8 +243,7 @@ async function rainfall(b,now){
   const upstream=SITES.map(s=>b?.places.find(p=>p.name===s.n)?.points);
   const basins=upstream.every(list=>list?.length);
   const map=basins?upstream.map(list=>list.map(add)):null;
-  /* Eight days, not seven: Open-Meteo starts from the UTC date, so between midnight and 05:30 IST a
-     seven-day answer lacks the seventh Indian day. Only the seven days from today in India are used. */
+  // Request a buffer day, then select seven explicit Indian dates from the response.
   function query(list){
     return 'https://api.open-meteo.com/v1/forecast?latitude='+list.map(p=>p[0]).join(',')+
       '&longitude='+list.map(p=>p[1]).join(',')+'&daily=precipitation_sum&forecast_days=8&timezone=Asia%2FKolkata&models='+MODELS.map(m=>m[0]).join(',');
@@ -253,19 +252,21 @@ async function rainfall(b,now){
   if(basins){
     try{
       const j=await Q.read(RELAY+'/rain');
-      const {rows,partial}=Q.relayRows(j,pts);
-      return {at:new Date().toISOString(),r:rows,partial,map,basins,via:'relay',fetched:j.fetched};
+      const {rows,partial,runs}=Q.relayRows(j,pts);
+      return {at:new Date().toISOString(),r:rows,partial,map,basins,via:'relay',fetched:j.fetched,runs};
     }catch(e){
       reason='Relay unavailable or incomplete. ';
-      if(e.message==='Invalid location or timezone'||e.message==='Unexpected or unknown unit'){
+      if(e.message==='Missing or inconsistent Indian timezone'||e.message==='Invalid location or timezone'||e.message==='Unexpected or unknown unit'){
         reason='Relay lacks verifiable grid, timezone or unit metadata. ';
       }
     }
+    onDirect();
     try{
       const r=forecastRows('rain',await Q.read(query(pts)),pts.length,now);
       return {...r,map,basins,via:'direct',reason};
     }catch(e){reason+='Basin coverage unavailable. ';}
   }
+  if(!basins)onDirect();
   return {...forecastRows('rain',await Q.read(query(places)),places.length,now),
     via:'places',partial:true,reason:reason+'Point forecasts only.',map:places.map((_,i)=>[i])};
 }
@@ -276,7 +277,7 @@ function render(el,opt={}){
   const box=document.createElement('div');
   el.after(box);
   const SS=SourceStatus(box,{id:opt.hindi?'outlook-himalaya':'outlook'});
-  const store=Q.snapshot(), labels={rain:'Rain forecast',flow:'GloFAS river flow',ens:'GloFAS ensemble'};
+  const store=Q.snapshot(), labels={rain:'Total precipitation',flow:'GloFAS river flow',ens:'GloFAS ensemble'};
   const keys=Object.keys(labels);
   for(const k of keys)SS.set(k,{name:labels[k],state:'loading'});
   let lastDay='', shown=null;
@@ -287,8 +288,11 @@ function render(el,opt={}){
     const requestDay=dayKey();
     const basins=local('river-basins.json?v=1');
     const river=async k=>forecastRows(k,await Q.read(base+(k==='flow'?'&past_days='+PAST:'&ensemble=true')),SITES.length,now);
-    const [bas,cl,meta,results]=await Promise.all([basins,local('river-climate.json?v=3'),
-      getMeta().catch(()=>({})),Promise.allSettled([basins.then(b=>rainfall(b,now)),river('flow'),river('ens')])]);
+    let directMeta;
+    const onDirect=()=>{directMeta=getMeta(['ecmwf','gfs','icon']).catch(()=>({}));};
+    const [bas,cl,flowMeta,results]=await Promise.all([basins,local('river-climate.json?v=3'),
+      getMeta(['glofas']).catch(()=>({})),Promise.allSettled([basins.then(b=>rainfall(b,now,onDirect)),river('flow'),river('ens')])]);
+    const meta={...flowMeta,...await directMeta};
     if(dayKey()!==requestDay)return;
     const current={};
     for(const [i,k] of keys.entries()){
@@ -302,7 +306,13 @@ function render(el,opt={}){
       const times=[],pairs=[];
       if(x.fetched){times.push(['Relay fetched',stamp,'retrieved']);pairs.push([stamp,3*H]);}
       // Model-wide metadata describes the service, not a guaranteed issue time for this payload.
-      const models=rain?['ecmwf','gfs','icon']:['glofas'];
+      const models=x.fetched?[]:rain?['ecmwf','gfs','icon']:['glofas'];
+      const runs=x.runs||[];
+      // Match the service snapshot to the retrieved copy. Do not attach later runs to it.
+      for(const m of runs){
+        times.push([m.label+' (service at retrieval)',m.latest_run,'model']);
+        pairs.push([m.latest_run,18*H]);
+      }
       for(const id of models){
         const m=meta[id];
         if(!m||!Number.isFinite(m.init)||!Number.isFinite(m.avail)||m.avail<m.init||
@@ -311,7 +321,8 @@ function render(el,opt={}){
         times.push([RUNNAME[id]+' (service metadata)',iso,'model']);
         pairs.push([iso,3*m.every]);
       }
-      const incompleteTime=times.filter(t=>t[2]==='model').length!==models.length;
+      const splitGfs=new Set(runs.filter(m=>m.model==='gfs_seamless').map(m=>Date.parse(m.latest_run))).size>1;
+      const incompleteTime=x.fetched?runs.length!==4||splitGfs:times.filter(t=>t[2]==='model').length!==models.length;
       const w=worst(pairs);
       const valid=days.slice(k==='flow'?PAST:0);
       times.push(['Requested dates',span(valid,rain?'IST':'UTC'),'valid']);
@@ -320,12 +331,21 @@ function render(el,opt={}){
         count:rain?x.r.length+' locations':SITES.length+' river sites',
         ageFrom:w?.from,maxAge:w?.max,forecast_valid_time:valid,
         note:(x.reason||'')+(x.partial?'Partial coverage. ':'')+'The latest service run does not identify the run used for each value.'};
+      if(pairs.length)row.expires_at_ms=Math.min(...pairs.map(([ts,limit])=>Date.parse(ts)+limit));
+      if(rain){
+        row.model_coverage=Q.coverage(x.r,MODELS);
+        if(x.fetched)row.relay_service_runs=runs;
+        for(const {name,missing} of row.model_coverage){
+          if(missing.length)row.note+=' '+name+' missing at '+missing.map(m=>m.points+'/'+x.r.length+' points on '+m.day).join(', ')+'.';
+        }
+        if(splitGfs)row.note+=' The two GFS grids report different initialisation times.';
+      }
       if(w&&Date.now()-Date.parse(w.from)>w.max){
         row.note+=' Stale forecast excluded.';SS.set(k,row);continue;
       }
       if(incompleteTime){
         row.ageFrom=null;row.maxAge=null;
-        row.note+=' Some model times are unavailable.';
+        if(!splitGfs||runs.length<4)row.note+=' Some model times are unavailable.';
       }
       if(!store.put(k,x,Date.parse(stamp))){
         SS.set(k,{name,state:'invalid',note:'Older copy rejected.'});continue;
@@ -398,12 +418,12 @@ function drawOutlook(el,opt,rain,flow,ens,cl,bas,now){
       return {s,R,c,mid,top};
     });
     var basin=!!(rain&&rain.basins);
-    var h='<table class="sites"><thead><tr><th>Place</th><th class="hide-s hide-m">Daily rain'+(basin?' upstream':'')+'</th><th class="num">'+(basin?'Rain upstream, 7 days':'Rain, 7 days')+'</th><th>River, past week and next 10 days</th><th class="num">River today (UTC)</th></tr></thead><tbody>';
+    var h='<table class="sites"><thead><tr><th>Place</th><th class="hide-s hide-m">Daily precipitation'+(basin?' upstream':'')+'</th><th class="num">'+(basin?'Upstream precipitation, 7 days':'Precipitation, 7 days')+'</th><th>River, past week and next 10 days</th><th class="num">River today (UTC)</th></tr></thead><tbody>';
     rows.forEach(function(o){
       var R=o.R,q=R.q;
       h+='<tr><td class="place"><b>'+esc(o.s.n)+'</b><i>'+esc(o.s.r)+'</i>'+(o.s.note?'<span class="caveat">'+esc(o.s.note)+'</span>':'')+'</td>'
         +'<td class="hide-s hide-m">'+(o.mid.length?bars(o.mid,o.top,Math.max(maxR,10)):'')+'</td>'
-        +'<td class="num rain" data-label="'+(basin?'Rain upstream, 7 days':'Rain, 7 days')+'">'+(R.rain.models.length?rainCell({t:R.rain.t,models:R.rain.models}):'<span class="lvl">Rain forecast unavailable right now</span>')+'</td>'
+        +'<td class="num rain" data-label="'+(basin?'Upstream precipitation, 7 days':'Precipitation, 7 days')+'">'+(R.rain.models.length?rainCell({t:R.rain.t,models:R.rain.models},o.s.n):'<span class="lvl">Precipitation unavailable</span>')+'</td>'
         +'<td class="chart">'+(q.some(Number.isFinite)?riverLine(R,o.c):'<span class="muted">No data</span>')+'</td>'
         +'<td class="num flow">'+(q[R.today]!=null?'<b class="rt">'+Math.round(q[R.today])+' m³/s</b>'+status(R,o.c,opt.hindi):'<span class="lvl">Today unavailable</span>')+'</td></tr>';
     });
@@ -424,10 +444,11 @@ function drawOutlook(el,opt,rain,flow,ens,cl,bas,now){
       +'</p>'
       +'<p class="sans note"><strong>Not a flash-flood warning.</strong> This model of large rivers misses floods from cloudbursts, debris flows and lake outbursts: during the 2013 Kedarnath disaster its flow at Rudraprayag stayed below its 2-year level. <a href="hazcade-methods.html#past-floods">How the outlook did in past disasters</a>. For warnings, follow IMD and the Uttarakhand State Disaster Management Authority.</p>'
       +'<details class="muted sans note credit"><summary data-track="How the outlook is made">How this outlook is made</summary><p>'
-      +(basin?'Rain is averaged over the whole upstream basin of each place (HydroBASINS, Lehner and Grill 2013), sampled every 0.25°, because a river responds to rain over its whole basin. ':'')
-      +'<span class="hide-s hide-m">Rain bars share one scale across places: dark is the middle of three weather models (ECMWF, GFS, ICON), pale the highest. </span>'
-      +'Rain terms follow the India Meteorological Department\'s 24-hour categories, and its terms for how widespread rain is (isolated, scattered, fairly widespread, widespread), applied here to the share of forecast points in the basin rather than of rain gauges; IMD counts days to 08:30 IST, these are calendar days. '
-      +'Model rain is an average over each grid cell (about 10 to 25 km), so it can understate local downpours. '
+      +(basin?'We average the upstream sample points on a 0.25° grid inside each HydroBASINS catchment. ':'')
+      +'<span class="hide-s hide-m">Daily bars show the median and highest available model averages on one scale. </span>'
+      +'Seven-day totals use complete models only. Total precipitation includes the water equivalent of snow. '
+      +'The daily amount highlights the highest threshold reached by a complete model and the number of points reaching it in that model, then how many complete models reach it anywhere in the basin that day. '
+      +'Grid averages can hide intense local downpours. '
       +'River flow is modelled by GloFAS for the nearest main-river grid cell (about 5 km), not measured at a gauge. Flood levels are the flows the same model reaches on average once in 2, 5 and 20 years, '
       +'estimated from its 1997 to 2025 record; they are not official danger levels. '
       +'GloFAS issues one forecast a day. Data status gives retrieval times and model metadata where available. <a href="hazcade-methods.html#outlook">Full method and limits</a>.</p></details>'

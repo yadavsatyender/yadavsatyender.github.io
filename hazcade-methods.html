@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Hazcade works: methods, sources and limits | Hazcade</title>
-<meta name="description" content="What Hazcade includes, how each dataset and citation is checked, how the live rain, river and hazard views are calculated, and what they cannot tell you.">
+<meta name="description" content="What Hazcade includes, how each dataset and citation is checked, how the live precipitation, river and hazard views are calculated, and what they cannot tell you.">
 <meta name="theme-color" content="#F2F5F4">
 <link rel="canonical" href="https://yadavsatyender.github.io/hazcade-methods.html">
 <meta property="og:title" content="How Hazcade works: methods, sources and limits">
@@ -94,7 +94,7 @@ article li{margin:0 0 .35em}
           <li><a href="#include">What gets in</a></li>
           <li><a href="#checks">How each entry is checked</a></li>
           <li><a href="#versions">Versions and corrections</a></li>
-          <li><a href="#outlook">River and rain outlook</a> (<a href="#past-floods">checked against past disasters</a>)</li>
+          <li><a href="#outlook">River and precipitation outlook</a> (<a href="#past-floods">checked against past disasters</a>)</li>
           <li><a href="#pulse">Global hazard pulse</a></li>
           <li><a href="#himalaya">Indian Himalaya page</a></li>
           <li><a href="#freshness">Freshness and data status</a></li>
@@ -109,13 +109,13 @@ article li{margin:0 0 .35em}
         <p>Hazcade is three things:</p>
         <ul>
           <li><strong>A curated catalogue</strong> of open datasets, each with how to get it, its licence and, where one exists, the reference its makers ask you to cite.</li>
-          <li><strong>Live views</strong> built from public feeds and models: a rain and river outlook for eight places in Uttarakhand, a global hazard pulse, and official alerts for the Indian Himalaya.</li>
+          <li><strong>Live views</strong> built from public feeds and models: a precipitation and river outlook for eight places in Uttarakhand, a global hazard pulse, and official alerts for the Indian Himalaya.</li>
           <li><strong>Archived releases</strong> of the catalogue on Zenodo, each with a DOI, so a study can cite the exact list it used.</li>
         </ul>
         <div class="notice">
           <p><strong>Hazcade is not a warning service.</strong> Nothing on it is an official forecast or warning. In India, follow the India Meteorological Department, the Central Water Commission and your State Disaster Management Authority; elsewhere, your national services.</p>
         </div>
-        <p>Hazcade runs no hazard model of its own. The live views show other organisations' data and models, with two simple calculations described below: averaging forecast rain over a river basin, and estimating flood levels from a model's own flow history. Listing a dataset is not a judgement that it suits every purpose, and listing does not mean its provider endorses Hazcade.</p>
+        <p>Hazcade runs no hazard model of its own. The live views show other organisations' data and models, with two simple calculations described below: averaging forecast precipitation over a river basin, and estimating flood levels from a model's own flow history. Listing a dataset is not a judgement that it suits every purpose, and listing does not mean its provider endorses Hazcade.</p>
       </section>
 
       <section id="who" data-track-section="Methods: who">
@@ -176,15 +176,16 @@ article li{margin:0 0 .35em}
       </section>
 
       <section id="outlook" data-track-section="Methods: outlook">
-        <h2>River and rain outlook</h2>
+        <h2>River and precipitation outlook</h2>
         <p>The outlook on the Hazcade and Indian Himalaya pages covers eight places on Uttarakhand's main rivers: Tapovan, Joshimath, Rudraprayag, Uttarkashi, Devprayag, Barkot, Bageshwar and Dharchula.</p>
-        <h3>Rain</h3>
+        <h3>Total precipitation</h3>
         <ul>
-          <li>Seven-day forecasts from three global weather models, ECMWF IFS, NOAA GFS and DWD ICON, served by Open-Meteo (Zippenfenig, 2024). Showing three models lets you see when they disagree; the page shows the middle value and the highest.</li>
-          <li>A river responds to rain over its whole upstream basin, so rain is averaged over points every 0.25° inside each place's basin. Basins come from HydroBASINS level 10 (Lehner and Grill, 2013).</li>
-          <li>The wettest day is named with the India Meteorological Department's 24-hour categories: moderate rain from 15.6 mm, heavy from 64.5 mm, very heavy from 115.6 mm, extremely heavy from 204.5 mm (IMD, 2021). How widespread rain is uses IMD's terms (isolated, scattered, fairly widespread, widespread), applied to the share of forecast points in the basin rather than of rain gauges.</li>
-          <li>The hourly relay is shared across visitors. Missing, stale or incomplete copies prompt a direct <a href="https://open-meteo.com/en/docs">Open-Meteo forecast</a> request. When only site forecasts are available the table no longer describes them as upstream averages.</li>
-          <li>Rainfall uses Indian calendar days and millimetres. An average requires every intended sample point for that model and day. We preserve true zeros. Only models with all seven days at all points contribute to totals and intensity terms. Soon after midnight in India, a model whose latest run ends before the seventh day is left out until its next run. Missing models are disclosed. Daily bars use the available complete daily averages. Their model coverage can vary by day.</li>
+          <li>The <a href="https://open-meteo.com/en/docs">Open-Meteo Forecast API</a> variable <code>precipitation_sum</code> includes rain, showers and the water equivalent of snowfall. A high total in a cold basin can include snow stored on the ground. It cannot tell us how much water immediately reaches a river.</li>
+          <li>For ECMWF IFS, GFS and ICON we select seven Indian calendar dates starting today. Each daily mean gives equal weight to the intended sample points on a 0.25° grid inside the upstream HydroBASINS catchment (Lehner and Grill, 2013). The provider may select a nearby grid cell. Samples can share returned coordinates.</li>
+          <li>Each model needs every point on all seven days to contribute to the total. Zero is valid. A gap excludes that model from the total and threshold summary. Daily bars use the median and maximum of models complete on that day. Expand Model totals to see individual coverage.</li>
+          <li>When the spread is at most the larger of 5 mm and 30% of the highest total, the table shows the median. Otherwise it shows the range. This display rule does not estimate uncertainty. With two models the median is their mean.</li>
+          <li>Daily amounts are marked at 15.6, 64.5, 115.6 and 204.5 mm, the limits of the India Meteorological Department's 24-hour rainfall categories (IMD, 2021). We show the highest threshold reached by any complete model, favouring the largest number of points and then the first match, and how many complete models reach it at one or more points that day. These are total precipitation amounts over calendar days. They do not establish an IMD rain category, warning or probability.</li>
+          <li>Missing, expired or malformed relay copies trigger a direct request. A structurally valid copy can contain missing values. If basin retrieval fails, the table identifies site estimates separately.</li>
         </ul>
         <h3>River flow</h3>
         <ul>
@@ -196,7 +197,7 @@ article li{margin:0 0 .35em}
         </ul>
         <h3>What the outlook cannot tell you</h3>
         <ul>
-          <li>Rain is a model average over a basin. Cloudbursts and local downpours, which drive many Himalayan floods and landslides, can be far heavier than any model shows.</li>
+          <li>The basin estimate is a mean of model samples. Cloudbursts and local downpours, which drive many Himalayan floods and landslides, can be far heavier than any model shows.</li>
           <li>River flow is modelled, not measured. A 5 km grid cell may not represent a particular reach in steep, narrow valleys, and flows are not adjusted to local gauges.</li>
           <li>The 2-, 5- and 20-year levels are the model's own statistics, not the official warning or danger levels set by the Central Water Commission.</li>
           <li>The outlook has not been verified against observed river levels in Uttarakhand.</li>
@@ -276,14 +277,14 @@ article li{margin:0 0 .35em}
             <tr><th scope="row">GDACS, through the relay</th><td>The relay fetches GDACS every 30 minutes and keeps the last good copy, with its fetch time</td><td>90 minutes since fetched</td></tr>
             <tr><th scope="row">GDACS, read directly</th><td>No schedule or feed time published</td><td>Freshness unknown</td></tr>
             <tr><th scope="row">NASA EONET, NWS via IEM, BIPAD, NVE</th><td>No feed generation time in these responses</td><td>Freshness unknown</td></tr>
-            <tr><th scope="row">Rain forecast (ECMWF, GFS, ICON)</th><td>The relay copy is refreshed every hour; each model runs every 6 hours (<a href="https://open-meteo.com/en/docs/model-updates">Open-Meteo model updates</a>)</td><td>3 hours since the copy was fetched, or 18 hours since a model run</td></tr>
+            <tr><th scope="row">Precipitation forecast (ECMWF, GFS, ICON)</th><td>The relay copy is refreshed every hour; each model runs every 6 hours (<a href="https://open-meteo.com/en/docs/model-updates">Open-Meteo model updates</a>)</td><td>3 hours since the copy was fetched, or 18 hours since a model run</td></tr>
             <tr><th scope="row">GloFAS river flow and ensemble</th><td>One forecast a day (Open-Meteo model updates)</td><td>3 days since the run</td></tr>
           </tbody>
         </table>
-        <p>The <a href="https://open-meteo.com/en/docs/model-updates">latest service run</a> is an age indicator. It cannot prove the exact run behind a particular response. Open-Meteo advises allowing ten minutes for servers to agree. Hazcade reports service metadata separately and leaves the exact issue time unset unless supplied. GFS metadata requires both grids to agree. Forecast validity dates describe the requested window. Gaps stay missing.</p>
+        <p>The <a href="https://open-meteo.com/en/docs/model-updates">latest service run</a> is an age indicator. It cannot prove the exact run behind a particular response. Open-Meteo advises allowing ten minutes for servers to agree. Hazcade reports service metadata separately and leaves the exact issue time unset unless supplied. For relay responses the status panel lists service runs recorded at retrieval, including separate GFS grids. Different GFS times leave overall freshness uncertain. A known expiry still applies. Direct requests use current service metadata and omit a combined GFS time when the grids disagree. Forecast validity dates describe the requested window. Gaps stay missing.</p>
         <p>The <a href="https://www.gdacs.org/Documents/2025/GDACS_API_quickstart_v2.pdf">GDACS service</a> is tried directly before the relay. USGS event counts must agree with the received feature list before duplicate IDs are resolved. Report age and event occurrence are separate. Quiet periods alone do not indicate a broken feed.</p>
         <p>GDACS gives its event times without a time zone. They are read as UTC, which matches the times GDACS publishes, marked GMT, in its RSS feed.</p>
-        <p>The tab keeps usable snapshots in memory until it closes or reloads. On failure, previous successful check times remain visible and old values are excluded from current summaries. The GDACS and rainfall relays may keep copies between visits, in line with the <a href="privacy.html">privacy note</a>.</p>
+        <p>The tab keeps usable snapshots in memory until it closes or reloads. On failure, previous successful check times remain visible and old values are excluded from current summaries. The GDACS and precipitation relays may keep copies between visits, in line with the <a href="privacy.html">privacy note</a>.</p>
         <p>Data status checks how old Hazcade's copy is against each provider's own schedule. It cannot tell whether a provider has missed an event or published late, and it is not a measure of forecast accuracy.</p>
       </section>
 
@@ -328,7 +329,7 @@ article li{margin:0 0 .35em}
           <li>Zippenfenig, P. (2024). <em>Open-Meteo.com Weather API</em> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.7970649">https://doi.org/10.5281/zenodo.7970649</a></li>
         </ol>
         <p>Every dataset's own references are on its entry in the <a href="hub.html#catalogue">catalogue</a>.</p>
-        <p class="muted">Last updated 24 December 2026. Spotted something wrong on this page? <a href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml&amp;dataset=How%20Hazcade%20works%20page">Report a correction</a>.</p>
+        <p class="muted">Last updated 25 December 2026. Spotted something wrong on this page? <a href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml&amp;dataset=How%20Hazcade%20works%20page">Report a correction</a>.</p>
       </section>
     </article>
   </main>

@@ -20,6 +20,9 @@
 .sites .rt{display:block;font-weight:600}
 .sites td.flow{min-width:12em}
 .sites td.flow .lvl,.sites td.rain .lvl{white-space:normal}
+.sites td.rain details{font-size:.8rem;white-space:normal}
+.sites td.rain details summary{cursor:pointer;color:var(--scree);padding:4px 0}
+.sites td.rain details .lvl{display:block}
 .note{font-size:.82rem;margin-top:6px}
 .state-msg{font-family:var(--sans);font-size:.92rem;color:var(--scree);background:var(--paper);border:1px dashed var(--contour-major);border-radius:6px;padding:14px 16px;margin:0 0 14px}
 .sites .lvl[lang=hi]{font-family:var(--sans);margin-top:0}

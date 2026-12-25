@@ -1,6 +1,6 @@
 # Hazcade quality checks
 
-This change targets the public website at revision `5e7ea5b2afa6ed58d95eee18f48e851c94e654b9`. Review the patch in a fresh checkout or a clean worktree. Do not replace newer edits with a snapshot.
+This change targets the public website at revision `e1f7039908f539891301694e9cf8fe549ccf88e8`. Review the patch in a fresh checkout or a clean worktree. Do not replace newer edits with a snapshot.
 
 ## Preview and test locally
 
@@ -44,9 +44,9 @@ The external check uses bounded workers and request sizes. Large-provider scans 
 
 The rainfall relay's source is kept outside this repository. Each row of its `/rain` answer carries the coordinates Open-Meteo returned, the time zone, the UTC offset and the units, next to the daily values. `HazQuality.relayRows(envelope, expectedPoints)` refuses a copy that lacks any of these, is older than three hours or misses a point. The page then asks Open-Meteo directly, and the eight named points if that fails too. Direct requests count as one call per point, so a refused relay copy raises provider traffic for every visitor.
 
-The relay checks each Open-Meteo answer before it replaces the stored copy, and `fetched` is the time that answer arrived. `service_runs` lists the latest model runs Open-Meteo reported at that moment. It does not prove which run produced a value.
+The relay checks each Open-Meteo answer before it replaces the stored copy (point count and order, coordinates, time zone, units, dates and values), and `fetched` is the time that answer arrived. These checks have their own tests, kept with the relay's source. `service_runs` lists the latest model runs Open-Meteo reported at that moment. It does not prove which run produced a value.
 
-Both the relay and the direct request ask for eight days. Open-Meteo starts from the UTC date, so between midnight and 05:30 in India a seven-day answer lacks the seventh Indian day. The page uses the seven days from today in India. A model whose latest run ends earlier has no value for the last day. That gap stays a gap, the model is left out of the total and the page says so.
+Both the relay and the direct request ask for eight days. The extra day covers responses that begin one date earlier than today in India. Align by the returned date strings, since a response can also start today. The page uses the seven days from today in India. The reported variable is total precipitation including the water equivalent of snow. A missing final day does not by itself identify the cause. That gap stays a gap, the model is left out of the total and the page says so.
 
 ## Interpretation limits
 
