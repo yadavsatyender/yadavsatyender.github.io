@@ -240,6 +240,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
 .posts p{margin:0;font-size:.98rem;color:var(--scree)}
 /* Hazcade logo: one file per mode, swapped on the site's data-theme switch */
 .hub-logo{line-height:0}
+.hub-go{display:flex;flex-wrap:wrap;gap:10px}
 .hub-logo img{display:block;height:48px;width:auto;max-width:100%}
 :root[data-theme="dark"] .hub-logo .logo-on-light,:root:not([data-theme="dark"]) .hub-logo .logo-on-dark{display:none}
 .hubteaser{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -371,6 +372,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
     <div class="news" data-track-section="News" role="region" aria-labelledby="news-h">
       <h2 id="news-h">News</h2>
       <ol class="news-list">
+        <li><time datetime="2026-12-26">26 Dec 2026</time><p>Hazcade now has its own website, with the full dataset catalogue and a research guide. <a href="https://hazcade.org/">Visit hazcade.org</a></p></li>
         <li><time datetime="2026-12-23">23 Dec 2026</time><p>Our review of adaptation measures for sustainable rainfed agriculture is now published in <i>Plant-Environment Interactions</i>. <a href="https://doi.org/10.1002/pei3.70273">Read the review</a></p></li>
         <li><time datetime="2026-12-19">19 Dec 2026</time><p>Hazcade's catalogue of 101 open datasets archived on Zenodo with a permanent DOI. <a href="hub.html#cite">How to cite it</a></p></li>
         <li><time datetime="2026-12">Dec 2026</time><p>The ICL Research Assistant now covers Volume 5, Issue 1 of the series: 223 articles. <a href="https://unescodrr.github.io/iclarticles/">Try the assistant</a></p></li>
@@ -728,7 +730,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
         <div>
           <h2 id="hub-h" class="hub-logo" style="margin-bottom:18px"><img class="logo-on-light" src="assets/hazcade-logo-light-bg.svg?v=1" alt="Hazcade" width="180" height="48"><img class="logo-on-dark" src="assets/hazcade-logo-dark-bg.svg?v=1" alt="Hazcade" width="180" height="48"></h2>
           <p>Open data for hydroclimatic extremes and multi-hazard risk: a curated catalogue of hazard, exposure and vulnerability data with checked citations, licences and Earth Engine snippets, and a live watch of hazards worldwide and in the Indian Himalaya.</p>
-          <p><a class="btn" href="hub.html">Open Hazcade</a></p>
+          <p class="hub-go"><a class="btn" href="https://hazcade.org/">Visit hazcade.org</a> <a class="btn ghost" href="hub.html#live">Live watch on this site</a></p>
         </div>
         <div class="stats" id="hub-stats" aria-label="Hazcade at a glance">
           <div><b id="hs-n">117</b><span>datasets</span></div>
