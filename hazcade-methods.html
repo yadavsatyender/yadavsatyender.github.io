@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yadavsatyender.github.io/hazcade-methods.html">
 <meta property="og:site_name" content="Hazcade">
-<meta property="og:image" content="https://yadavsatyender.github.io/og-image.png?v=2">
+<meta property="og:image" content="https://yadavsatyender.github.io/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hazcade: open data for hydroclimatic extremes and multi-hazard risk">
@@ -78,11 +78,11 @@ article li{margin:0 0 .35em}
       <p class="lede">Hazcade brings together open data on floods, landslides, glacial lake outburst floods, drought and multi-hazard risk, and shows live views built from other organisations' open data. This page explains what it includes, how each entry is checked, how the live views are calculated, and what they cannot tell you.</p>
 
       <ul class="glance" aria-label="The catalogue at a glance">
-        <li><b id="g-n">117</b>datasets</li>
-        <li><b id="g-cite">90</b>with references checked against Crossref or DataCite</li>
-        <li><b id="g-lic">116</b>with licence or terms recorded</li>
+        <li><b id="g-n">128</b>datasets</li>
+        <li><b id="g-cite">96</b>with references checked against Crossref or DataCite</li>
+        <li><b id="g-lic">127</b>with licence or terms recorded</li>
         <li><b id="g-gee">35</b>with an Earth Engine ID</li>
-        <li><b id="g-api">12</b>with API guidance</li>
+        <li><b id="g-api">14</b>with API guidance</li>
       </ul>
       <p class="asof">Counts are read from the live catalogue each time this page opens. Current archived version: 1.0, released 19 December 2026, <a href="https://doi.org/10.5281/zenodo.25413018">doi:10.5281/zenodo.25413018</a>.</p>
 
@@ -125,11 +125,12 @@ article li{margin:0 0 .35em}
 
       <section id="scope" data-track-section="Methods: scope">
         <h2>Scope and terms</h2>
-        <p>The catalogue covers hydroclimatic extremes and the information needed to judge their risk. Every dataset is tagged with one or more of six topics:</p>
+        <p>The catalogue covers hydroclimatic extremes and the information needed to judge their risk. Every dataset is tagged with one or more of seven topics:</p>
         <ul>
           <li><strong>Flood, Landslide, Glacial lake outburst flood, Drought</strong>: hazards, named as types in the singular, following the UNDRR–ISC Hazard Information Profiles (Jacot des Combes et al., 2025).</li>
           <li><strong>Multi-hazard</strong>: data about several hazards, or how they interact.</li>
-          <li><strong>Exposure and vulnerability</strong>: people, buildings, roads, assets and deprivation. These are components of risk, not hazards, as defined in the UN terminology for disaster risk reduction (United Nations General Assembly, 2016), which is why the filter is labelled "Topic", not "Hazard".</li>
+          <li><strong>Exposure</strong>: what stands in harm's way, such as people, buildings, roads, hospitals and power stations.</li>
+          <li><strong>Vulnerability</strong>: what makes harm more likely or recovery harder, such as poverty, poor access to care and social conditions. Exposure and vulnerability are components of risk, not hazards, as defined in the UN terminology for disaster risk reduction (United Nations General Assembly, 2016), which is why the filter is labelled "Topic", not "Hazard".</li>
         </ul>
         <p>Each dataset is also tagged by how it can be reached: Google Earth Engine, an API, or download.</p>
       </section>
@@ -139,7 +140,7 @@ article li{margin:0 0 .35em}
         <p>A dataset is included when it is:</p>
         <ol>
           <li>free to view or download (a free registration is fine);</li>
-          <li>about one of the six topics above;</li>
+          <li>about one of the seven topics above;</li>
           <li>published by an identifiable provider, with documentation of how the data were made;</li>
           <li>still available, or archived with a persistent identifier such as a DOI.</li>
         </ol>
@@ -163,7 +164,7 @@ article li{margin:0 0 .35em}
             <tr><th scope="row">API example</th><td>Run against the live service, with the date recorded. Where a service needs a personal key, the request is checked against the provider's documented rules instead, and the entry says so.</td></tr>
           </tbody>
         </table>
-        <p>Of the <span id="t-api">12</span> datasets with an API, <span id="t-ran">8</span> have examples run against the live service, <span id="t-rules">3</span> have examples checked against the provider's rules because they need a free personal key, and <span id="t-note">1</span> is explained in words because its API answers only approved applications.</p>
+        <p>Of the <span id="t-api">14</span> datasets with an API, <span id="t-ran">8</span> have examples run against the live service, <span id="t-rules">3</span> have examples checked against the provider's rules because they need a free personal key, and <span id="t-note">3</span> are explained in words because their APIs answer only approved applications or need an account key.</p>
       </section>
 
       <section id="versions" data-track-section="Methods: versions">
@@ -344,7 +345,7 @@ article li{margin:0 0 .35em}
 /* The counts at the top and in "How each entry is checked" are read from the live catalogue, so they never fall out of step with it. The numbers in the HTML are the fallback. */
 (function(){
   function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
-  fetch('assets/data/datasets.json?v=117.3').then(function(r){return r.json();}).then(function(d){
+  fetch('assets/data/datasets.json?v=128.1').then(function(r){return r.json();}).then(function(d){
     var api=d.filter(function(x){return x.access.indexOf('api')>=0;}), codes=d.map(function(x){return x.code;}).filter(Boolean);
     set('g-n',d.length);
     set('g-cite',d.filter(function(x){return x.cite&&x.cite.length;}).length);

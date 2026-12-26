@@ -4,7 +4,7 @@
    The functions take data and return data or HTML, so tests/explore.test.cjs can run them without a browser. */
 (function(root){
 'use strict';
-var TOPICS={flood:'Flood',landslide:'Landslide',glof:'Glacial lake outburst flood',drought:'Drought',multi:'Multi-hazard',exposure:'Exposure and vulnerability'};
+var TOPICS={flood:'Flood',landslide:'Landslide',glof:'Glacial lake outburst flood',drought:'Drought',multi:'Multi-hazard',exposure:'Exposure',vulnerability:'Vulnerability'};
 var ACCESS={gee:'Google Earth Engine',api:'API',download:'Download'};
 /* Filters: key in the metadata, name on screen, name in the page address */
 var FACETS=[{k:'type',name:'Product type',param:'type'},{k:'space',name:'Spatial resolution',param:'res'},{k:'time',name:'Time step',param:'step'},{k:'extent',name:'Coverage',param:'area'},{k:'terms',name:'Licence and access',param:'terms'}];
