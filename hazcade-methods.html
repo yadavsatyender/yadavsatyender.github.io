@@ -85,7 +85,7 @@ article li{margin:0 0 .35em}
         <li><b id="g-api">15</b>with API guidance</li>
       </ul>
       <p class="asof">The 29 datasets added on 30 December 2026 have had their references checked and still await scientific review; each entry says so.</p>
-      <p class="asof">Counts are read from the live catalogue each time this page opens. Current archived version: 1.0, released 19 December 2026, <a href="https://doi.org/10.5281/zenodo.25413018">doi:10.5281/zenodo.25413018</a>.</p>
+      <p class="asof">Counts are read from the live catalogue each time this page opens. Current archived version: 1.1, released 30 December 2026, <a href="https://doi.org/10.5281/zenodo.25793120">doi:10.5281/zenodo.25793120</a>.</p>
 
       <nav class="toc" aria-label="On this page">
         <ol>
@@ -172,7 +172,7 @@ article li{margin:0 0 .35em}
         <h2>Versions and corrections</h2>
         <ul>
           <li><strong>The live catalogue</strong> on the <a href="hub.html#catalogue">Hazcade page</a> is updated as entries are added or corrected.</li>
-          <li><strong>Archived versions</strong> are released on Zenodo with their own DOI. To cite all versions, use <a href="https://doi.org/10.5281/zenodo.25413017">doi:10.5281/zenodo.25413017</a>, which always resolves to the latest; to name the exact list a study used, cite that version's DOI.</li>
+          <li><strong>Archived versions</strong> are released on Zenodo, each with its own version DOI. In research, cite the version DOI, so that others can find exactly the same list; for version 1.1 it is <a href="https://doi.org/10.5281/zenodo.25793120">doi:10.5281/zenodo.25793120</a>. To refer to Hazcade in general, use the concept DOI, <a href="https://doi.org/10.5281/zenodo.25413017">doi:10.5281/zenodo.25413017</a>, which always opens the latest version.</li>
           <li><strong>Corrections</strong> can be reported with the "Report a problem" link on every dataset, the <a href="https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml">correction form</a> or by email. Each is checked against the source given, made in the live catalogue and carried into the next archived version. Reports on GitHub stay public, so the record of changes is open.</li>
         </ul>
       </section>
@@ -309,7 +309,7 @@ article li{margin:0 0 .35em}
       <section id="reuse" data-track-section="Methods: reuse">
         <h2>Citing, reuse and privacy</h2>
         <ul>
-          <li>The catalogue is released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite it as: Yadav, S. (2026). <em>Hazcade: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk</em> [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25413017">https://doi.org/10.5281/zenodo.25413017</a>. <a href="hub.html#cite">BibTeX and other formats</a>.</li>
+          <li>The catalogue is released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. In research, cite it as: Yadav, S. (2026). <em>Hazcade: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk</em> (Version 1.1) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25793120">https://doi.org/10.5281/zenodo.25793120</a>. <a href="hub.html#cite">BibTeX and other formats</a>.</li>
           <li>Each dataset keeps its provider's licence; cite the dataset itself, as its entry shows, when you use it.</li>
           <li>Hazcade counts visits without cookies and never records text you type. The relays log nothing about visitors. See <a href="privacy.html">privacy and visitor statistics</a>.</li>
         </ul>
@@ -347,7 +347,7 @@ article li{margin:0 0 .35em}
 /* The counts at the top and in "How each entry is checked" are read from the live catalogue, so they never fall out of step with it. The numbers in the HTML are the fallback. */
 (function(){
   function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
-  fetch('assets/data/datasets.json?v=182.2').then(function(r){return r.json();}).then(function(d){
+  fetch('assets/data/datasets.json?v=182.3').then(function(r){return r.json();}).then(function(d){
     var api=d.filter(function(x){return x.access.indexOf('api')>=0;}), codes=d.map(function(x){return x.code;}).filter(Boolean);
     set('g-n',d.length);
     set('g-cite',d.filter(function(x){return x.cite&&x.cite.length;}).length);

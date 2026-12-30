@@ -349,18 +349,20 @@
     <section id="cite" data-track-section="Cite Hazcade" aria-labelledby="cite-h">
       <div class="sec-head">
         <h2 id="cite-h">Cite Hazcade</h2>
-        <p>Each release of the catalogue is archived on Zenodo with a permanent DOI, so a study can name the exact list it used.</p>
+        <p>Each release of the catalogue is archived on Zenodo. In research, cite the version you used, so that others can find exactly the same list. To refer to Hazcade in general, use the DOI for all versions.</p>
       </div>
       <div class="citebox">
-        <p class="ref">Yadav, S. (2026). <i>Hazcade: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk</i> [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25413017">https://doi.org/10.5281/zenodo.25413017</a></p>
+        <p class="ref">Yadav, S. (2026). <i>Hazcade: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk</i> (Version 1.1) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25793120">https://doi.org/10.5281/zenodo.25793120</a></p>
         <dl class="dois">
-          <dt>Cite all versions (always the latest)</dt><dd><a href="https://doi.org/10.5281/zenodo.25413017">10.5281/zenodo.25413017</a></dd>
-          <dt>Cite v1.0 specifically</dt><dd><a href="https://doi.org/10.5281/zenodo.25413018">10.5281/zenodo.25413018</a>, released 19 December 2026</dd>
+          <dt>Hazcade in general: concept DOI, always the latest version</dt><dd><a href="https://doi.org/10.5281/zenodo.25413017">10.5281/zenodo.25413017</a></dd>
+          <dt>Research: version DOI, version 1.1</dt><dd><a href="https://doi.org/10.5281/zenodo.25793120">10.5281/zenodo.25793120</a>, 182 datasets, released 30 December 2026</dd>
+          <dt>Earlier version 1.0</dt><dd><a href="https://doi.org/10.5281/zenodo.25413018">10.5281/zenodo.25413018</a>, 101 datasets, released 19 December 2026</dd>
         </dl>
         <p class="note">When you use a dataset from the catalogue, cite its provider too, as shown in its entry.</p>
         <div class="contrib">
-          <button type="button" class="btn" id="cite-bib" data-track="Copy BibTeX" data-track-detail="Hazcade (Zenodo)">Copy BibTeX</button>
-          <a class="btn ghost" href="https://zenodo.org/records/25413018">View on Zenodo</a>
+          <button type="button" class="btn" id="cite-bib" data-track="Copy BibTeX" data-track-detail="Hazcade (Zenodo)">Copy BibTeX for version 1.1</button>
+          <button type="button" class="btn ghost" id="cite-bib-all" data-track="Copy BibTeX" data-track-detail="Hazcade, all versions (Zenodo)">Copy BibTeX for all versions</button>
+          <a class="btn ghost" href="https://zenodo.org/records/25793120">View on Zenodo</a>
         </div>
       </div>
     </section>
@@ -776,8 +778,8 @@ document.getElementById('go-cat').addEventListener('click',function(e){
 /* the statistics script loads after this one, so count the arrival once the page has loaded */
 if(fromLink)document.addEventListener('DOMContentLoaded',function(){if(window.siteTrack)siteTrack('action','Hub topic link',linkParts.join('&'));});
 /* The structured metadata adds filters, details and comparison. If it cannot load, the catalogue still works without them. */
-Promise.all([fetch('assets/data/datasets.json?v=182.2').then(function(r){return r.json();}),
-  fetch('assets/data/datasets-meta.json?v=7').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;}),
+Promise.all([fetch('assets/data/datasets.json?v=182.3').then(function(r){return r.json();}),
+  fetch('assets/data/datasets-meta.json?v=8').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;}),
   HazQuality.read('assets/data/catalogue-health.json',3000).catch(()=>null)]).then(function(both){
   if(both[2]?.version===1&&both[2].records)qualityIndex=both[2].records;
   var d=both[0],meta=both[1];
@@ -805,10 +807,15 @@ Promise.all([fetch('assets/data/datasets.json?v=182.2').then(function(r){return 
 }).catch(function(){document.getElementById('results').innerHTML='<p class="empty">The catalogue could not load. Refresh the page to try again.</p>';});
 
 /* ---------- Cite Hazcade ---------- */
-var HAZCADE_BIB='@misc{yadav2026hazcade,\n  author    = {Yadav, Satyender},\n  title     = {{Hazcade}: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk},\n  year      = {2026},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.25413017},\n  url       = {https://doi.org/10.5281/zenodo.25413017},\n  note      = {Data set}\n}';
-document.getElementById('cite-bib').addEventListener('click',function(){
-  try{navigator.clipboard.writeText(HAZCADE_BIB).then(function(){toast('BibTeX for Hazcade copied.');},function(){toast('Copy was blocked. Use the Zenodo page to export the citation.');});}
-  catch(err){toast('Copy was blocked. Use the Zenodo page to export the citation.');}
+function hazcadeBib(key,doi,version){
+  return '@misc{'+key+',\n  author    = {Yadav, Satyender},\n  title     = {{Hazcade}: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk},\n  year      = {2026},\n  publisher = {Zenodo},\n'+(version?'  version   = {'+version+'},\n':'')+'  doi       = {'+doi+'},\n  url       = {https://doi.org/'+doi+'},\n  note      = {Data set}\n}';
+}
+[['cite-bib',hazcadeBib('yadav2026hazcade_v1_1','10.5281/zenodo.25793120','1.1'),'BibTeX for Hazcade 1.1 copied.'],
+ ['cite-bib-all',hazcadeBib('yadav2026hazcade','10.5281/zenodo.25413017',''),'BibTeX for Hazcade, all versions, copied.']].forEach(function(b){
+  document.getElementById(b[0]).addEventListener('click',function(){
+    var no=function(){toast('Copy was blocked. Use the Zenodo page to export the citation.');};
+    try{navigator.clipboard.writeText(b[1]).then(function(){toast(b[2]);},no);}catch(err){no();}
+  });
 });
 
 /* ---------- Uttarakhand watch (Open-Meteo + GloFAS) ---------- */
