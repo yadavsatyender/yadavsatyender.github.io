@@ -20,6 +20,15 @@ test('preserve true zero, IST midnight and incomplete rainfall totals',()=>{
   assert.equal(Q.total(avg),null);
   assert.equal(m.partial,true);
 });
+test('a tiny negative from file compression is zero; larger negatives and negative flow are refused',()=>{
+  const r=sample();r.daily[rain][2]=-0.1;r.daily[rain][3]=-0.5;
+  const m=Q.model([r],'rain',1,now);
+  assert.deepEqual(m.rows[0].daily[rain],[0,1,0,0,4,5,6]);
+  r.daily[rain][2]=-0.6;
+  assert.throws(()=>Q.model([r],'rain',1,now),/Invalid variable/);
+  const f=sample('flow');f.daily.river_discharge[8]=-0.1;
+  assert.throws(()=>Q.model([f],'flow',1,now),/Invalid variable/);
+});
 test('missing historical discharge does not shift today UTC, missing today stays null',()=>{
   const f=sample('flow');
   f.daily.river_discharge[4]=null;

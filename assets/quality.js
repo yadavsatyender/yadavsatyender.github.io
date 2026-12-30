@@ -2,6 +2,9 @@
 (function(root){
 'use strict';
 const DAY=86400000, MIN=60000;
+/* Compressed model files can give a dry day a tiny negative amount (ECMWF: treat as zero). A day from this limit up to
+   zero is read as zero; anything lower is still refused. The limit is ours, in mm a day; alerts/worker.js uses the same. */
+const TINY=-0.5;
 function requireValue(ok,why){if(!ok)throw new Error(why);}
 const finite=Number.isFinite;
 const instant=x=>finite(x)&&finite(new Date(x).getTime());
@@ -36,8 +39,8 @@ function model(rows,kind,size,now=Date.now()){
     const daily={time:target};
     for(const k of keys){
       requireValue(row.daily_units?.[k]===(rain?'mm':'m³/s'),'Unexpected or unknown unit');
-      requireValue(Array.isArray(d[k])&&d[k].length===t.length&&d[k].every(v=>v===null||(finite(v)&&v>=0)),'Invalid variable or date alignment');
-      daily[k]=target.map(s=>d[k][t.indexOf(s)]??null);
+      requireValue(Array.isArray(d[k])&&d[k].length===t.length&&d[k].every(v=>v===null||(finite(v)&&v>=(rain?TINY:0))),'Invalid variable or date alignment');
+      daily[k]=target.map(s=>d[k][t.indexOf(s)]??null).map(v=>v<0?0:v);
       if(daily[k].includes(null))partial=true;
     }
     return {...row,daily};

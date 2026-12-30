@@ -55,7 +55,7 @@ jobs:
         run: python tests/browser_quality.py
       - name: Probe live adapters
         if: env.MODE == 'feeds'
-        run: python scripts/live_health.py
+        run: python scripts/live_health.py --tries 3 --wait 1500
       - name: Check destinations and DOI metadata
         if: env.MODE == 'external'
         run: python scripts/quality.py --external

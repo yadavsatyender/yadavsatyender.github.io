@@ -6,6 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import threading
+import time
 import urllib.request
 from playwright.sync_api import sync_playwright
 
@@ -48,6 +49,12 @@ def audit(page, origin):
     return dict(checked_at=dt.datetime.now(dt.timezone.utc).isoformat(),sources=sources,errors=errors,requests=requests)
 
 
+def problems(result):
+    """Names of what does not work. One short outage at another agency is normal, so a run fails only on what lasts."""
+    bad=('loading','invalid','unavailable','stale','partial')
+    return {k for k,r in result['sources'].items() if r['status'] in bad}|{'browser: '+e for e in result['errors']}
+
+
 def serve():
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -58,22 +65,32 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--chromium')
     parser.add_argument('--out',type=Path,default=Path('reports'))
+    parser.add_argument('--tries',type=int,default=1,help='Fail only if the same source is down in every try')
+    parser.add_argument('--wait',type=int,default=1500,help='Seconds between tries')
     parser.add_argument('--system-proxy',action='store_true',help='Use the environment HTTPS proxy for external feeds')
     args=parser.parse_args()
     server,origin=serve()
-    with sync_playwright() as p:
-        proxy=urllib.request.getproxies().get('https') if args.system_proxy else None
-        browser=p.chromium.launch(executable_path=args.chromium,
-            proxy={'server':proxy,'bypass':'localhost,127.0.0.1'} if proxy else None)
-        result=audit(browser.new_page(),origin)
-        browser.close()
-    server.shutdown()
     args.out.mkdir(exist_ok=True,parents=True)
-    (args.out/'feeds.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
-    lines=['## Hazcade live checks',result['checked_at'],'','| Page / source | State |','|---|---|']
-    lines.extend('| '+key+' '+r.get('name','')+' | '+r['status']+' |' for key,r in result['sources'].items())
-    lines.append('\nBrowser errors: '+str(len(result['errors'])))
-    (args.out/'feeds.md').write_text('\n'.join(lines)+'\n')
-    print('\n'.join(lines))
-    if result['errors'] or any(r['status'] in ['loading','invalid','unavailable','stale','partial'] for r in result['sources'].values()):
+    lasting=None
+    for n in range(args.tries):
+        if n:
+            time.sleep(args.wait)
+        with sync_playwright() as p:
+            proxy=urllib.request.getproxies().get('https') if args.system_proxy else None
+            browser=p.chromium.launch(executable_path=args.chromium,
+                proxy={'server':proxy,'bypass':'localhost,127.0.0.1'} if proxy else None)
+            result=audit(browser.new_page(),origin)
+            browser.close()
+        lasting=problems(result) if lasting is None else lasting&problems(result)
+        (args.out/f'feeds-{n+1}.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
+        lines=[f'## Hazcade live checks, try {n+1} of up to {args.tries}',result['checked_at'],'','| Page / source | State |','|---|---|']
+        lines.extend('| '+key+' '+r.get('name','')+' | '+r['status']+' |' for key,r in result['sources'].items())
+        lines.append('\nBrowser errors: '+str(len(result['errors'])))
+        lines.append('\nNot working in every try so far: '+(', '.join(sorted(lasting)) or 'none'))
+        (args.out/f'feeds-{n+1}.md').write_text('\n'.join(lines)+'\n')
+        print('\n'.join(lines),flush=True)
+        if not lasting:
+            break
+    server.shutdown()
+    if lasting:
         raise SystemExit(1)
