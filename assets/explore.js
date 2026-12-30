@@ -158,7 +158,7 @@ function facts(x,L){
   o.gee=d.gee?{t:d.gee}:{t:'Not listed in Earth Engine',no:true};
   o.licence=d.licence?{t:d.licence}:{t:UNVERIFIED,no:true};
   o.terms=names(x,'terms',L);
-  var lim=[d.usageNote,m.limits&&m.limits[0]].filter(Boolean);
+  var lim=[d.usageNote,d.restrictions,d.reviewStatus,m.limits&&m.limits[0]].filter(Boolean);
   o.limits=lim.length?{t:lim.join(' '),src:m.limits&&m.limits[1],read:m.limits&&m.limits[2]}:{t:'None recorded yet. Check the provider\'s documentation.',no:true};
   o.uses={t:d.hazards.map(function(h){return TOPICS[h];}).join('; ')};
   o.about={t:d.desc};

@@ -18,7 +18,7 @@ test('every latency, limit and variable list names its source and the day it was
 });
 test('years in the metadata agree with the period shown in the catalogue',()=>{
   for(const x of A)if(x.m.from!=null){
-    const years=(x.d.period.match(/\b(1[5-9]|20|21)\d\d\b/g)||[]).map(Number);
+    const years=(x.d.period.match(/\b(1\d|20|21)\d\d\b/g)||[]).map(Number);
     assert.ok(years.includes(x.m.from),x.d.name+': '+x.m.from+' / '+x.d.period);
     if(x.m.to!=null)assert.ok(years.includes(x.m.to)||x.m.to===x.m.from,x.d.name+': '+x.m.to+' / '+x.d.period);
   }
