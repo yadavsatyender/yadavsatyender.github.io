@@ -66,8 +66,8 @@ test('links: a round trip keeps every choice, old links work, bad values are ign
 });
 test('missing metadata is labelled, never blank and never filled in',()=>{
   for(const x of A){const o=X.facts(x,L);for(const [,k] of X.ROWS){assert.ok(o[k].list||o[k].t,x.d.name+' '+k);}}
-  assert.equal(X.facts(by('GRACE and GRACE-FO'),L).latency.t,X.UNVERIFIED);
-  assert.equal(X.facts(by('GRACE and GRACE-FO'),L).vars.t,X.UNVERIFIED);
+  assert.equal(X.facts(by('MSWEP precipitation'),L).latency.t,X.UNVERIFIED);
+  assert.equal(X.facts(by('MSWEP precipitation'),L).vars.t,X.UNVERIFIED);
   assert.equal(X.facts(by('NDMA guidelines on glacial lake outburst floods'),L).vars.t,'Not applicable');
   const none=X.join([{...data[0],name:'Unknown'}],meta)[0];
   assert.equal(X.facts(none,L).type.t,X.UNVERIFIED);
