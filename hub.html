@@ -26,8 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap" rel="stylesheet">
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||h>=19||h<7?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="assets/site.css?v=3">
-<link rel="stylesheet" href="assets/outlook.css?v=5">
-<link rel="stylesheet" href="assets/srcstatus.css?v=2">
+<link rel="stylesheet" href="assets/srcstatus.css?v=3">
 <link rel="stylesheet" href="assets/explore.css?v=1">
 <link rel="stylesheet" href="assets/pulse.css?v=3">
 <style>
@@ -129,7 +128,7 @@
 /* Live watch */
 .watch{max-width:900px;margin-top:clamp(36px,5vw,56px);padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--rule)}
 @media (min-width:961px){#live .pulse:not(.pz-full) #pz-sum{min-height:4.65rem}#live #pz-status{min-height:5.1rem}} /* room for the live summary and data status, so the map does not jump when they fill in */
-#live .pulse:not(.pz-full){margin-top:0;padding-top:0;border-top:0} /* the pulse leads Live watch; the outlook follows */
+#live .pulse:not(.pz-full){margin-top:0;padding-top:0;border-top:0} /* the pulse leads Live watch; the link to the outlook follows */
 .wcard h3{margin-bottom:4px}
 .wcard .sub{font-family:var(--sans);font-size:.9rem;color:var(--scree);margin:0 0 16px}
 
@@ -212,7 +211,7 @@
     <section id="live" data-track-section="Live watch" aria-labelledby="live-h" style="border-top:0;padding-top:clamp(8px,2vw,24px)">
       <div class="sec-head">
         <h2 id="live-h">Live watch</h2>
-        <p>Recent hazards reported worldwide, and the precipitation and river outlook for Uttarakhand, my study region. Both refresh automatically while this page is visible. For official alerts, Indian landslide reports and past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
+        <p>Recent hazards reported worldwide. The map refreshes automatically while this page is visible. For official alerts, Indian landslide reports and past glacial lake floods, see the <a href="himalaya.html">Indian Himalaya page</a>.</p>
       </div>
       <div class="pulse" id="pulse-card" data-track-section="Hazard pulse">
         <div class="pz-top">
@@ -267,8 +266,8 @@
       <div class="watch">
         <div class="wcard">
           <h3>Uttarakhand precipitation and river outlook</h3>
-          <p class="sub">Seven days starting today in India. Precipitation includes rain and the water equivalent of snow. GloFAS river flow is compared with seasonal norms. Indicative only, not a warning.</p>
-          <div id="hw"></div>
+          <p class="sub">Precipitation, snowfall and river flow forecasts for eight catchments, on a map. Indicative only, not a warning.</p>
+          <p class="go"><a class="btn" href="https://hazcade.org/outlook/">Open the outlook on hazcade.org</a></p>
         </div>
       </div>
     </section>
@@ -375,7 +374,7 @@
       </div>
       <ol class="road">
         <li class="done"><h3>Catalogue</h3><p>Curated open datasets with access routes and citations.</p><span class="st">Live</span></li>
-        <li class="done"><h3>Live watch</h3><p>Precipitation, river flow and global events from open APIs.</p><span class="st">Live</span></li>
+        <li class="done"><h3>Live watch</h3><p>Global hazard events from open feeds.</p><span class="st">Live</span></li>
         <li class="done"><h3>Community submissions</h3><p>Anyone can suggest a dataset or a correction, through a short form or by email; each is checked before it is listed.</p><span class="st">Open</span></li>
         <li><h3>Region pages</h3><p>Pages with local alerts, inventories and agencies. The <a href="himalaya.html">Indian Himalaya page</a> is live; Andes and Alps pages are planned.</p><span class="st">In progress</span></li>
         <li><h3>Ask Hazcade</h3><p>AI search over datasets and literature with cited answers, built like the research assistant I made for the <a href="https://unescodrr.github.io/iclarticles/">International Consortium on Landslides (ICL)</a>.</p><span class="st">Planned</span></li>
@@ -389,16 +388,15 @@
 
   <footer class="site">
     <span>© 2026 Satyender Yadav. Catalogue CC BY 4.0. Dataset licences belong to their providers. <a href="hazcade-methods.html">How Hazcade works</a> · <a href="privacy.html">Privacy</a></span>
-    <span>Live data: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, GloFAS (Copernicus EMS), GDACS, NASA EONET, Nepal BIPAD, Norway NVE, NWS via IEM, IFRC GO, USGS</span>
+    <span>Live data: GDACS, NASA EONET, Nepal BIPAD, Norway NVE, NWS via IEM, IFRC GO, USGS</span>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/quality.js?v=4"></script>
 <script src="assets/srcstatus.js?v=3"></script>
-<script src="assets/outlook.js?v=10"></script>
-<script src="assets/explore.js?v=3"></script>
-<script src="assets/landslides.js?v=3" defer></script>
+<script src="assets/explore.js?v=4"></script>
+<script src="assets/landslides.js?v=4" defer></script>
 <script src="assets/pulse.js?v=6" defer></script>
 <script>
 (function(){
@@ -779,7 +777,7 @@ document.getElementById('go-cat').addEventListener('click',function(e){
 if(fromLink)document.addEventListener('DOMContentLoaded',function(){if(window.siteTrack)siteTrack('action','Hub topic link',linkParts.join('&'));});
 /* The structured metadata adds filters, details and comparison. If it cannot load, the catalogue still works without them. */
 Promise.all([fetch('assets/data/datasets.json?v=182.3').then(function(r){return r.json();}),
-  fetch('assets/data/datasets-meta.json?v=8').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;}),
+  fetch('assets/data/datasets-meta.json?v=9').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;}),
   HazQuality.read('assets/data/catalogue-health.json',3000).catch(()=>null)]).then(function(both){
   if(both[2]?.version===1&&both[2].records)qualityIndex=both[2].records;
   var d=both[0],meta=both[1];
@@ -817,9 +815,6 @@ function hazcadeBib(key,doi,version){
     try{navigator.clipboard.writeText(b[1]).then(function(){toast(b[2]);},no);}catch(err){no();}
   });
 });
-
-/* ---------- Uttarakhand watch (Open-Meteo + GloFAS) ---------- */
-RiverOutlook(document.getElementById('hw'));
 
 })();
 </script>

@@ -9,15 +9,16 @@ function query(start,end){
   return 'https://mesonet.agron.iastate.edu/cgi-bin/request/gis/lsr.py?wfo=ALL&type=LANDSLIDE&fmt=csv&sts='+minute(start)+'&ets='+minute(end);
 }
 // IEM emits comma-delimited rows with commas in remarks replaced by underscores.
-// Also accept quoted fields and escaped quotes. Reject broken rows instead of shifting coordinates.
+// Also accept quoted fields and escaped quotes. A quote mark inside an unquoted field is text, as in 1.37" of rain.
+// Broken rows end up with the wrong number of fields, and the caller rejects them instead of shifting coordinates.
 function fields(line){
-  var result=[], re=/(?:^|,)("(?:[^"]|"")*"|[^",]*)(?=,|$)/gy;
+  var result=[], re=/(?:^|,)("(?:[^"]|"")*"|[^,]*)(?=,|$)/gy;
   // Prefix a field to handle empty first and last values consistently.
   var input='x,'+line;
   while(re.lastIndex<input.length){
     var m=re.exec(input);
     if(!m)throw Error('Invalid CSV');
-    result.push(m[1].startsWith('"')?m[1].slice(1,-1).replace(/""/g,'"'):m[1]);
+    result.push(/^"(?:[^"]|"")*"$/.test(m[1])?m[1].slice(1,-1).replace(/""/g,'"'):m[1]);
   }
   return result.slice(1);
 }

@@ -43,3 +43,5 @@
 
 .ss-partial .ss-i,.ss-invalid .ss-i{color:var(--silt)}
 .ss-c{white-space:normal;overflow-wrap:anywhere}
+/* Message shown while a live view loads or when its source fails */
+.state-msg{font-family:var(--sans);font-size:.92rem;color:var(--scree);background:var(--paper);border:1px dashed var(--contour-major);border-radius:6px;padding:14px 16px;margin:0 0 14px}

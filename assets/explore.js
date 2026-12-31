@@ -135,7 +135,7 @@ function fromUrl(search,hash,labels,ids){
 /* Each field: {t: text, no: true when there is no value, src: link, read: date}. */
 function names(x,k,L){var v=x.m[k];return v&&v.length?{t:v.map(function(c){return L[k][c];}).join('; ')}:{t:UNVERIFIED,no:true};}
 function only(x,k,codes){var v=x.m[k]||[];return v.length>0&&v.every(function(c){return codes.indexOf(c)>=0;});}
-function unit(v){return (v[2]||'unit not given in the record')+(v[3]!=null?', stored × '+v[3]:'');}
+function unit(v){return (v[2]||'unit not given in the record')+(v[3]!=null?', stored × '+v[3]+(v[4]?(v[4]<0?' − ':' + ')+Math.abs(v[4]):''):'');}
 function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function date(s){var p=s.split('-');return +p[2]+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][p[1]-1]+' '+p[0];}
 function facts(x,L){
@@ -223,7 +223,7 @@ function toJson(xs,L,base,when){
   return JSON.stringify({source:'Hazcade, curated by Satyender Yadav',catalogue_doi:'https://doi.org/10.5281/zenodo.25413017',catalogue_licence:'CC BY 4.0. Each dataset keeps its own licence.',exported:when,
     note:'"'+UNVERIFIED+'" means Hazcade has not confirmed the value. Check the provider\'s documentation before relying on any field.',count:xs.length,
     datasets:xs.map(function(x){var r=record(x,L,base);r.references=(x.d.cite||[]).map(citeText);
-      if(x.m.vars)r.variables=x.m.vars.map(function(v){return {name:v[0],id:v[1]||null,unit:v[2]||null,scale:v[3]!=null?v[3]:1};});return r;})},null,2)+'\n';
+      if(x.m.vars)r.variables=x.m.vars.map(function(v){return {name:v[0],id:v[1]||null,unit:v[2]||null,scale:v[3]!=null?v[3]:1,offset:v[4]||0};});return r;})},null,2)+'\n';
 }
 
 var api={TOPICS:TOPICS,ACCESS:ACCESS,FACETS:FACETS,MAX:MAX,UNVERIFIED:UNVERIFIED,ROWS:ROWS,COLS:COLS,join:join,parse:parse,score:score,blank:blank,active:active,covers:covers,find:find,counts:counts,toUrl:toUrl,fromUrl:fromUrl,year:year,facts:facts,detailHtml:detailHtml,compareHtml:compareHtml,record:record,toCsv:toCsv,toJson:toJson,esc:esc};

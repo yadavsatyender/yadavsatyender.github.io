@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Hazcade works: methods, sources and limits | Hazcade</title>
-<meta name="description" content="What Hazcade includes, how each dataset and citation is checked, how the live precipitation, river and hazard views are calculated, and what they cannot tell you.">
+<meta name="description" content="What Hazcade includes, how each dataset and citation is checked, how the live hazard views are calculated, and what they cannot tell you.">
 <meta name="theme-color" content="#F2F5F4">
 <link rel="canonical" href="https://yadavsatyender.github.io/hazcade-methods.html">
 <meta property="og:title" content="How Hazcade works: methods, sources and limits">
@@ -95,7 +95,7 @@ article li{margin:0 0 .35em}
           <li><a href="#include">What gets in</a></li>
           <li><a href="#checks">How each entry is checked</a></li>
           <li><a href="#versions">Versions and corrections</a></li>
-          <li><a href="#outlook">River and precipitation outlook</a> (<a href="#past-floods">checked against past disasters</a>)</li>
+          <li><a href="#outlook">Earlier river and precipitation outlook</a> (<a href="#past-floods">checked against past disasters</a>)</li>
           <li><a href="#pulse">Global hazard pulse</a></li>
           <li><a href="#himalaya">Indian Himalaya page</a></li>
           <li><a href="#freshness">Freshness and data status</a></li>
@@ -110,13 +110,13 @@ article li{margin:0 0 .35em}
         <p>Hazcade is three things:</p>
         <ul>
           <li><strong>A curated catalogue</strong> of open datasets, each with how to get it, its licence and, where one exists, the reference its makers ask you to cite.</li>
-          <li><strong>Live views</strong> built from public feeds and models: a precipitation and river outlook for eight places in Uttarakhand, a global hazard pulse, and official alerts for the Indian Himalaya.</li>
+          <li><strong>Live views</strong> built from public feeds and models: a global hazard pulse and official alerts for the Indian Himalaya. The <a href="https://hazcade.org/outlook/">Uttarakhand Outlook</a> is on hazcade.org.</li>
           <li><strong>Archived releases</strong> of the catalogue on Zenodo, each with a DOI, so a study can cite the exact list it used.</li>
         </ul>
         <div class="notice">
           <p><strong>Hazcade is not a warning service.</strong> Nothing on it is an official forecast or warning. In India, follow the India Meteorological Department, the Central Water Commission and your State Disaster Management Authority; elsewhere, your national services.</p>
         </div>
-        <p>Hazcade runs no hazard model of its own. The live views show other organisations' data and models, with two simple calculations described below: averaging forecast precipitation over a river basin, and estimating flood levels from a model's own flow history. Listing a dataset is not a judgement that it suits every purpose, and listing does not mean its provider endorses Hazcade.</p>
+        <p>Hazcade runs no hazard model of its own. The live views show other organisations' data. Listing a dataset is not a judgement that it suits every purpose, and listing does not mean its provider endorses Hazcade.</p>
       </section>
 
       <section id="who" data-track-section="Methods: who">
@@ -178,8 +178,12 @@ article li{margin:0 0 .35em}
       </section>
 
       <section id="outlook" data-track-section="Methods: outlook">
-        <h2>River and precipitation outlook</h2>
-        <p>The outlook on the Hazcade and Indian Himalaya pages covers eight places on Uttarakhand's main rivers: Tapovan, Joshimath, Rudraprayag, Uttarkashi, Devprayag, Barkot, Bageshwar and Dharchula.</p>
+        <h2>Earlier river and precipitation outlook</h2>
+        <div class="notice" id="river-model">
+          <p><strong>The outlook is now on hazcade.org: <a href="https://hazcade.org/outlook/">open the Uttarakhand Outlook</a>.</strong></p>
+        </div>
+        <p>The method of the earlier outlook is kept below as a record.</p>
+        <p>The outlook on the Hazcade and Indian Himalaya pages covered eight places on Uttarakhand's main rivers: Tapovan, Joshimath, Rudraprayag, Uttarkashi, Devprayag, Barkot, Bageshwar and Dharchula.</p>
         <h3>Total precipitation</h3>
         <ul>
           <li>The <a href="https://open-meteo.com/en/docs">Open-Meteo Forecast API</a> variable <code>precipitation_sum</code> includes rain, showers and the water equivalent of snowfall. A high total in a cold basin can include snow stored on the ground. It cannot tell us how much water immediately reaches a river.</li>
@@ -192,9 +196,9 @@ article li{margin:0 0 .35em}
         </ul>
         <h3>River flow</h3>
         <ul>
-          <li>Simulated daily river flow from the Global Flood Awareness System, GloFAS version 4 (about 5 km grid), served by Open-Meteo: the past seven days, then the next ten days from the 51-member ensemble forecast. Each place uses the nearest GloFAS grid cell on the main river, chosen by comparing monsoon flow in nearby cells.</li>
+          <li>Simulated daily river flow from the Global Flood Awareness System, GloFAS (about 5 km grid; version 4 until the 9 December 2026 forecast), served by Open-Meteo: the past seven days, then the next ten days from the 51-member ensemble forecast. Each place uses the nearest GloFAS grid cell on the main river, chosen by comparing monsoon flow in nearby cells.</li>
           <li><strong>Normal for the time of year</strong>: the 10th to 90th percentile of the model's own daily flow in 1997–2025, in a 15-day window around each date.</li>
-          <li><strong>Flood levels</strong>: the flows the model reaches on average once in 2, 5 and 20 years, from a Gumbel distribution fitted by L-moments (Hosking, 1990) to the highest flow of each year, 1997–2025. These return periods follow the thresholds GloFAS has long used for its own flood alerts (Alfieri et al., 2013). Because the levels come from the same model as the forecast, forecast and threshold are compared like with like.</li>
+          <li><strong>Flood levels</strong>: the flows the model reaches on average once in 2, 5 and 20 years, from a Gumbel distribution fitted by L-moments (Hosking, 1990) to the highest flow of each year, 1997–2025. These return periods follow the thresholds GloFAS has long used for its own flood alerts (Alfieri et al., 2013). Forecast and levels must come from the same model version to be compared like with like.</li>
           <li>The <a href="https://open-meteo.com/en/docs/flood-api">Open-Meteo flood API</a> supplies daily model discharge in m³/s. The UTC date selects today's main forecast. Missing dates remain gaps, including when a historical day is missing. Future dates use the ensemble median when at least ten values are available, otherwise the main model series. The ten-member display minimum is a Hazcade convention. A missing value for today stays unavailable. We withhold categories for incomplete forward series or an incomplete ensemble. If the entire ensemble is unavailable, the single forecast can show a modelled threshold crossing without a probability.</li>
           <li>With all 51 ten-day member series present, a flood level is called <em>likely</em> when at least half of the 51 forecasts peak above it, and the 2-year level <em>possible</em> when at least 1 in 5 do.</li>
         </ul>
@@ -264,11 +268,11 @@ article li{margin:0 0 .35em}
       <section id="freshness" data-track-section="Methods: freshness">
         <h2>Freshness and data status</h2>
         <p>Open <em>Data status</em> for source-specific results. A check is an attempt by this browser. Last successful fetch means a usable response was received. A relay can return an older copy. Its original fetch time is shown separately. All timestamps use UTC unless marked otherwise.</p>
-        <p>While the tab is visible, Hazcade checks USGS every five minutes, SACHET every ten minutes, GDACS every 30 minutes, NASA EONET, the US storm reports, IFRC GO and the outlook hourly, and Nepal BIPAD and Norway NVE every three hours. These are browser polling intervals. Actual runs can be delayed. Hidden tabs resume due work on return.</p>
+        <p>While the tab is visible, Hazcade checks USGS every five minutes, SACHET every ten minutes, GDACS every 30 minutes, NASA EONET, the US storm reports and IFRC GO hourly, and Nepal BIPAD and Norway NVE every three hours. These are browser polling intervals. Actual runs can be delayed. Hidden tabs resume due work on return.</p>
         <ul>
           <li><strong>Available</strong> means the response passed the structural checks and the age indicator falls within the limit below. <strong>Freshness unknown</strong> means no suitable time or schedule was available.</li>
           <li><strong>Valid but empty</strong> means the selected feed and filters returned no qualifying records. This says nothing about safety or the completeness of reporting.</li>
-          <li><strong>Partial</strong> flags missing dates, model or spatial coverage, or incomplete result pages. Counts describe only the available reports.</li>
+          <li><strong>Partial</strong> flags missing regions or incomplete result pages. Counts describe only the available reports.</li>
           <li><strong>Temporarily unavailable</strong> covers access and network failures. <strong>Invalid response</strong> covers unexpected fields, units, dates or geometry. Neither counts as a successful zero.</li>
           <li><strong>Stale</strong> means the relevant age limit was exceeded. Current summaries exclude stale sources. The historical map, when shown, is explicitly labelled. These are screening rules for data delivery. They do not assess hazard probability.</li>
         </ul>
@@ -280,14 +284,11 @@ article li{margin:0 0 .35em}
             <tr><th scope="row">GDACS, through the relay</th><td>The relay fetches GDACS every 30 minutes and keeps the last good copy, with its fetch time</td><td>90 minutes since fetched</td></tr>
             <tr><th scope="row">GDACS, read directly</th><td>No schedule or feed time published</td><td>Freshness unknown</td></tr>
             <tr><th scope="row">NASA EONET, NWS via IEM, BIPAD, NVE</th><td>No feed generation time in these responses</td><td>Freshness unknown</td></tr>
-            <tr><th scope="row">Precipitation forecast (ECMWF, GFS, ICON)</th><td>The relay copy is refreshed every hour; each model runs every 6 hours (<a href="https://open-meteo.com/en/docs/model-updates">Open-Meteo model updates</a>)</td><td>3 hours since the copy was fetched, or 18 hours since a model run</td></tr>
-            <tr><th scope="row">GloFAS river flow and ensemble</th><td>One forecast a day (Open-Meteo model updates)</td><td>3 days since the run</td></tr>
           </tbody>
         </table>
-        <p>The <a href="https://open-meteo.com/en/docs/model-updates">latest service run</a> is an age indicator. It cannot prove the exact run behind a particular response. Open-Meteo advises allowing ten minutes for servers to agree. Hazcade reports service metadata separately and leaves the exact issue time unset unless supplied. For relay responses the status panel lists service runs recorded at retrieval, including separate GFS grids. Different GFS times leave overall freshness uncertain. A known expiry still applies. Direct requests use current service metadata and omit a combined GFS time when the grids disagree. Forecast validity dates describe the requested window. Gaps stay missing.</p>
         <p>The <a href="https://www.gdacs.org/Documents/2025/GDACS_API_quickstart_v2.pdf">GDACS service</a> is tried directly before the relay. USGS event counts must agree with the received feature list before duplicate IDs are resolved. Report age and event occurrence are separate. Quiet periods alone do not indicate a broken feed.</p>
         <p>GDACS gives its event times without a time zone. They are read as UTC, which matches the times GDACS publishes, marked GMT, in its RSS feed.</p>
-        <p>The tab keeps usable snapshots in memory until it closes or reloads. On failure, previous successful check times remain visible and old values are excluded from current summaries. The GDACS and precipitation relays may keep copies between visits, in line with the <a href="privacy.html">privacy note</a>.</p>
+        <p>The tab keeps usable snapshots in memory until it closes or reloads. On failure, previous successful check times remain visible and old values are excluded from current summaries. The relays may keep copies between visits, in line with the <a href="privacy.html">privacy note</a>.</p>
         <p>Data status checks how old Hazcade's copy is against each provider's own schedule. It cannot tell whether a provider has missed an event or published late, and it is not a measure of forecast accuracy.</p>
       </section>
 

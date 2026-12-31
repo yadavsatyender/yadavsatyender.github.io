@@ -9,8 +9,8 @@ Plain HTML, CSS and JavaScript served by GitHub Pages. There is no build step an
 | Path | Page |
 |---|---|
 | `index.html` | Home: research, publications and talks, about, contact |
-| `hub.html` | [Hazcade](https://yadavsatyender.github.io/hub.html): Uttarakhand rainfall and river outlook, global hazard pulse, and a searchable catalogue of open datasets |
-| `himalaya.html` | [Indian Himalaya](https://yadavsatyender.github.io/himalaya.html): official alerts in force, the river outlook, and a map of past glacial lake outburst floods |
+| `hub.html` | [Hazcade](https://yadavsatyender.github.io/hub.html): global hazard pulse, and a searchable catalogue of open datasets |
+| `himalaya.html` | [Indian Himalaya](https://yadavsatyender.github.io/himalaya.html): official alerts in force, Indian landslide reports, and a map of past glacial lake outburst floods |
 | `hazcade-methods.html` | [How Hazcade works](https://yadavsatyender.github.io/hazcade-methods.html): inclusion criteria, how entries are checked, live-data methods, limits and references |
 | `blog.html`, `blog/` | News and stories: one page per post |
 | `papers/` | One page per published paper or preprint |
@@ -35,8 +35,6 @@ The live views fetch these sources in your browser when a page opens:
 
 | Source | Used for | Terms |
 |---|---|---|
-| [Open-Meteo](https://open-meteo.com) (ECMWF, GFS and ICON forecasts) | Rainfall outlook | CC BY 4.0 |
-| [GloFAS](https://global-flood.emergency.copernicus.eu) via Open-Meteo's flood API | River-flow outlook | CC BY 4.0 |
 | [GDACS](https://www.gdacs.org), [NASA EONET](https://eonet.gsfc.nasa.gov), [USGS](https://earthquake.usgs.gov) | Global hazard pulse | See each provider |
 | [BIPAD](https://bipadportal.gov.np/api/), [NVE](https://gis3.nve.no/map/rest/services/Mapservices/SkredHendelser/MapServer/1) | Nepal approved and verified reports, Norway registered release points | See each provider |
 | [NWS via IEM](https://mesonet.agron.iastate.edu/request/gis/lsrs.phtml), [IFRC GO](https://go.ifrc.org/) | Screened U.S. landslide reports and separate humanitarian context | See each provider |

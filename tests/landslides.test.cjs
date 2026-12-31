@@ -12,6 +12,12 @@ test('UTC bounds, duplicate revisions and quoted text',()=>{
   assert.equal(data.records.length,2);assert.equal(data.duplicates,1);
   assert.equal(data.records[1].note,'Mud slide, reported');
 });
+test('a bare inch mark is text, and a broken quote still fails closed',()=>{
+  const {records}=parse(row.replace('Rockslide','Mud slide after 1.37" of rain_ 0.22" in the last 3 hours'),row.replace('03020000','03030000'));
+  assert.equal(records.length,2);assert.equal(records[0].note,'Mud slide after 1.37" of rain, 0.22" in the last 3 hours');
+  assert.equal(parse(row.replace('Rockslide','"Rock slide" on road')).records[0].note,'"Rock slide" on road');
+  for(const bad of ['"Rock slide, reported','Rock slide, reported','"Rock slide, x" y'])assert.throws(()=>parse(row.replace('Rockslide',bad)));
+});
 test('no inference from generic obstruction, forecast, negation or empty remark',()=>{
   for(const note of ['tree branches','possible landslide','no rockfall','&&','landslide warning','']){
     assert.equal(parse(row.replace('Rockslide',note)).excluded,1);

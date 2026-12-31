@@ -25,7 +25,7 @@ def audit(page, origin):
     page.on('requestfailed',lambda r:requests.append([r.url.split('?')[0],r.failure]) if r.resource_type=='fetch' else None)
     page.route('**/analytics.js*',lambda r:r.abort())
     page.route('https://fonts.**/*',lambda r:r.abort())
-    for path, count in [('hub.html',10),('himalaya.html',4)]:
+    for path, count in [('hub.html',7),('himalaya.html',1)]:
         page.goto(origin+'/'+path,wait_until='domcontentloaded')
         try:
             page.wait_for_function("""n=>{

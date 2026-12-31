@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indian Himalaya | Hazcade</title>
-<meta name="description" content="Official alerts across the Indian Himalaya, the Uttarakhand precipitation and river outlook, and past glacial lake outburst floods, with a source for every figure.">
-<meta property="og:title" content="Indian Himalaya: alerts, rivers and past floods">
-<meta property="og:description" content="Official alerts across the Himalayan states, river flow against the normal range, and more than a thousand recorded glacial lake outburst floods on one map.">
+<meta name="description" content="Official alerts across the Indian Himalaya, Indian landslide reports and past glacial lake outburst floods, with a source for every figure.">
+<meta property="og:title" content="Indian Himalaya: alerts, landslides and past floods">
+<meta property="og:description" content="Official alerts across the Himalayan states, Indian landslide reports, and more than a thousand recorded glacial lake outburst floods on one map.">
 <meta name="theme-color" content="#F2F5F4">
 <link rel="canonical" href="https://yadavsatyender.github.io/himalaya.html">
 <meta property="og:type" content="website">
@@ -26,8 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap" rel="stylesheet">
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||h>=19||h<7?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="assets/site.css?v=3">
-<link rel="stylesheet" href="assets/outlook.css?v=5">
-<link rel="stylesheet" href="assets/srcstatus.css?v=2">
+<link rel="stylesheet" href="assets/srcstatus.css?v=3">
 <style>
 /* Stand-ins with the same letter widths as the web fonts, so the page does not jump when the web fonts arrive */
 @font-face{font-family:"Archivo fallback";src:local("Arial");size-adjust:98.2%;ascent-override:90%;descent-override:21.5%;line-gap-override:0%}
@@ -39,7 +38,7 @@
 .hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
 .hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:22.95em}
 .hero .by{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:16px 0 0}
-.counts{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:clamp(18px,2.4vw,36px);font-family:var(--sans)}
+.counts{display:grid;grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;gap:clamp(18px,2.4vw,36px);font-family:var(--sans)}
 .counts b{display:block;font-size:2.4rem;font-weight:720;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
 .counts span{display:block;font-size:.9rem;line-height:1.35;color:var(--scree);margin-top:6px}
 [lang=hi]{font-family:var(--sans)}
@@ -186,12 +185,11 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
     <div class="hero">
       <div>
         <h1>Indian Himalaya</h1>
-        <p class="lede">Official alerts in force from Ladakh to Arunachal Pradesh, the precipitation and river outlook for Uttarakhand, <a href="#landslides">Indian landslide reports</a> and the record of past glacial lake outburst floods.</p>
+        <p class="lede">Official alerts in force from Ladakh to Arunachal Pradesh, <a href="#landslides">Indian landslide reports</a> and the record of past glacial lake outburst floods.</p>
         <p class="by">Part of Hazcade, curated by Satyender Yadav. Indicative only, not a warning. <span lang="hi" class="hi-line">केवल जानकारी के लिए, यह चेतावनी नहीं है।</span></p>
       </div>
       <div class="counts" role="group" aria-label="This page at a glance">
         <div><b id="n-alerts">–</b><span>official alerts in force</span></div>
-        <div><b>8</b><span>river sites watched</span></div>
         <div><b id="n-glofs">–</b><span>past lake outburst floods mapped</span></div>
       </div>
     </div>
@@ -200,7 +198,7 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
     <section id="now" data-track-section="Himalaya now" aria-labelledby="now-h" style="border-top:0;padding-top:clamp(8px,2vw,24px)">
       <div class="sec-head">
         <h2 id="now-h">Now</h2>
-        <p>What official agencies are warning about across the six Himalayan states and union territories, and the precipitation forecast and how river flow compares with normal in Uttarakhand. Both refresh automatically while this page is visible.</p>
+        <p>What official agencies are warning about across the six Himalayan states and union territories. The list refreshes automatically while this page is visible.</p>
       </div>
       <div class="watch">
         <div class="wcard">
@@ -210,8 +208,8 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
         </div>
         <div class="wcard">
           <h3>Uttarakhand precipitation and river outlook <span class="hi" lang="hi">उत्तराखंड: वर्षा, बर्फ़बारी और नदी के बहाव का पूर्वानुमान</span></h3>
-          <p class="sub">Seven days starting today in India. Precipitation includes rain and the water equivalent of snow. GloFAS river flow is compared with seasonal norms.</p>
-          <div id="hw"></div>
+          <p class="sub">Precipitation, snowfall and river flow forecasts for eight catchments, on a map. Indicative only, not a warning.</p>
+          <p class="go"><a class="btn" href="https://hazcade.org/outlook/">Open the outlook on hazcade.org</a></p>
         </div>
       </div>
     </section>
@@ -338,21 +336,17 @@ h3 .hi,.sub .hi{display:block;font-weight:500;font-size:.85em;color:var(--scree)
 
   <footer class="site">
     <span>© 2026 Satyender Yadav. Page text CC BY 4.0. Data belong to their providers. <a href="hazcade-methods.html">How Hazcade works</a> · <a href="privacy.html">Privacy</a></span>
-    <span>Live data: SACHET (NDMA), <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, GloFAS (Copernicus EMS)</span>
+    <span>Live data: SACHET (NDMA)</span>
   </footer>
 </div>
 
 <script src="assets/quality.js?v=4"></script>
 <script src="assets/srcstatus.js?v=3"></script>
-<script src="assets/outlook.js?v=10"></script>
 <script>
 (function(){
 'use strict';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var nf=new Intl.NumberFormat('en-GB');
-
-/* ---------- Now: river outlook (shared with the Hub), with Hindi status lines ---------- */
-RiverOutlook(document.getElementById('hw'),{hindi:true});
 
 /* ---------- Now: official alerts via the relay (SACHET does not allow browsers on other sites) ---------- */
 (function(){
