@@ -329,7 +329,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
       <ul>
         <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
-        <li><a href="https://hazcade.org/">Hazcade</a></li>
+        <li><a href="#hub">Hazcade</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -702,7 +702,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
           <p class="lede">I am an engineer by training and a hazard researcher by choice. I came to disaster risk through watersheds: the same slopes and rivers that feed farms also fail and flood, and the people who live beside them are often the first to be hurt.</p>
           <p>I studied agricultural engineering in Udaipur, where I served as president of the university's Central Students' Union, speaking for about 4,000 students. That year taught me to listen first and to get things done together. An exchange in France in 2025 and my first international conference, in Sydney, showed me how much good work happens when people from different places share what they know.</p>
           <p>My research maps where landslides, floods and glacial lake outburst floods are most likely in the Indian Himalaya, and who and what stands in their path. I work mostly where data are scarce, with satellite records and open datasets, and I check my results against what actually happened.</p>
-          <p>Since March 2026 I have volunteered with UNESCO's Disaster Risk Reduction Unit, where I built the ICL Research Assistant, a tool that answers questions from the landslide literature and cites its sources. It taught me that evidence helps only when the people who need it can find it. The same idea is behind <a href="https://hazcade.org/">Hazcade</a>, the open data platform I founded.</p>
+          <p>Since March 2026 I have volunteered with UNESCO's Disaster Risk Reduction Unit, where I built the ICL Research Assistant, a tool that answers questions from the landslide literature and cites its sources. It taught me that evidence helps only when the people who need it can find it. The same idea is behind <a href="#hub">Hazcade</a>, the open data platform I founded.</p>
           <p>Above all, I want my research to serve the communities who live with these hazards: to start from the questions they face, use the best data and methods available, and end in something they can act on. That is the direction I want to keep working in, wherever the next step takes me.</p>
         </div>
       </div>
@@ -862,6 +862,20 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
       </div>
     </section>
   </main>
+<script>
+/* A link such as index.html#hub: pictures, fonts and posts above the section load after the browser has jumped,
+   and push it away. Hold the section in place until the page has settled, or until the reader scrolls. */
+(function(){
+  var id=location.hash.slice(1),t=id&&document.getElementById(id);
+  if(!t||!window.ResizeObserver)return;
+  var stop=['wheel','touchstart','keydown','pointerdown'],ro;
+  function hold(){if(Math.abs(t.getBoundingClientRect().top)>2)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY,behavior:'instant'});}
+  function end(){ro.disconnect();removeEventListener('load',hold);stop.forEach(function(e){removeEventListener(e,end);});}
+  ro=new ResizeObserver(hold);ro.observe(document.body);addEventListener('load',hold);
+  stop.forEach(function(e){addEventListener(e,end,{passive:true});});
+  addEventListener('load',function(){setTimeout(end,4000);});
+})();
+</script>
 
   <footer class="site">
     <span>© 2026 Satyender Yadav</span>
