@@ -25,25 +25,18 @@ def audit(page, origin):
     page.on('requestfailed',lambda r:requests.append([r.url.split('?')[0],r.failure]) if r.resource_type=='fetch' else None)
     page.route('**/analytics.js*',lambda r:r.abort())
     page.route('https://fonts.**/*',lambda r:r.abort())
-    for path, count in [('hub.html',7),('himalaya.html',1)]:
+    for path, count in [('himalaya.html',1)]:
         page.goto(origin+'/'+path,wait_until='domcontentloaded')
         try:
             page.wait_for_function("""n=>{
                 const a=Array.from(document.querySelectorAll('.ss')).flatMap(x=>x.hazHealth?.()||[]);
-                const context=document.querySelector('#pz-go');
-                return a.length===n && a.every(r=>r.status!=='loading') &&
-                  (!context || /Recent IFRC|No matches|unavailable/.test(context.textContent))
+                return a.length===n && a.every(r=>r.status!=='loading')
             }""",arg=count,timeout=110000)
         except Exception:
             errors.append(path+' adapter timeout')
         rows=page.evaluate("Array.from(document.querySelectorAll('.ss')).flatMap(x=>x.hazHealth?.()||[])")
         for r in rows:
             sources[path+'/'+r['key']]=r
-        if path=='hub.html':
-            sources['IFRC GO']={'status':page.evaluate("""()=>{
-                const msg=document.querySelector('#pz-go')?.textContent;
-                return !msg||msg.includes('unavailable')||!msg.match(/Recent IFRC|No matches/)?'unavailable':'available';
-            }""")}
         if not rows:
             errors.append('Missing source status on '+path)
     return dict(checked_at=dt.datetime.now(dt.timezone.utc).isoformat(),sources=sources,errors=errors,requests=requests)

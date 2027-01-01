@@ -26,7 +26,7 @@ The talk set these out plainly, because they decide how the results can be used.
 
 A multi-year inventory that screens out shadows, with every lake checked image by image. Then the susceptibility index and flood corridors are recomputed, and hydrodynamic runout is modelled for the lakes that are confirmed.
 
-The open datasets behind this kind of work are listed in Hazcade under [glacial lake outburst floods](hub.html?topic=glof#catalogue), and the [Indian Himalaya page](himalaya.html) maps past outburst floods across the region.
+The open datasets behind this kind of work are listed in Hazcade under [glacial lake outburst floods](https://hazcade.org/?topic=glof#catalogue), and the [Indian Himalaya page](himalaya.html) maps past outburst floods across the region.
 
 <figure><img src="posts/img/agu26-4-thank-you.webp" width="1600" height="901" loading="lazy" decoding="async" alt="Closing slide: Thank you. Satyender Yadav, open to collaboration on GLOF and multi-hazard risk in mountain regions, with QR codes for his website and LinkedIn."><figcaption>The closing slide.</figcaption></figure>
 

@@ -28,7 +28,7 @@ The gain is modest, and it comes from one district and one flood record, so it n
 
 Presenting at EGU was a milestone for me. Even online, listening to the other talks in the session, on flood forecasting, monitoring and recovery from around the world, gave me ideas I am still working through.
 
-The abstract is published by Copernicus: [Quantifying uncertainty in Himalayan flood susceptibility mapping (EGU26-20654)](https://doi.org/10.5194/egusphere-egu26-20654). For open flood data, see the [flood datasets in Hazcade](hub.html?topic=flood#catalogue).
+The abstract is published by Copernicus: [Quantifying uncertainty in Himalayan flood susceptibility mapping (EGU26-20654)](https://doi.org/10.5194/egusphere-egu26-20654). For open flood data, see the [flood datasets in Hazcade](https://hazcade.org/?topic=flood#catalogue).
 
 ## On LinkedIn
 

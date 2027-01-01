@@ -289,19 +289,16 @@ def local(rows,meta,root=ROOT):
     if not rows or names!=set(meta.get('datasets',{})):
         errors.append('Catalogue and explorer records disagree')
     for filename,expected in [
-        ('hub.html',{'c-all':len(rows),'c-api':count['api'],'c-gee':count['gee']}),
-        ('hazcade-methods.html',{'g-n':len(rows),**{'g-'+k:count[k] for k in ['api','gee','lic','cite']},
-                                 **{'t-'+k:count[k] for k in ['ran','rules','note','api']}})]:
+        ('index.html',{'hs-n':len(rows),'hs-g':count['gee']})]:
         page=(root/filename).read_text()
         for k,v in expected.items():
             match=re.search('id="'+k+'">([0-9]+)<',page)
             if not match or int(match[1])!=v:
                 errors.append(f'{filename} {k} expected {v}')
-        if filename=='hub.html':
-            graph=json.loads(re.search(r'application/ld\+json">(.*?)</script>',page,re.S)[1])['@graph']
-            listed=[x['name'] for x in graph if x.get('@type')=='Dataset']
-            if sorted(listed)!=sorted(names) or f'{len(rows)} open datasets' not in graph[0]['description']:
-                errors.append('JSON-LD and catalogue disagree')
+    for filename in ('hub.html','hazcade-methods.html'):    # old addresses that lead to hazcade.org
+        page=(root/filename).read_text()
+        if 'location.replace(to)' not in page or 'rel="canonical" href="https://hazcade.org/' not in page:
+            errors.append(filename+' no longer leads to hazcade.org')
     stac=[]
     for path in sorted(root.rglob('*')):
         if path.suffix.lower() not in ('.json','.geojson') or any(i in ['.git','node_modules','reports','.venv'] for i in path.relative_to(root).parts):

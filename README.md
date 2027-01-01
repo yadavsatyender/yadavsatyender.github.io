@@ -1,6 +1,6 @@
 # yadavsatyender.github.io
 
-Source of [yadavsatyender.github.io](https://yadavsatyender.github.io), the research website of Satyender Yadav (multi-hazard risk in the Indian Himalaya), and of **Hazcade**, an open data platform for hydroclimatic extremes and multi-hazard risk.
+Source of [yadavsatyender.github.io](https://yadavsatyender.github.io), the research website of Satyender Yadav (multi-hazard risk in the Indian Himalaya), and home of the catalogue data and suggestion forms of **Hazcade**, an open data platform for hydroclimatic extremes and multi-hazard risk. Hazcade itself is at [hazcade.org](https://hazcade.org/).
 
 Plain HTML, CSS and JavaScript served by GitHub Pages. There is no build step and no framework.
 
@@ -9,9 +9,8 @@ Plain HTML, CSS and JavaScript served by GitHub Pages. There is no build step an
 | Path | Page |
 |---|---|
 | `index.html` | Home: research, publications and talks, about, contact |
-| `hub.html` | [Hazcade](https://yadavsatyender.github.io/hub.html): global hazard pulse, and a searchable catalogue of open datasets |
+| `hub.html`, `hazcade-methods.html` | The former Hazcade pages. They lead old links to the same dataset, topic or section on [hazcade.org](https://hazcade.org/) |
 | `himalaya.html` | [Indian Himalaya](https://yadavsatyender.github.io/himalaya.html): official alerts in force, Indian landslide reports, and a map of past glacial lake outburst floods |
-| `hazcade-methods.html` | [How Hazcade works](https://yadavsatyender.github.io/hazcade-methods.html): inclusion criteria, how entries are checked, live-data methods, limits and references |
 | `blog.html`, `blog/` | News and stories: one page per post |
 | `papers/` | One page per published paper or preprint |
 | `privacy.html` | How the site's visitor statistics work, and how to opt out |
@@ -27,17 +26,14 @@ That is the concept DOI: use it for Hazcade in general; it always opens the late
 
 ## Suggest a dataset or a correction
 
-Use the [dataset suggestion form](https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=suggest-dataset.yml) or the [correction form](https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml). Each suggestion is checked against the provider's own pages, and any citation against Crossref or DataCite, before it is listed. No GitHub account? Use the email link on the [Hazcade page](https://yadavsatyender.github.io/hub.html#suggest).
+Use the [dataset suggestion form](https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=suggest-dataset.yml) or the [correction form](https://github.com/yadavsatyender/yadavsatyender.github.io/issues/new?template=correction.yml). Each suggestion is checked against the provider's own pages, and any citation against Crossref or DataCite, before it is listed. No GitHub account? Use the email link on the [Hazcade research guide](https://hazcade.org/guide.html).
 
 ## Data sources
 
-The live views fetch these sources in your browser when a page opens:
+The Indian Himalaya page reads this source when it opens:
 
 | Source | Used for | Terms |
 |---|---|---|
-| [GDACS](https://www.gdacs.org), [NASA EONET](https://eonet.gsfc.nasa.gov), [USGS](https://earthquake.usgs.gov) | Global hazard pulse | See each provider |
-| [BIPAD](https://bipadportal.gov.np/api/), [NVE](https://gis3.nve.no/map/rest/services/Mapservices/SkredHendelser/MapServer/1) | Nepal approved and verified reports, Norway registered release points | See each provider |
-| [NWS via IEM](https://mesonet.agron.iastate.edu/request/gis/lsrs.phtml), [IFRC GO](https://go.ifrc.org/) | Screened U.S. landslide reports and separate humanitarian context | See each provider |
 | [SACHET](https://sachet.ndma.gov.in) (National Disaster Management Authority, India) | Official alerts on the Himalaya page | See provider |
 
 Files kept in `assets/data/`:

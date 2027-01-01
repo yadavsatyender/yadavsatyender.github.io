@@ -81,7 +81,7 @@ class AuditTest(unittest.TestCase):
         meta=q.load(q.DATA/'datasets-meta.json')
         report=q.local(rows+[rows[0]],meta)
         self.assertTrue(any('duplicate' in e for e in report['errors']))
-        self.assertTrue(any('c-all' in e for e in report['errors']))
+        self.assertTrue(any('hs-n' in e for e in report['errors']))
 
     def test_missing_required_field(self):
         rows=q.load(q.DATA/'datasets.json')

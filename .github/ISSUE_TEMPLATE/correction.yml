@@ -8,7 +8,7 @@ body:
       value: |
         Thank you for taking the time. Corrections are checked against the source you give, made in the live catalogue, and carried into the next version archived on Zenodo.
 
-        This page is public. Please don't include phone numbers or other personal details. No GitHub account? [Email the details instead](https://yadavsatyender.github.io/hub.html#suggest).
+        This page is public. Please don't include phone numbers or other personal details. No GitHub account? [Email the details instead](https://hazcade.org/guide.html#suggest).
   - type: input
     id: dataset
     attributes:

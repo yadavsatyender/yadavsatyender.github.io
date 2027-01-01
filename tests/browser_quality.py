@@ -8,6 +8,24 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from live_health import sync_playwright,serve
 
 T=dt.datetime(2026,8,20,12,tzinfo=dt.timezone.utc)
+# Every kind of old link and where it must lead
+MOVED={
+    '/hub.html':'/',
+    '/hub.html#live':'/live/',
+    '/hub.html#pulse-card':'/live/',
+    '/hub.html?topic=glof#catalogue':'/?topic=glof#catalogue',
+    '/hub.html?topic=flood&access=api#catalogue':'/?topic=flood&access=api#catalogue',
+    '/hub.html?compare=era5-land,chirps#catalogue':'/?compare=era5-land,chirps#catalogue',
+    '/hub.html?topic=drought':'/?topic=drought#catalogue',
+    '/hub.html#era5-land':'/#era5-land',
+    '/hub.html#catalogue&q=rainfall':'/#catalogue&q=rainfall',
+    '/hub.html#cite':'/#cite',
+    '/hub.html#suggest':'/guide.html#suggest',
+    '/hub.html#roadmap':'/',
+    '/hazcade-methods.html':'/hazcade-methods.html',
+    '/hazcade-methods.html#freshness':'/hazcade-methods.html#freshness',
+    '/hazcade-methods.html#river-model':'/hazcade-methods.html#outlook',
+}
 def iso(offset=0):
     return (T+dt.timedelta(minutes=offset)).isoformat()
 
@@ -16,66 +34,33 @@ def test(browser,width,origin):
     page.set_default_timeout(9000)
     errors=[]
     page.on('pageerror',lambda err:errors.append(str(err)))
-    mode=['down']
-    calls=[]
     def respond(route):
         u=route.request.url
-        calls.append(u)
         if u.startswith(origin):
             return route.abort() if 'analytics.js' in u else route.continue_()
-        if route.request.resource_type!='fetch' or mode[0]=='down':
-            return route.abort()
-        obj={}
-        if 'earthquake.usgs.gov' in u:
-            if mode[0]=='invalid':
-                obj={'error':'malformed'}
-            else:
-                generated=T+dt.timedelta(minutes=(-50 if mode[0]=='stale' else 12))
-                obj=dict(type='FeatureCollection',features=[],metadata=dict(count=0,status=200,generated=int(generated.timestamp()*1000)))
-        elif 'gdacs.org' in u:
-            obj=dict(features=[])
-        elif 'eonet' in u:
-            obj=dict(events=[])
-        elif 'bipad' in u or 'ifrc' in u:
-            obj=dict(results=[])
-        elif 'nve.no' in u:
-            obj=dict(features=[],geometryType='esriGeometryPoint',spatialReference={'wkid':4326})
-        elif 'mesonet' in u:
-            return route.fulfill(body='VALID,LAT,LON,WFO,TYPETEXT,CITY,STATE,SOURCE,REMARK\n',headers={'Access-Control-Allow-Origin':'*'})
-        elif 'workers.dev/himalaya' in u:
-            obj=dict(fetched=iso(),alerts=[],failed=['Ladakh'])
-        elif 'workers.dev' in u:
-            return route.abort()
-        return route.fulfill(json=obj,headers={'Access-Control-Allow-Origin':'*'})
+        if u.startswith('https://hazcade.org/') and route.request.resource_type=='document':
+            return route.fulfill(body='<title>Hazcade</title>',content_type='text/html')
+        if 'workers.dev/himalaya' in u:
+            return route.fulfill(json=dict(fetched=iso(),alerts=[],failed=['Ladakh']),headers={'Access-Control-Allow-Origin':'*'})
+        return route.abort()
     page.route('**/*',respond)
     page.clock.install(time=T)
-    page.goto(origin+'/hub.html',wait_until='domcontentloaded')
-    page.wait_for_selector('#pulse-msg .state-msg')
-    assert 'None of the map feeds' in page.inner_text('#pulse-msg')
-    assert 'zero' not in page.inner_text('#pz-sum').lower()
-    mode[0]='invalid'
-    def jump(n):
-        page.clock.fast_forward(n*60000)
+    for old,new in MOVED.items():
+        page.goto('about:blank')
+        page.goto(origin+old,wait_until='commit')
+        page.wait_for_url('https://hazcade.org/**')
+        assert page.url=='https://hazcade.org'+new,(old,page.url)
     def state(k,v):
         page.wait_for_selector(f'.ss tr[data-source="{k}"][data-state="{v}"]',state='attached')
-    jump(6);state('u','invalid')
-    assert 'recorded no earthquakes' not in page.inner_text('#pz-sum')
-    mode[0]='ok';jump(6);state('u','empty')
-    assert page.inner_text('#pulse-msg')==''
-    assert page.locator('#pz-types').is_visible()
-    jump(62);state('u','stale')
-    assert 'recorded no earthquakes' not in page.inner_text('#pz-sum')
-    assert not [u for u in calls if 'open-meteo' in u or 'workers.dev/rain' in u],calls
-    assert page.locator('#live a[href="https://hazcade.org/outlook/"]').count()==1
-    assert page.locator('.ds').count()>0
-    assert page.locator('.ds').first.get_by_text('Access and citation checks').count()==1
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     page.goto(origin+'/himalaya.html',wait_until='domcontentloaded')
+    state('sachet','partial')
+    page.clock.fast_forward(70*60000)
     state('sachet','stale')
     assert page.inner_text('#n-alerts')=='–'
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     assert not errors,errors
     page.close()
-    print('PASS',width,'outage, malformed, empty recovery, stale, no outlook requests, catalogue, alert expiry')
+    print('PASS',width,'old Hazcade links, alert expiry')
 
 if __name__=='__main__':
     server,origin=serve()

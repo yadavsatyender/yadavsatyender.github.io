@@ -71,7 +71,7 @@ function make(el,opt){
     }).join('');
     el.innerHTML='<details'+(open?' open':'')+'><summary data-track="Data status" data-track-detail="'+esc(opt.id||'')+'"><span class="ss-h">Data status</span><span class="ss-sum">'+(any?head:'')+'</span></summary>'
       +'<div class="ss-body"><table class="ss-tab"><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Times, in UTC</th></tr></thead><tbody>'+body+'</tbody></table>'
-      +'<p class="ss-basis">Age is assessed separately from completeness. A failed check or an empty list cannot establish safety. Times refer to this visit. <a href="hazcade-methods.html#freshness">How freshness is judged</a></p></div></details>';
+      +'<p class="ss-basis">Age is assessed separately from completeness. A failed check or an empty list cannot establish safety. Times refer to this visit. <a href="https://hazcade.org/hazcade-methods.html#freshness">How freshness is judged</a></p></div></details>';
     var d=el.querySelector('details'); d.addEventListener('toggle',function(){open=d.open;});
     if(hadFocus)el.querySelector(focusLink?'a':'summary').focus({preventScroll:true});
   }

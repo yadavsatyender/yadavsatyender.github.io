@@ -48,7 +48,7 @@ Outside the sessions there was Sydney. Standing in front of the Opera House with
 
 I will always cherish my time in Australia. I am grateful to the Australia India Water Centre and Western Sydney University for the chance to present, and to everyone who made a first-time visitor feel welcome.
 
-More about the forum is on the [AIWC@5 page](https://aiwc.org.au/aiwc5/). For open drought data, see the [drought datasets in Hazcade](hub.html?topic=drought#catalogue).
+More about the forum is on the [AIWC@5 page](https://aiwc.org.au/aiwc5/). For open drought data, see the [drought datasets in Hazcade](https://hazcade.org/?topic=drought#catalogue).
 
 ## On LinkedIn
 

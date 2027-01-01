@@ -18,7 +18,7 @@ python tests/browser_quality.py
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [Hazcade](http://127.0.0.1:8000/hub.html), [Himalaya](http://127.0.0.1:8000/himalaya.html) and [Methods](http://127.0.0.1:8000/hazcade-methods.html#freshness). Check the expandable Data status section, map filters, comparison controls and forecast table. The fixture test blocks external feed access. PySTAC may fetch official schemas for older versions. Where a browser already exists, pass its executable as the first argument to `tests/browser_quality.py` or via `--chromium` for live checks.
+Open [Himalaya](http://127.0.0.1:8000/himalaya.html). The former Hazcade pages lead to hazcade.org. Check the expandable Data status section, map filters, comparison controls and forecast table. The fixture test blocks external feed access. PySTAC may fetch official schemas for older versions. Where a browser already exists, pass its executable as the first argument to `tests/browser_quality.py` or via `--chromium` for live checks.
 
 After stopping the preview server, run optional real network checks separately.
 
