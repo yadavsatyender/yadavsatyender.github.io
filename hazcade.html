@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazcade, my open data platform | Satyender Yadav</title>
+<meta name="description" content="Hazcade is the open platform founded by Satyender Yadav for data on hydroclimatic extremes and multi-hazard risk: what it offers, how entries are checked, how to cite it and how it grows.">
+<meta name="theme-color" content="#F2F5F4">
+<link rel="canonical" href="https://yadavsatyender.github.io/hazcade.html">
+<meta property="og:title" content="Hazcade, my open data platform | Satyender Yadav">
+<meta property="og:description" content="Hazcade is the open platform founded by Satyender Yadav for data on hydroclimatic extremes and multi-hazard risk: what it offers, how entries are checked, how to cite it and how it grows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yadavsatyender.github.io/hazcade.html">
+<meta property="og:site_name" content="Satyender Yadav">
+<meta property="og:image" content="https://yadavsatyender.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hazcade: open data for hydroclimatic extremes and multi-hazard risk">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var h=new Date().getHours();t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||h>=19||h<7?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<style>
+.hub-hero{padding:clamp(24px,5vw,64px) 0 clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hub-hero h1{font-weight:720;font-stretch:112%;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0}
+.hub-logo{line-height:0}
+.hub-logo img{display:block;height:56px;width:auto;max-width:100%}
+:root[data-theme="dark"] .hub-logo .logo-on-light,:root:not([data-theme="dark"]) .hub-logo .logo-on-dark{display:none}
+@media (max-width:480px){.hub-logo img{height:48px}}
+.hub-hero .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin:0;max-width:21.95em}
+.hub-hero .by{font-family:var(--sans);font-size:.95rem;color:var(--scree);margin:16px 0 0;line-height:1.7;contain:inline-size} /* contain: this line never widens the column, so the counts stay put */
+.hub-hero .go{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.why{margin-top:12px;font-family:var(--sans);font-size:.9rem}
+.why summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;color:var(--scree);border:1px solid var(--rule);border-radius:999px;padding:.28em .8em}
+.why summary::-webkit-details-marker{display:none}
+.why summary::after{content:"+";font-weight:600;line-height:1}
+.why[open] summary::after{content:"\2212"}
+.why summary:hover{color:var(--ink);border-color:var(--contour-major)}
+.why p{margin:10px 0 0;max-width:52ch;color:var(--scree);line-height:1.5}
+.why p b{color:var(--ink);font-weight:620}
+.counts{display:flex;gap:clamp(20px,3vw,40px);font-family:var(--sans);flex-wrap:wrap}
+@media (min-width:961px){ /* name across the top; figures beside the intro, set off by a hairline */
+  .hub-hero{grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:24px;column-gap:clamp(40px,5vw,80px)}
+  .hub-hero .hub-name{grid-column:1/-1}
+  .hub-hero .counts{border-left:1px solid var(--rule);padding-left:clamp(28px,3.5vw,52px)}
+}
+.counts b{display:block;font-size:2.4rem;font-weight:720;font-stretch:112%;line-height:1}
+.counts span{font-size:.9rem;color:var(--scree)}
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:r}
+.road li{padding:16px 18px 0 0;border-top:3px solid var(--contour)}
+.road li.done{border-top-color:var(--lake)}
+.road li::before{counter-increment:r;content:"Stage " counter(r);display:block;font-family:var(--sans);font-size:.8rem;color:var(--scree);margin-bottom:6px}
+.road h3{font-size:1.02rem}
+.road p{margin:0;font-size:.95rem;color:var(--scree)}
+.road .st{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--lake);display:block;margin-top:8px}
+.road li:not(.done) .st{color:var(--silt)}
+.contrib{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+
+/* Cite */
+.citebox{max-width:900px}
+.citebox .ref{font-size:1.08rem;line-height:1.55;margin:0;padding-left:16px;border-left:3px solid var(--lake);overflow-wrap:anywhere}
+.citebox .note{font-family:var(--sans);font-size:.92rem;color:var(--scree);line-height:1.5;margin:14px 0 0;max-width:70ch}
+.citebox .contrib{margin-top:22px}
+.citebox .dois{font-family:var(--sans);font-size:.95rem;display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:18px 0 0}
+.citebox .dois dt{color:var(--scree)}
+.citebox .dois dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:560px){.citebox .dois{grid-template-columns:1fr;gap:2px}.citebox .dois dd{margin-bottom:10px}}
+@media (max-width:960px){.hub-hero{grid-template-columns:1fr;row-gap:16px}.hub-hero .counts{margin-top:8px}.road{grid-template-columns:1fr 1fr;row-gap:24px}}
+@media (max-width:560px){.road{grid-template-columns:1fr}}
+.hub-views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,40px)}
+.hub-view{display:block;color:var(--ink);text-decoration:none}
+.hub-pic{display:block;overflow:hidden;border-radius:4px;border:1px solid var(--rule);background:#050d10;margin-bottom:16px}
+.hub-pic img{display:block;width:100%;height:auto}
+.hub-view:hover .hub-pic{border-color:var(--lake)}
+.hub-view h2{font-size:1.3rem;font-stretch:105%;margin:0 0 4px}
+.hub-view p{margin:0 0 8px;font-size:1rem;color:var(--scree)}
+.hub-open{font-family:var(--sans);font-size:.95rem;color:var(--lake);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.hub-view:hover .hub-open{text-decoration-thickness:2px}
+:root[data-theme="dark"] .hub-pic .on-light,:root:not([data-theme="dark"]) .hub-pic .on-dark{display:none}
+.hub-note{font-family:var(--sans);font-size:.8125rem;line-height:1.5;color:var(--scree)}
+.hub-note{margin:18px 0 0;max-width:110ch}
+.hub-topics{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;margin-top:clamp(32px,4vw,48px);padding:18px 0 0;border-top:1px solid var(--rule);font-family:var(--sans)}
+.hub-topics h2{font-weight:620;font-stretch:100%;letter-spacing:0;line-height:1.4;font-size:1.05rem;margin:0}
+.hub-topics ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0}
+@media (max-width:760px){.hub-views{grid-template-columns:1fr}}
+
+.copied{font-family:var(--sans);font-size:.875rem;color:var(--lake);min-height:1.4em;margin:10px 0 0}
+.nw{white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="index.html">Satyender Yadav</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="hazcade.html" aria-current="page">Hazcade</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li class="theme-item"><button type="button" class="theme-toggle" aria-label="Switch colour mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="theme-tip" aria-hidden="true">Switch colour mode</span></button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hub-hero">
+      <div class="hub-name">
+        <h1 class="hub-logo"><img class="logo-on-light" src="assets/hazcade-logo-light-bg.svg?v=1" alt="Hazcade" width="210" height="56"><img class="logo-on-dark" src="assets/hazcade-logo-dark-bg.svg?v=1" alt="Hazcade" width="210" height="56"></h1>
+        <details class="why">
+          <summary data-track="Why Hazcade">Why Hazcade?</summary>
+          <p><b>Haz</b>ard + cas<b>cade</b>. Hazards often interact, and one can trigger the next, as when heavy rain sets off a landslide that dams a river.</p>
+        </details>
+      </div>
+      <div>
+        <p class="lede">Open data for hydroclimatic extremes and <span class="nw">multi-hazard</span> risk, in one place: what exists, where to get it, how to cite it, and a live view of what is happening now.</p>
+        <p class="by">Founded and curated by Satyender Yadav. Free to use, and <a href="https://hazcade.org/guide.html#suggest">open to contributions</a>.<br><a href="#checks">How entries are checked</a> · <a href="#cite">How to cite</a> · <a href="#roadmap">How it grows</a></p>
+        <p class="go"><a class="btn" href="https://hazcade.org/">Visit hazcade.org</a> <a class="btn ghost" href="https://hazcade.org/#catalogue">Search the catalogue</a></p>
+      </div>
+      <div class="counts" role="group" aria-label="Hazcade at a glance">
+        <div><b id="hz-n">182</b><span>datasets</span></div>
+        <div><b id="hz-g">43</b><span>in Earth Engine</span></div>
+        <div><b id="hz-a">15</b><span>with an API</span></div>
+      </div>
+    </div>
+
+    <section id="explore" data-track-section="Hazcade previews" aria-label="Live pages on hazcade.org" style="border-top:0;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(36px,5vw,56px)">
+      <div class="hub-views">
+        <a class="hub-view" href="https://hazcade.org/live/">
+          <span class="hub-pic"><img src="assets/img/hazcade-live-560.webp" srcset="assets/img/hazcade-live-560.webp 560w, assets/img/hazcade-live-1100.webp 1100w" sizes="(max-width:760px) 92vw, 570px" width="1100" height="878" loading="lazy" decoding="async" alt="Hazcade&#39;s globe centred on the Indian Ocean, with symbols for earthquakes, volcanoes, floods, droughts and wildfires"></span>
+          <h2>Live hazards of the world</h2>
+          <p>Earthquakes, floods, cyclones, volcanoes, droughts and wildfires from official and open feeds.</p>
+          <span class="hub-open">Open the live globe</span>
+        </a>
+        <a class="hub-view" href="https://hazcade.org/outlook/">
+          <span class="hub-pic"><img class="on-light" src="assets/img/hazcade-outlook-light-560.webp" srcset="assets/img/hazcade-outlook-light-560.webp 560w, assets/img/hazcade-outlook-light-1100.webp 1100w" sizes="(max-width:760px) 92vw, 570px" width="1100" height="878" loading="lazy" decoding="async" alt="Map of Uttarakhand with the land draining to Rudraprayag coloured by forecast rain and snow"><img class="on-dark" src="assets/img/hazcade-outlook-dark-560.webp" srcset="assets/img/hazcade-outlook-dark-560.webp 560w, assets/img/hazcade-outlook-dark-1100.webp 1100w" sizes="(max-width:760px) 92vw, 570px" width="1100" height="878" loading="lazy" decoding="async" alt="Map of Uttarakhand with the land draining to Rudraprayag coloured by forecast rain and snow"></span>
+          <h2>Uttarakhand Hydrometeorological Outlook</h2>
+          <p>Precipitation, snowfall and river flow forecasts for eight Himalayan catchments.</p>
+          <span class="hub-open">Open the Outlook</span>
+        </a>
+      </div>
+      <p class="hub-note">Still pictures from 1 January 2027, not current conditions. Globe: NASA Blue Marble. State boundary: Survey of India, simplified. Terrain: produced using Copernicus WorldDEM-30 and WorldDEM-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. <a href="https://hazcade.org/credits.txt">All credits</a></p>
+
+      <div class="hub-topics">
+        <h2 id="hub-topics-h">Browse the catalogue</h2>
+        <ul aria-labelledby="hub-topics-h"><li><a href="https://hazcade.org/?topic=flood#catalogue">Flood</a></li><li><a href="https://hazcade.org/?topic=landslide#catalogue">Landslide</a></li><li><a href="https://hazcade.org/?topic=glof#catalogue">Glacial lake outburst flood</a></li><li><a href="https://hazcade.org/?topic=drought#catalogue">Drought</a></li><li><a href="https://hazcade.org/?topic=multi#catalogue">Multi-hazard</a></li><li><a href="https://hazcade.org/?topic=exposure#catalogue">Exposure</a></li><li><a href="https://hazcade.org/?topic=vulnerability#catalogue">Vulnerability</a></li></ul>
+      </div>
+    </section>
+
+    <section id="checks" data-track-section="How entries are checked" aria-labelledby="checks-h">
+      <div class="sec-head" style="margin-bottom:0">
+        <h2 id="checks-h">How entries are checked</h2>
+        <div>
+          <p>I founded Hazcade, and I run it and choose what goes into it. Links, licences and citations are checked against each provider’s own pages and the DOI registries. Details nobody has confirmed are marked “Not verified yet”.</p>
+          <p style="margin-top:.8em"><a href="https://hazcade.org/hazcade-methods.html">Read the full methods</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite" data-track-section="Cite Hazcade" aria-labelledby="cite-h">
+      <div class="sec-head">
+        <h2 id="cite-h">Cite Hazcade</h2>
+        <p>Each release of the catalogue is archived on Zenodo. In research, cite the version you used, so that others can find exactly the same list. To refer to Hazcade in general, use the DOI for all versions.</p>
+      </div>
+      <div class="citebox">
+        <p class="ref">Yadav, S. (2026). <i>Hazcade: a curated catalogue of data sources for hydroclimatic extremes and multi-hazard risk</i> (Version 1.1) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25793120">https://doi.org/10.5281/zenodo.25793120</a></p>
+        <dl class="dois">
+          <dt>Hazcade in general: concept DOI, always the latest version</dt><dd><a href="https://doi.org/10.5281/zenodo.25413017">10.5281/zenodo.25413017</a></dd>
+          <dt>Research: version DOI, version 1.1</dt><dd><a href="https://doi.org/10.5281/zenodo.25793120">10.5281/zenodo.25793120</a>, 182 datasets, released 30 December 2026</dd>
+          <dt>Earlier version 1.0</dt><dd><a href="https://doi.org/10.5281/zenodo.25413018">10.5281/zenodo.25413018</a>, 101 datasets, released 19 December 2026</dd>
+        </dl>
+        <p class="note">When you use a dataset from the catalogue, cite its provider too, as shown in its entry.</p>
+        <div class="contrib">
+          <button type="button" class="btn" data-track="Copy BibTeX" data-track-detail="Hazcade (Zenodo)" data-bib="@misc{yadav2026hazcade_v1_1,&#10;  author={Yadav, Satyender},&#10;  title={{Hazcade}: a curated catalogue of data sources for hydroclimatic extremes and multi-hazard risk},&#10;  year={2026},&#10;  publisher={Zenodo},&#10;  version={1.1},&#10;  doi={10.5281/zenodo.25793120},&#10;  url={https://doi.org/10.5281/zenodo.25793120},&#10;  note={Data set}&#10;}">Copy BibTeX for version 1.1</button>
+          <button type="button" class="btn ghost" data-track="Copy BibTeX" data-track-detail="Hazcade, all versions (Zenodo)" data-bib="@misc{yadav2026hazcade,&#10;  author={Yadav, Satyender},&#10;  title={{Hazcade}: a curated catalogue of data sources for hydroclimatic extremes and multi-hazard risk},&#10;  year={2026},&#10;  publisher={Zenodo},&#10;  doi={10.5281/zenodo.25413017},&#10;  url={https://doi.org/10.5281/zenodo.25413017},&#10;  note={Data set}&#10;}">Copy BibTeX for all versions</button>
+          <a class="btn ghost" href="https://zenodo.org/records/25793120">View on Zenodo</a>
+        </div>
+        <p class="copied" id="copied" role="status"></p>
+      </div>
+    </section>
+
+    <section id="roadmap" data-track-section="Roadmap" aria-labelledby="road-h">
+      <div class="sec-head">
+        <h2 id="road-h">How Hazcade grows</h2>
+        <p>The aim is one place where anyone working on hydroclimatic extremes and multi-hazard risk can find the data, the code and the evidence. It grows in stages, and you can help.</p>
+      </div>
+      <ol class="road">
+        <li class="done"><h3>Catalogue</h3><p>Curated open datasets with access routes and citations.</p><span class="st">Live</span></li>
+        <li class="done"><h3>Live watch</h3><p>Global hazard events from open feeds.</p><span class="st">Live</span></li>
+        <li class="done"><h3>Community submissions</h3><p>Anyone can suggest a dataset or a correction, through a short form or by email; each is checked before it is listed.</p><span class="st">Open</span></li>
+        <li><h3>Region pages</h3><p>Pages with local alerts, past events and forecasts. The <a href="himalaya.html">Indian Himalaya page</a> and the <a href="https://hazcade.org/outlook/">Uttarakhand Outlook</a> are live; an accuracy check of the Outlook comes next.</p><span class="st">In progress</span></li>
+        <li><h3>Ask Hazcade</h3><p>AI search over datasets and literature with cited answers, built like the research assistant I made for the <a href="https://unescodrr.github.io/iclarticles/">International Consortium on Landslides (ICL)</a>.</p><span class="st">Planned</span></li>
+      </ol>
+      <div class="contrib">
+        <a class="btn" href="https://hazcade.org/guide.html#suggest" data-track="Suggest a dataset" data-track-detail="roadmap">Suggest a dataset</a>
+        <a class="btn ghost" href="https://hazcade.org/assets/data/datasets.json">Get the catalogue as JSON</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span>© 2026 Satyender Yadav. <a href="privacy.html">Privacy</a></span>
+    <span>The platform itself is at <a href="https://hazcade.org/">hazcade.org</a></span>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+var st=document.getElementById('copied');
+document.querySelectorAll('[data-bib]').forEach(function(b){b.addEventListener('click',function(){
+  var x=b.getAttribute('data-bib');
+  var done=function(){st.textContent='BibTeX copied.';setTimeout(function(){st.textContent='';},2500);};
+  var old=function(){var t=document.createElement('textarea');t.value=x;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();if(ok)done();else st.textContent='Your browser blocked copying. Use the DOI page to export the citation.';};
+  try{navigator.clipboard.writeText(x).then(done,old);}catch(e){old();}
+});});
+})();
+</script>
+<script src="assets/theme.js?v=3" defer></script>
+<script src="assets/analytics.js" defer></script>
+</body>
+</html>

@@ -249,34 +249,6 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
 .hubteaser .stats span{font-size:.9rem;color:var(--scree)}
 .hubteaser p{max-width:var(--measure)}
 
-.hub-views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);margin-top:clamp(36px,5vw,60px)}
-.hub-view{display:block;color:var(--ink);text-decoration:none}
-.hub-pic{display:block;overflow:hidden;border-radius:4px;border:1px solid var(--rule);background:#050d10;margin-bottom:16px}
-.hub-pic img{display:block;width:100%;height:auto}
-.hub-view:hover .hub-pic{border-color:var(--lake)}
-.hub-view h3{margin:0 0 4px}
-.hub-view p{margin:0 0 8px;font-size:1rem;color:var(--scree)}
-.hub-open{font-family:var(--sans);font-size:.95rem;color:var(--lake);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.hub-view:hover .hub-open{text-decoration-thickness:2px}
-:root[data-theme="dark"] .hub-pic .on-light,:root:not([data-theme="dark"]) .hub-pic .on-dark{display:none}
-.hub-note,.hub-small{font-family:var(--sans);font-size:.8125rem;line-height:1.5;color:var(--scree)}
-.hub-note{margin:18px 0 0;max-width:110ch}
-.hub-topics{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;margin-top:clamp(32px,4vw,48px);padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--sans)}
-.hub-topics h3,.hub-more h3{font-size:1.05rem;margin:0}
-.hub-topics ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0}
-.hub-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,44px)}
-.hub-more h3{margin-bottom:10px}
-.hub-more p{margin:0 0 .8em;font-size:1rem;line-height:1.55}
-.hub-more .hub-small{font-size:.875rem}
-.hub-more .hub-go{margin-bottom:6px}
-.hub-more .copied{margin-bottom:4px}
-.hub-more .hub-ref{overflow-wrap:anywhere}
-.hub-more dl{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px 12px;margin:0 0 1em;font-size:1rem;line-height:1.5}
-.hub-more dt{font-family:var(--sans);font-size:.875rem;line-height:1.7;color:var(--scree)}
-.hub-more dd{margin:0}
-@media (max-width:900px){.hub-more{grid-template-columns:1fr}}
-@media (max-width:760px){.hub-views{grid-template-columns:1fr}}
-
 /* Contact */
 .phd{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px)}
 .phd h2{margin:0}
@@ -329,7 +301,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
       <ul>
         <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
-        <li><a href="#hub">Hazcade</a></li>
+        <li><a href="hazcade.html">Hazcade</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -702,7 +674,7 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
           <p class="lede">I am an engineer by training and a hazard researcher by choice. I came to disaster risk through watersheds: the same slopes and rivers that feed farms also fail and flood, and the people who live beside them are often the first to be hurt.</p>
           <p>I studied agricultural engineering in Udaipur, where I served as president of the university's Central Students' Union, speaking for about 4,000 students. That year taught me to listen first and to get things done together. An exchange in France in 2025 and my first international conference, in Sydney, showed me how much good work happens when people from different places share what they know.</p>
           <p>My research maps where landslides, floods and glacial lake outburst floods are most likely in the Indian Himalaya, and who and what stands in their path. I work mostly where data are scarce, with satellite records and open datasets, and I check my results against what actually happened.</p>
-          <p>Since March 2026 I have volunteered with UNESCO's Disaster Risk Reduction Unit, where I built the ICL Research Assistant, a tool that answers questions from the landslide literature and cites its sources. It taught me that evidence helps only when the people who need it can find it. The same idea is behind <a href="#hub">Hazcade</a>, the open data platform I founded.</p>
+          <p>Since March 2026 I have volunteered with UNESCO's Disaster Risk Reduction Unit, where I built the ICL Research Assistant, a tool that answers questions from the landslide literature and cites its sources. It taught me that evidence helps only when the people who need it can find it. The same idea is behind <a href="hazcade.html">Hazcade</a>, the open data platform I founded.</p>
           <p>Above all, I want my research to serve the communities who live with these hazards: to start from the questions they face, use the best data and methods available, and end in something they can act on. That is the direction I want to keep working in, wherever the next step takes me.</p>
         </div>
       </div>
@@ -758,58 +730,13 @@ details.globe-list ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0 
       <div class="hubteaser">
         <div>
           <h2 id="hub-h" class="hub-logo" style="margin-bottom:18px"><img class="logo-on-light" src="assets/hazcade-logo-light-bg.svg?v=1" alt="Hazcade" width="180" height="48"><img class="logo-on-dark" src="assets/hazcade-logo-dark-bg.svg?v=1" alt="Hazcade" width="180" height="48"></h2>
-          <p>Hazcade is the open platform I founded and run for data on hydroclimatic extremes and multi-hazard risk. It brings together a catalogue of hazard, exposure and vulnerability data, a live globe of current hazards and a forecast map for the Uttarakhand Himalaya.</p>
-          <p class="hub-go"><a class="btn" href="https://hazcade.org/">Visit hazcade.org</a></p>
+          <p>Hazcade is the open platform I founded for data on hydroclimatic extremes and multi-hazard risk: a curated catalogue of datasets, a live globe of current hazards and a forecast map for Uttarakhand.</p>
+          <p class="hub-go"><a class="btn" href="hazcade.html">More about Hazcade</a> <a class="btn ghost" href="https://hazcade.org/">Visit hazcade.org</a></p>
         </div>
         <div class="stats" id="hub-stats" aria-label="Hazcade at a glance">
           <div><b id="hs-n">182</b><span>datasets</span></div>
           <div><b id="hs-g">43</b><span>ready for Earth Engine</span></div>
           <div><b>8</b><span>live data sources</span></div>
-        </div>
-      </div>
-
-      <div class="hub-views">
-        <a class="hub-view" href="https://hazcade.org/live/">
-          <span class="hub-pic"><img src="assets/img/hazcade-live-560.webp" srcset="assets/img/hazcade-live-560.webp 560w, assets/img/hazcade-live-1100.webp 1100w" sizes="(max-width:760px) 92vw, 570px" width="1100" height="878" loading="lazy" decoding="async" alt="Hazcade&#39;s globe centred on the Indian Ocean, with symbols for earthquakes, volcanoes, floods, droughts and wildfires"></span>
-          <h3>Live hazards of the world</h3>
-          <p>Earthquakes, floods, cyclones, volcanoes, droughts and wildfires from official and open feeds.</p>
-          <span class="hub-open">Open the live globe</span>
-        </a>
-        <a class="hub-view" href="https://hazcade.org/outlook/">
-          <span class="hub-pic"><img class="on-light" src="assets/img/hazcade-outlook-light-560.webp" srcset="assets/img/hazcade-outlook-light-560.webp 560w, assets/img/hazcade-outlook-light-1100.webp 1100w" sizes="(max-width:760px) 92vw, 570px" width="1100" height="878" loading="lazy" decoding="async" alt="Map of Uttarakhand with the land draining to Rudraprayag coloured by forecast rain and snow"><img class="on-dark" src="assets/img/hazcade-outlook-dark-560.webp" srcset="assets/img/hazcade-outlook-dark-560.webp 560w, assets/img/hazcade-outlook-dark-1100.webp 1100w" sizes="(max-width:760px) 92vw, 570px" width="1100" height="878" loading="lazy" decoding="async" alt="Map of Uttarakhand with the land draining to Rudraprayag coloured by forecast rain and snow"></span>
-          <h3>Uttarakhand Hydrometeorological Outlook</h3>
-          <p>Precipitation, snowfall and river flow forecasts for eight Himalayan catchments.</p>
-          <span class="hub-open">Open the Outlook</span>
-        </a>
-      </div>
-      <p class="hub-note">Still pictures from 1 January 2027, not current conditions. Globe: NASA Blue Marble. State boundary: Survey of India, simplified. Terrain: produced using Copernicus WorldDEM-30 and WorldDEM-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. <a href="https://hazcade.org/credits.txt">All credits</a></p>
-
-      <div class="hub-topics">
-        <h3 id="hub-topics-h">Browse the catalogue</h3>
-        <ul aria-labelledby="hub-topics-h"><li><a href="https://hazcade.org/?topic=flood#catalogue">Flood</a></li><li><a href="https://hazcade.org/?topic=landslide#catalogue">Landslide</a></li><li><a href="https://hazcade.org/?topic=glof#catalogue">Glacial lake outburst flood</a></li><li><a href="https://hazcade.org/?topic=drought#catalogue">Drought</a></li><li><a href="https://hazcade.org/?topic=multi#catalogue">Multi-hazard</a></li><li><a href="https://hazcade.org/?topic=exposure#catalogue">Exposure</a></li><li><a href="https://hazcade.org/?topic=vulnerability#catalogue">Vulnerability</a></li></ul>
-      </div>
-
-      <div class="hub-more">
-        <div>
-          <h3>My part</h3>
-          <p>I founded Hazcade, and I run it and choose what goes into it. Links, licences and citations are checked against each provider’s own pages and the DOI registries. Details nobody has confirmed are marked “Not verified yet”.</p>
-          <p><a href="https://hazcade.org/hazcade-methods.html">How entries are checked</a></p>
-        </div>
-        <div>
-          <h3>What comes next</h3>
-          <dl>
-            <dt>Next</dt><dd>The <a href="himalaya.html">Indian Himalaya page</a>, with official alerts and past events, moves to hazcade.org</dd>
-            <dt>Next</dt><dd>An accuracy check of the Uttarakhand Outlook against observations</dd>
-            <dt>Idea</dt><dd>Ask Hazcade: questions answered from the catalogue, with sources</dd>
-          </dl>
-          <p>Know a dataset that should be listed? <a href="https://hazcade.org/guide.html#suggest" style="white-space:nowrap">Suggest it</a></p>
-        </div>
-        <div>
-          <h3>Cite Hazcade</h3>
-          <p class="hub-ref">Yadav, S. (2026). <i>Hazcade: a curated catalogue of data sources for hydroclimatic extremes and multi-hazard risk</i> (Version 1.1) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25793120">https://doi.org/10.5281/zenodo.25793120</a></p>
-          <p class="hub-go"><button type="button" class="btn ghost" data-track="Copy BibTeX" data-track-detail="Hazcade (Zenodo)" data-status="hub-copied" data-bib="@misc{yadav2026hazcade_v1_1,&#10;  author={Yadav, Satyender},&#10;  title={{Hazcade}: a curated catalogue of data sources for hydroclimatic extremes and multi-hazard risk},&#10;  year={2026},&#10;  publisher={Zenodo},&#10;  version={1.1},&#10;  doi={10.5281/zenodo.25793120},&#10;  url={https://doi.org/10.5281/zenodo.25793120},&#10;  note={Data set}&#10;}">Copy BibTeX</button></p>
-          <p class="copied" id="hub-copied" role="status"></p>
-          <p class="hub-small">For Hazcade in general, use the <a href="https://doi.org/10.5281/zenodo.25413017">DOI for all versions</a>.</p>
         </div>
       </div>
     </section>

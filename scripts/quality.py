@@ -289,7 +289,8 @@ def local(rows,meta,root=ROOT):
     if not rows or names!=set(meta.get('datasets',{})):
         errors.append('Catalogue and explorer records disagree')
     for filename,expected in [
-        ('index.html',{'hs-n':len(rows),'hs-g':count['gee']})]:
+        ('index.html',{'hs-n':len(rows),'hs-g':count['gee']}),
+        ('hazcade.html',{'hz-n':len(rows),'hz-g':count['gee'],'hz-a':count['api']})]:
         page=(root/filename).read_text()
         for k,v in expected.items():
             match=re.search('id="'+k+'">([0-9]+)<',page)
