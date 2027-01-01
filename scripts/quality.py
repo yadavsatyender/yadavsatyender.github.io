@@ -296,7 +296,7 @@ def local(rows,meta,root=ROOT):
             match=re.search('id="'+k+'">([0-9]+)<',page)
             if not match or int(match[1])!=v:
                 errors.append(f'{filename} {k} expected {v}')
-    for filename in ('hub.html','hazcade-methods.html'):    # old addresses that lead to hazcade.org
+    for filename in ('hub.html','hazcade-methods.html','himalaya.html'):    # old addresses that lead to hazcade.org
         page=(root/filename).read_text()
         if 'location.replace(to)' not in page or 'rel="canonical" href="https://hazcade.org/' not in page:
             errors.append(filename+' no longer leads to hazcade.org')

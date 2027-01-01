@@ -25,6 +25,13 @@ MOVED={
     '/hazcade-methods.html':'/hazcade-methods.html',
     '/hazcade-methods.html#freshness':'/hazcade-methods.html#freshness',
     '/hazcade-methods.html#river-model':'/hazcade-methods.html#outlook',
+    '/himalaya.html':'/himalaya/',
+    '/himalaya.html#alerts':'/himalaya/#alerts',
+    '/himalaya.html#landslides':'/himalaya/#landslides',
+    '/himalaya.html#past':'/himalaya/#past',
+    '/himalaya.html#lakes':'/himalaya/#monitoring',
+    '/himalaya.html#contacts':'/himalaya/#contacts',
+    '/himalaya.html#main':'/himalaya/',
 }
 def iso(offset=0):
     return (T+dt.timedelta(minutes=offset)).isoformat()
@@ -40,8 +47,6 @@ def test(browser,width,origin):
             return route.abort() if 'analytics.js' in u else route.continue_()
         if u.startswith('https://hazcade.org/') and route.request.resource_type=='document':
             return route.fulfill(body='<title>Hazcade</title>',content_type='text/html')
-        if 'workers.dev/himalaya' in u:
-            return route.fulfill(json=dict(fetched=iso(),alerts=[],failed=['Ladakh']),headers={'Access-Control-Allow-Origin':'*'})
         return route.abort()
     page.route('**/*',respond)
     page.clock.install(time=T)
@@ -50,17 +55,9 @@ def test(browser,width,origin):
         page.goto(origin+old,wait_until='commit')
         page.wait_for_url('https://hazcade.org/**')
         assert page.url=='https://hazcade.org'+new,(old,page.url)
-    def state(k,v):
-        page.wait_for_selector(f'.ss tr[data-source="{k}"][data-state="{v}"]',state='attached')
-    page.goto(origin+'/himalaya.html',wait_until='domcontentloaded')
-    state('sachet','partial')
-    page.clock.fast_forward(70*60000)
-    state('sachet','stale')
-    assert page.inner_text('#n-alerts')=='–'
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     assert not errors,errors
     page.close()
-    print('PASS',width,'old Hazcade links, alert expiry')
+    print('PASS',width,'old Hazcade links')
 
 if __name__=='__main__':
     server,origin=serve()

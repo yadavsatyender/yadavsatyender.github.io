@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript served by GitHub Pages. There is no build step an
 |---|---|
 | `index.html` | Home: research, publications and talks, about, contact |
 | `hub.html`, `hazcade-methods.html` | The former Hazcade pages. They lead old links to the same dataset, topic or section on [hazcade.org](https://hazcade.org/) |
-| `himalaya.html` | [Indian Himalaya](https://yadavsatyender.github.io/himalaya.html): official alerts in force, Indian landslide reports, and a map of past glacial lake outburst floods |
+| `himalaya.html` | The former Indian Himalaya page. It leads old links to the same section of [hazcade.org/himalaya](https://hazcade.org/himalaya/) |
 | `blog.html`, `blog/` | News and stories: one page per post |
 | `papers/` | One page per published paper or preprint |
 | `privacy.html` | How the site's visitor statistics work, and how to opt out |
@@ -63,4 +63,4 @@ The Hazcade catalogue (`assets/data/datasets.json`) is released under CC BY 4.0,
 
 ## Landslide coverage
 Run `node --test tests/landslides.test.cjs` to check source filters and missing-data behavior.
-The Indian report search uses a dated bibliographic snapshot. Run `python3 scripts/index-gsi.py` to regenerate it from GSI, review changed entries and check PDF links. Bump the data URL version in `assets/gsi.js` and its script version in `himalaya.html` when publishing changes. Neither the report index nor the curated locality example feeds the 30-day point count.
+The Indian report search uses a dated bibliographic snapshot. Run `python3 scripts/index-gsi.py` to regenerate it from GSI, review changed entries and check PDF links. The search itself is now on [hazcade.org/himalaya](https://hazcade.org/himalaya/#landslides), which keeps its own copy of the index. Neither the report index nor the curated locality example feeds the 30-day point count.

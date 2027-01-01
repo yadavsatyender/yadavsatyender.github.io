@@ -1,4 +1,4 @@
-"""Exercise actual web adapters against live providers. No data or code publication."""
+"""Check the official alerts on hazcade.org/himalaya/ as a visitor gets them. No data or code publication."""
 import argparse
 import datetime as dt
 from functools import partial
@@ -18,27 +18,32 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
-def audit(page, origin):
+PAGE='https://hazcade.org/himalaya/'
+FEED='/live/feed/himalaya.json'
+
+
+def state(feed):
+    """What the official alerts on hazcade.org are like now. The copy is renewed every 5 minutes."""
+    age=dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(feed['fetched'].replace('Z','+00:00'))
+    if age>dt.timedelta(minutes=60):
+        return 'stale'
+    return 'available' if feed['complete'] else 'partial'
+
+
+def audit(page):
     sources,errors,requests={},[],[]
+    row=dict(key='sachet',name='Official alerts (SACHET)',status='unavailable')
     page.on('pageerror', lambda err:errors.append(str(err)[:150]))
     page.on('response',lambda r:requests.append([r.url.split('?')[0],r.status]) if r.request.resource_type=='fetch' else None)
     page.on('requestfailed',lambda r:requests.append([r.url.split('?')[0],r.failure]) if r.resource_type=='fetch' else None)
-    page.route('**/analytics.js*',lambda r:r.abort())
-    page.route('https://fonts.**/*',lambda r:r.abort())
-    for path, count in [('himalaya.html',1)]:
-        page.goto(origin+'/'+path,wait_until='domcontentloaded')
-        try:
-            page.wait_for_function("""n=>{
-                const a=Array.from(document.querySelectorAll('.ss')).flatMap(x=>x.hazHealth?.()||[]);
-                return a.length===n && a.every(r=>r.status!=='loading')
-            }""",arg=count,timeout=110000)
-        except Exception:
-            errors.append(path+' adapter timeout')
-        rows=page.evaluate("Array.from(document.querySelectorAll('.ss')).flatMap(x=>x.hazHealth?.()||[])")
-        for r in rows:
-            sources[path+'/'+r['key']]=r
-        if not rows:
-            errors.append('Missing source status on '+path)
+    try:
+        with page.expect_response(lambda r:FEED in r.url,timeout=110000) as answer:
+            page.goto(PAGE,wait_until='domcontentloaded')
+        if answer.value.ok:
+            row['status']=state(answer.value.json())
+    except Exception as err:
+        errors.append('himalaya page: '+str(err).splitlines()[0][:120])
+    sources['hazcade.org/himalaya/sachet']=row
     return dict(checked_at=dt.datetime.now(dt.timezone.utc).isoformat(),sources=sources,errors=errors,requests=requests)
 
 
@@ -62,7 +67,6 @@ if __name__=='__main__':
     parser.add_argument('--wait',type=int,default=1500,help='Seconds between tries')
     parser.add_argument('--system-proxy',action='store_true',help='Use the environment HTTPS proxy for external feeds')
     args=parser.parse_args()
-    server,origin=serve()
     args.out.mkdir(exist_ok=True,parents=True)
     lasting=None
     for n in range(args.tries):
@@ -72,7 +76,7 @@ if __name__=='__main__':
             proxy=urllib.request.getproxies().get('https') if args.system_proxy else None
             browser=p.chromium.launch(executable_path=args.chromium,
                 proxy={'server':proxy,'bypass':'localhost,127.0.0.1'} if proxy else None)
-            result=audit(browser.new_page(),origin)
+            result=audit(browser.new_page())
             browser.close()
         lasting=problems(result) if lasting is None else lasting&problems(result)
         (args.out/f'feeds-{n+1}.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
@@ -84,6 +88,5 @@ if __name__=='__main__':
         print('\n'.join(lines),flush=True)
         if not lasting:
             break
-    server.shutdown()
     if lasting:
         raise SystemExit(1)

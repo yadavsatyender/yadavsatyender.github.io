@@ -18,7 +18,7 @@ python tests/browser_quality.py
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [Himalaya](http://127.0.0.1:8000/himalaya.html). The former Hazcade pages lead to hazcade.org. Check the expandable Data status section, map filters, comparison controls and forecast table. The fixture test blocks external feed access. PySTAC may fetch official schemas for older versions. Where a browser already exists, pass its executable as the first argument to `tests/browser_quality.py` or via `--chromium` for live checks.
+The former Hazcade pages, the Indian Himalaya page among them, lead to hazcade.org. The fixture test checks where each old link leads and blocks external access. PySTAC may fetch official schemas for older versions. Where a browser already exists, pass its executable as the first argument to `tests/browser_quality.py` or via `--chromium` for live checks.
 
 After stopping the preview server, run optional real network checks separately.
 
@@ -27,7 +27,7 @@ python scripts/live_health.py
 python scripts/quality.py --external
 ```
 
-The live check opens local pages in Chromium with production provider URLs and blocks analytics. A nonzero exit can indicate partial coverage, an inaccessible provider, a stale response or a browser error. With `--tries 3 --wait 1500`, as the scheduled job runs it, only a source or error that is down in every try, over about 50 minutes, fails the run. Check `reports/feeds-1.json`, `feeds-2.json` and `feeds-3.json` before drawing conclusions. The optional `--system-proxy` uses the configured HTTPS proxy. Keep normal certificate verification enabled.
+The live check opens https://hazcade.org/himalaya/ in Chromium and reads the state of the official alerts. A nonzero exit can indicate partial coverage, an inaccessible provider, a stale response or a browser error. With `--tries 3 --wait 1500`, as the scheduled job runs it, only a source or error that is down in every try, over about 50 minutes, fails the run. Check `reports/feeds-1.json`, `feeds-2.json` and `feeds-3.json` before drawing conclusions. The optional `--system-proxy` uses the configured HTTPS proxy. Keep normal certificate verification enabled.
 
 The external check uses bounded workers and request sizes. Large-provider scans can take many minutes. The per-origin queue spaces requests, honours Retry-After and defers long waits. The client retries transient failures up to two times. Review redirects, HTML interstitials and possible error pages individually. A 404 can come from a publisher after a DOI has resolved. A 403 can reflect network policy or automation restrictions. A matching registry record means normalized title, DOI, type and publication year agree. Edition suitability, access rights, authorship and scientific fitness still require review.
 
