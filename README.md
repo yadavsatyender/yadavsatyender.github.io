@@ -20,7 +20,7 @@ Plain HTML, CSS and JavaScript served by GitHub Pages. There is no build step an
 
 Each release of the catalogue is archived on Zenodo:
 
-> Yadav, S. (2026). *Hazcade: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25413017
+> Yadav, S. (2026). *Hazcade: a curated catalogue of data sources for hydroclimatic extremes and multi-hazard risk* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25413017
 
 That is the concept DOI: use it for Hazcade in general; it always opens the latest version. In research, cite the version you used: version 1.1 is [10.5281/zenodo.25793120](https://doi.org/10.5281/zenodo.25793120), version 1.0 is [10.5281/zenodo.25413018](https://doi.org/10.5281/zenodo.25413018). When you use a dataset listed in the catalogue, cite its provider as well; each entry gives the citation.
 

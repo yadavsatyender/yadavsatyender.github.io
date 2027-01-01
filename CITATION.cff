@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use the Hazcade catalogue, please cite it as below. This DOI covers all versions and always resolves to the latest."
 type: dataset
-title: "Hazcade: a curated catalogue of open data for hydroclimatic extremes and multi-hazard risk"
+title: "Hazcade: a curated catalogue of data sources for hydroclimatic extremes and multi-hazard risk"
 license: CC-BY-4.0
 url: "https://yadavsatyender.github.io/hub.html"
 repository-code: "https://github.com/yadavsatyender/yadavsatyender.github.io"
